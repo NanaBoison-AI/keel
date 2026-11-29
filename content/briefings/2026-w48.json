@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-w48",
+  "type": "briefing",
+  "title": "The Week: 23–29 November 2026",
+  "pillar": "world",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "Wall Street's best week in over a year, Jensen Huang returns to Nvidia, US inflation hits 3.8%, and new tariffs proposed.",
+  "estMinutes": 14,
+  "version": 1,
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "expiresAt": "2026-12-20",
+  "sources": [
+    {
+      "title": "AP via Yahoo Finance — How major US stock indexes fared Friday 11/27/2026",
+      "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-184551517.html"
+    },
+    {
+      "title": "Vista Partners — Weekly market summary, week ending 27 Nov 2026",
+      "url": "https://vistapglobal.com/weekly-market-summary-stocks-stage-a-sharp-rebound-in-a-thanksgiving-holiday-shortened-week-ending-november-27-2026-ant-bby-eprx-gap-googl-ko-modd-mo-nvda-ser-sndk-skhy-spcx-wmt/"
+    },
+    {
+      "title": "The Motley Fool — Stock Market Today, Nov. 27",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/"
+    },
+    {
+      "title": "Trending Topics — Black Friday rally lifts 64 of 65 AI stocks",
+      "url": "https://www.trendingtopics.eu/ai-stocks-black-friday-rally/"
+    },
+    {
+      "title": "Nvidia — Board reinstates Jensen Huang as President, CEO and Board Director (SEC filing)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+    },
+    {
+      "title": "AP via OPB — Nvidia rejects Jensen Huang's offer to return as CEO",
+      "url": "https://www.opb.org/article/2026/11/17/nvidia-rejects-jensen-huang-s-offer-to-return-as-ceo-despite-pressure-from-silicon-valley/"
+    },
+    {
+      "title": "24/7 Wall St. — The Fed's preferred inflation gauge hits a level not seen since 2023",
+      "url": "https://247wallst.com/investing/2026/11/27/the-feds-preferred-inflation-gauge-just-hit-a-level-not-seen-since-2023-and-its-bad-news-for-wall-street/"
+    },
+    {
+      "title": "Anadolu via The Nation — Middle East energy shock pushes central banks back into rate hikes",
+      "url": "https://www.nation.com.pk/27-Nov-2026/middle-east-energy-shock-pushes-global-central-banks-back-rate-hike-cycle"
+    },
+    {
+      "title": "FXFibo — Central bank rates, November 2026",
+      "url": "https://www.fxfibo.com/fundamental/central-banks/central-banks-latest-rate-decisions-november-2026"
+    },
+    {
+      "title": "AP via PBS NewsHour — Trump administration to raise tariffs on China, EU, Brazil and others",
+      "url": "https://www.pbs.org/newshour/politics/trump-administration-to-raise-tariffs-on-china-eu-brazil-and-others"
+    },
+    {
+      "title": "AP via Marketplace — White House announces new tariffs on China, EU and more",
+      "url": "https://www.marketplace.org/story/2026/11/25/trumps-latest-tariff-push-what-are-the-details"
+    },
+    {
+      "title": "Fortune — New tariffs announced the same day inflation data came back hot",
+      "url": "https://fortune.com/2026/11/25/white-house-new-tariffs-inflation-data-expectations-fed/"
+    },
+    {
+      "title": "Al Jazeera — Trump announces new trade tariffs: which countries are affected?",
+      "url": "https://www.aljazeera.com/news/2026/11/25/trump-announces-new-trade-tariffs-which-countries-will-they-target"
+    },
+    {
+      "title": "Wikipedia — Learning Resources, Inc. v. Trump",
+      "url": "https://en.wikipedia.org/wiki/Learning_Resources,_Inc._v._Trump"
+    },
+    {
+      "title": "Korea Herald (dpa/Yonhap) — Iran reports explosions on tankers in the Strait of Hormuz",
+      "url": "https://www.koreaherald.com/article/10953046"
+    },
+    {
+      "title": "TASS — Iran's plan for reopening Strait of Hormuz still on table",
+      "url": "https://tass.com/world/2226675"
+    },
+    {
+      "title": "Anadolu via aNews — Zelenskyy says Ukraine waiting for US to set date for new talks",
+      "url": "https://www.anews.com.tr/world/2026/11/25/zelenskyy-says-ukraine-waiting-for-us-to-set-date-for-new-round-of-peace-talks-with-russia"
+    }
+  ],
+  "cards": [
+    {
+      "id": "2026-w48-01",
+      "pillar": "world",
+      "format": "hook",
+      "hook": "The week in 60 seconds: Wall Street bounced back hard, while inflation and tariffs climbed.",
+      "body": "- **US stocks had their best week in over a year:** the S&P 500 rose 5.6% and the Nasdaq 6.7%.\n- **Jensen Huang is back** as Nvidia's chief executive, a week after the board said it wouldn't reinstate him.\n- **US inflation** by the Fed's favourite measure hit 3.8%, and a December rate rise is now seen as near-certain.\n- **The White House proposed new tariffs** on China, the EU and a dozen other economies.\n- **In the Strait of Hormuz**, Iran's Revolutionary Guards reported two tankers hit by mines on Sunday.",
+      "source": {
+        "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-184551517.html"
+      },
+      "mixable": false
+    },
+    {
+      "id": "2026-w48-02",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "After last week's rout, the S&P 500 just had its best week since April 2025.",
+      "body": "In the Thanksgiving-shortened week the S&P 500 gained 5.6%, the Dow 5.5% and the Nasdaq 6.7%, according to AP. The small-company Russell 2000 rose 6.5%.\n\nOn Friday the S&P 500 closed at 7,297.49, the Dow at 50,774.94 and the Nasdaq at 24,129.50. That leaves the S&P 500 up 6.6% for 2026.",
+      "deeper": "Markets were shut on Thursday for Thanksgiving, and Friday was a shortened session. Thin holiday trading can exaggerate moves, so a single good week says little on its own.\n\nThe VIX, Wall Street's \"fear gauge\", fell to about 23.8 on Friday, down from nearly 36 the Friday before, according to Vista Partners' weekly summary.",
+      "source": {
+        "ref": "Market close, 27 Nov 2026",
+        "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-184551517.html"
+      }
+    },
+    {
+      "id": "2026-w48-03",
+      "pillar": "world",
+      "format": "story",
+      "hook": "The rebound wasn't smooth. On Wednesday the S&P 500 was down more than 3% at one point.",
+      "body": "Monday opened with a burst: the Nasdaq rose about 6.5%, its best day since April 2025, after Nvidia brought back Jensen Huang as chief executive.\n\nTuesday and Wednesday turned rough. A hot inflation reading and new tariff proposals pushed the S&P 500 down more than 3% during Wednesday's session, though both main indexes recovered to close down less than 1%. After the Thanksgiving break, Friday finished the week strongly.",
+      "source": {
+        "ref": "Week of 23–27 Nov 2026",
+        "url": "https://vistapglobal.com/weekly-market-summary-stocks-stage-a-sharp-rebound-in-a-thanksgiving-holiday-shortened-week-ending-november-27-2026-ant-bby-eprx-gap-googl-ko-modd-mo-nvda-ser-sndk-skhy-spcx-wmt/"
+      }
+    },
+    {
+      "id": "2026-w48-04",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "Nvidia's board said it would not bring Jensen Huang back. Six days later, it did.",
+      "body": "On 23 November Nvidia announced that its board had unanimously reinstated Huang as president, chief executive and board director, effective immediately.\n\nThe board said it had heard from senior levels of the US government and concluded that his return poses no national security risk. Chair Harvey Jones: \"The Board believes Jensen is the right person to lead NVIDIA.\" Colette Kress, who was interim chief executive, stays on as finance chief.",
+      "deeper": "The independent directors' investigation into reports that Huang was the target of a foreign intelligence effort will continue to its conclusion, the company said, and Huang supports it.\n\nNvidia also created a new board committee of independent directors to oversee trade compliance and national security risk, and is looking for a chief compliance officer.",
+      "source": {
+        "ref": "Nvidia press release, 23 Nov 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+      }
+    },
+    {
+      "id": "2026-w48-05",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Why did Nvidia lose its founder in the first place?",
+      "body": "According to AP, Huang resigned after admitting to extramarital affairs, including one with a Chinese businesswoman who AP said was a suspected spy. She was an executive at Megaspeed International, a Singapore-based firm under US investigation for allegedly diverting advanced Nvidia AI chips to Chinese companies.\n\nOn 17 November the board said it did not intend to reinstate him. President Trump then backed his return, and the board reversed course on 23 November.",
+      "deeper": "Huang has said he made serious mistakes in his personal life. AP reported that he is due to appear before House committees on 1 December, with Nvidia's general counsel following on 2 December.",
+      "source": {
+        "ref": "AP, 17–18 Nov 2026",
+        "url": "https://www.opb.org/article/2026/11/17/nvidia-rejects-jensen-huang-s-offer-to-return-as-ceo-despite-pressure-from-silicon-valley/"
+      }
+    },
+    {
+      "id": "2026-w48-06",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "On Black Friday, 64 of 65 AI stocks went up. Nvidia barely moved.",
+      "body": "Trending Topics, which tracks 65 AI-linked stocks, says all but one closed higher on Friday, with an average gain of 3.8%. Chipmakers led: Micron rose 7.6% and the Philadelphia Semiconductor Index 4.7%.\n\nNvidia gained only 0.8%, to $150.49, weighed down by reports about its servers in Southeast Asia and China. Anthropic jumped 11% to $91.88, back above its $83 IPO price after briefly dipping below it.",
+      "deeper": "Even with a quiet Friday, Nvidia was up almost 20% for the week thanks to Monday's rally. The publication notes that shortened Black Friday sessions are thinly traded and not very meaningful signals.",
+      "source": {
+        "ref": "Trading, 27 Nov 2026",
+        "url": "https://www.trendingtopics.eu/ai-stocks-black-friday-rally/"
+      }
+    },
+    {
+      "id": "2026-w48-07",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "The Fed's favourite inflation gauge just hit its fastest pace since 2023.",
+      "body": "Data released on 25 November showed the core PCE price index, which strips out food and energy, rose 3.3% in the year to October. That is its quickest annual rise since November 2023, and 0.1 point above forecasts. Headline PCE inflation was 3.8%, nearly double the Fed's 2% target.\n\nEnergy prices were up about 22% on the year, a sign of how much energy is driving prices.",
+      "deeper": "The same release revised US growth in July–September up to a 4.3% annual rate. A strong economy plus rising prices is the combination that pushes a central bank toward higher rates, not lower ones.",
+      "source": {
+        "ref": "BEA PCE release, 25 Nov 2026",
+        "url": "https://247wallst.com/investing/2026/11/27/the-feds-preferred-inflation-gauge-just-hit-a-level-not-seen-since-2023-and-its-bad-news-for-wall-street/"
+      }
+    },
+    {
+      "id": "2026-w48-08",
+      "pillar": "world",
+      "format": "idea",
+      "hook": "Markets aren't asking whether the Fed raises rates in December. They're asking what comes after.",
+      "body": "After the inflation data, futures markets fully priced in a quarter-point rise at the Fed's December meeting, according to 24/7 Wall St., citing CME FedWatch. The Fed's top rate currently stands at 4%.\n\nTraders also price two more increases in 2027. The chance of a third fell to about one in three, from roughly even odds earlier in the week. Chairman Kevin Warsh has said: \"It's our responsibility to get inflation down.\"",
+      "source": {
+        "ref": "Market pricing, 24–27 Nov 2026",
+        "url": "https://247wallst.com/investing/2026/11/27/the-feds-preferred-inflation-gauge-just-hit-a-level-not-seen-since-2023-and-its-bad-news-for-wall-street/"
+      }
+    },
+    {
+      "id": "2026-w48-09",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "Across the world, 17 of 37 major central banks are back to raising rates.",
+      "body": "That count comes from JPMorgan Private Bank's 2027 outlook, cited by Anadolu. The driver is energy: Brent crude topped $110 a barrel in October and, even after easing to around $90, is about 45% dearer than a year ago. European gas prices are about 160% higher.\n\nEurozone inflation rose to 4% in October, and markets expect the European Central Bank to raise rates by year-end.",
+      "deeper": "The Bank of England already raised its rate to 4% in early November. Bundesbank president Joachim Nagel has said further tightening may be needed. Forecasts from banks such as BlackRock and ING differ on how many more rises follow, which is a reminder that these are projections, not certainties.",
+      "source": {
+        "ref": "Anadolu roundup, 27 Nov 2026",
+        "url": "https://www.nation.com.pk/27-Nov-2026/middle-east-energy-shock-pushes-global-central-banks-back-rate-hike-cycle"
+      }
+    },
+    {
+      "id": "2026-w48-10",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "December is crowded: the Fed, the ECB, the Bank of England and the Bank of Japan all meet.",
+      "body": "According to FXFibo's central bank calendar, the Fed meets on 9 December, the ECB and the Bank of England on 17 December, and the Bank of Japan on 18 December.\n\nCurrent rates: Fed 3.75–4.00%, ECB 2.50%, Bank of England 4.00%, Bank of Japan 1.25%. ECB President Christine Lagarde is set to step down early, on 7 February 2027.",
+      "deeper": "Some reports give the Fed's meeting as running 8–9 or 9–10 December; the decision lands around 9–10 December either way.",
+      "source": {
+        "ref": "Central bank calendar, Nov 2026",
+        "url": "https://www.fxfibo.com/fundamental/central-banks/central-banks-latest-rate-decisions-november-2026"
+      }
+    },
+    {
+      "id": "2026-w48-11",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "The day before Thanksgiving, the White House proposed tariffs on 14 economies at once.",
+      "body": "On 25 November the US Trade Representative proposed new tariffs on imports from China, the EU, Japan, South Korea, Taiwan and nine others, including India and Vietnam, citing subsidised overproduction of factory goods.\n\nChina faces an extra 20%, taking some Chinese goods to 45% in total. Brazil was singled out separately, with higher duties on sugar and a new 10% tariff on aircraft. None of it takes effect for a couple of months.",
+      "deeper": "Mexico and Norway still face pending investigations. Per AP via Marketplace, a public hearing is set for 25 January, and the duties would likely start in February or March 2027. Goldman Sachs estimates the overall US tariff rate would rise from 7.8% to 9.2%.\n\nChina's foreign ministry said a trade war \"serves no party's interests\". Brazil said it did not rule out retaliation.",
+      "source": {
+        "ref": "USTR announcement, 25 Nov 2026",
+        "url": "https://www.pbs.org/newshour/politics/trump-administration-to-raise-tariffs-on-china-eu-brazil-and-others"
+      }
+    },
+    {
+      "id": "2026-w48-12",
+      "pillar": "world",
+      "format": "idea",
+      "hook": "Tariffs and inflation landed on the same day. That's a headache for the Fed.",
+      "body": "Tariffs are taxes on imports, and part of the cost usually reaches shoppers. Fortune notes the new proposals arrived alongside 3.8% inflation, and that households already expect prices to rise 3.9% over the next year, per a New York Fed survey.\n\nUS Trade Representative Jamieson Greer argued the impact will be limited, because existing duties count toward the new rates: \"it'll look more like a top-up.\"",
+      "deeper": "Fortune quotes economists at Janus Henderson and UBS warning that extra tariffs make the Fed's job harder, because they can push up prices just as the Fed is trying to bring them down.",
+      "source": {
+        "ref": "Fortune, 25 Nov 2026",
+        "url": "https://fortune.com/2026/11/25/white-house-new-tariffs-inflation-data-expectations-fed/"
+      }
+    },
+    {
+      "id": "2026-w48-13",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Why is the White House using a 1974 trade law? Because the Supreme Court closed another door.",
+      "body": "On 20 February 2026 the Supreme Court ruled in *Learning Resources v. Trump* that the International Emergency Economic Powers Act (IEEPA) does not let a president impose tariffs. Chief Justice Roberts wrote that the law \"contains no reference to tariffs or duties.\"\n\nThat struck down the broad emergency tariffs. Since then the administration has turned to laws that do mention trade, like Section 301 of the Trade Act of 1974, the basis for this week's proposals.",
+      "deeper": "Section 301 lets the Trade Representative act against foreign practices judged unfair to US commerce, after an investigation. That is why this week's tariffs follow an eight-month inquiry into \"excess capacity\", as Al Jazeera explains.\n\nThe process takes longer and includes public hearings, which is one reason trade expert Dmitry Grozoubinski told Al Jazeera these tariffs should stand up in court better than earlier ones, though challenges are certain. Fortune reports the government must refund roughly $100 billion of the $166 billion collected under the struck-down tariffs.",
+      "source": {
+        "ref": "Supreme Court ruling, 20 Feb 2026",
+        "url": "https://en.wikipedia.org/wiki/Learning_Resources,_Inc._v._Trump"
+      }
+    },
+    {
+      "id": "2026-w48-14",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "Two tankers reportedly hit mines in the Strait of Hormuz on Sunday morning.",
+      "body": "Iran's Revolutionary Guard Corps Navy said that early on 29 November a supertanker carrying more than 2 million barrels of crude struck a mine north of the Omani port of Khasab, and a second tanker had an incident while trying to leave the strait. Fires followed. The reports could not initially be independently verified.\n\nThe US has escorted civilian ships through the strait for several months.",
+      "deeper": "The Korea Herald, carrying a dpa report, notes that some analysts have questioned whether Iran actually laid mines in the southern strait, and that blasts could instead come from drones or missiles. The war began when Israel and the US attacked Iran at the end of February.",
+      "source": {
+        "ref": "IRGC Navy report via dpa, 29 Nov 2026",
+        "url": "https://www.koreaherald.com/article/10953046"
+      }
+    },
+    {
+      "id": "2026-w48-15",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Iran says its plan to reopen Hormuz is still on the table. There's no breakthrough yet.",
+      "body": "Iran's foreign minister Abbas Araghchi said on 29 November that Tehran's plan would allow a swift reopening of the strait and the start of talks with the US on a final deal, provided Iran's demands are met. He said it \"can yield results quickly\".\n\nHe also said there were no new developments in the negotiations worth reporting. The report comes from TASS, Russia's state news agency, citing Iranian media.",
+      "source": {
+        "ref": "TASS, 29 Nov 2026",
+        "url": "https://tass.com/world/2226675"
+      }
+    },
+    {
+      "id": "2026-w48-16",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Ukraine is ready for the next round of peace talks. It's waiting for Washington to pick a date.",
+      "body": "On 25 November President Zelenskyy said Kyiv was waiting for the US to set a date for the next meeting, which he said should now include Europe as a fourth party. The last US-mediated round was in Abu Dhabi on 10–11 November.\n\nRussia has opposed European participation. Kremlin aide Yury Ushakov said the same day that no decision had been made on involving European representatives.",
+      "deeper": "Zelenskyy also discussed Russian strikes on Ukraine's energy system and energy aid with Estonia's foreign minister, as winter sets in.",
+      "source": {
+        "ref": "Anadolu, 25 Nov 2026",
+        "url": "https://www.anews.com.tr/world/2026/11/25/zelenskyy-says-ukraine-waiting-for-us-to-set-date-for-new-round-of-peace-talks-with-russia"
+      }
+    },
+    {
+      "id": "2026-w48-17",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "Stocks bounced, but rates are still rising. Here's what that means for your money.",
+      "body": "One good week doesn't change the bigger picture: inflation is near 4% in the US and Europe, and central banks are raising rates, not cutting them. That keeps borrowing costs high. The US 10-year Treasury yield, which feeds into many long-term loans, sat near 4.9% this week.\n\nIf you're borrowing, refinancing or on a variable rate, know your numbers. Proposed tariffs could also lift the price of some imported goods next year. This isn't advice; it's context for your own plans.",
+      "deeper": "Swings like last week's fall and this week's rebound show up in pensions and funds. Reacting to every week is rarely useful; knowing your own time horizon matters more than any single headline.",
+      "source": {
+        "ref": "Markets, week ending 27 Nov 2026",
+        "url": "https://vistapglobal.com/weekly-market-summary-stocks-stage-a-sharp-rebound-in-a-thanksgiving-holiday-shortened-week-ending-november-27-2026-ant-bby-eprx-gap-googl-ko-modd-mo-nvda-ser-sndk-skhy-spcx-wmt/"
+      }
+    },
+    {
+      "id": "2026-w48-18",
+      "pillar": "world",
+      "format": "recap",
+      "hook": "Three things to watch as December begins.",
+      "body": "1. **US jobs report.** November's figures arrive next week, the last big data point before the Fed's December decision.\n2. **Nvidia in Congress.** Jensen Huang is due before House committees on 1 December.\n3. **Hormuz and Ukraine.** Whether the tanker reports are confirmed, and whether a date is set for four-way Ukraine talks.",
+      "source": {
+        "url": "https://www.trendingtopics.eu/ai-stocks-black-friday-rally/"
+      },
+      "mixable": false
+    }
+  ]
+}
