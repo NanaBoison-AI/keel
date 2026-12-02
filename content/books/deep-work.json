@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "id": "deep-work",
+  "type": "book",
+  "title": "Deep Work",
+  "author": "Cal Newport",
+  "year": 2016,
+  "pillar": "work",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "Why focused, undistracted work is rare and valuable, and four rules for building the habit: work deeply, embrace boredom, quit social media, drain the shallows.",
+  "estMinutes": 13,
+  "version": 1,
+  "createdAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "cards": [
+    {
+      "id": "deep-work-01",
+      "pillar": "work",
+      "format": "hook",
+      "hook": "The skill that will matter most in your career isn't on your CV. It's the ability to concentrate.",
+      "body": "Cal Newport, a computer science professor, wrote *Deep Work* to argue that focused, undistracted thinking is becoming both rarer and more valuable. The first half of the book makes the case. The second half gives four rules for building the habit in a world designed to interrupt you. These cards follow the book in order.",
+      "source": {
+        "ref": "Introduction"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "deep-work-02",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Most of us spend our days on work a smart intern could do. That's the trap.",
+      "body": "Newport splits work into two kinds. **Deep work** is hard thinking done without distraction, the kind that stretches your abilities, creates real value and is difficult for someone else to copy. **Shallow work** is the logistics: email, status meetings, forms. It feels productive, but it's easy to replicate and rarely moves anything forward.",
+      "deeper": "His central claim, which he calls the Deep Work Hypothesis, is that the ability to work deeply is getting rarer at exactly the moment it's becoming more valuable to the economy. That mismatch is the opportunity. If most people around you have lost the habit of sustained focus, the few who keep it stand out.",
+      "source": {
+        "ref": "Introduction"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-03",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "In a fast-changing economy, two abilities separate those who thrive from those who stall.",
+      "body": "Newport argues that two core skills matter most as technology reshapes work. The first is the ability to **learn hard things quickly**, because the tools and methods in your field keep changing. The second is the ability to **produce at an elite level**, in both quality and speed. Both depend on the same thing: the capacity to concentrate intensely for long stretches.",
+      "deeper": "He draws on research into deliberate practice: getting better at a demanding skill requires focused effort on the specific thing you're weak at, with feedback, and that kind of practice can't happen while you're half-distracted. His shorthand: the quality of what you produce depends on the time you spend multiplied by the intensity of your focus.",
+      "source": {
+        "ref": "Ch. 1: Deep Work Is Valuable"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-04",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Every time you glance at your inbox, part of your mind stays there after you look away.",
+      "body": "Newport cites business-school researcher Sophie Leroy, who studied what happens when people switch tasks. Her term is **attention residue**: when you move from task A to task B, some of your attention stays stuck on A, especially if A was unfinished. Your performance on B suffers.",
+      "deeper": "This is why a 'quick check' of messages is never quick. Even if it takes only a moment, it leaves residue that lowers the quality of the next stretch of thinking. Someone who checks in every ten minutes may never be working at full intensity at all, even if they feel busy the whole day.",
+      "source": {
+        "ref": "Ch. 1: Deep Work Is Valuable"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-05",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "If deep work is so valuable, why does almost every workplace make it so hard?",
+      "body": "Newport's answer: in knowledge work, it's hard to measure what anyone actually contributes. Without clear measures, people fall back on what's visible. Being busy, answering fast and attending everything becomes a stand-in for being productive.",
+      "deeper": "He adds what he calls the principle of least resistance: without clear feedback on what different habits cost, people drift toward whatever is easiest in the moment. Constant connectivity is easy. Saying 'I'll be unreachable until noon' is not. So the culture of the always-on office spreads, not because it works best, but because it's the path of least friction.",
+      "source": {
+        "ref": "Ch. 2: Deep Work Is Rare"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-06",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "You don't need a remarkable job to find meaning in your work. You need a remarkable way of doing it.",
+      "body": "Newport argues that deep work isn't only profitable; it makes for a better life. He leans on psychologist Mihaly Csikszentmihalyi's research on **flow**: people tend to report their best moments not while relaxing, but while fully absorbed in something difficult and worthwhile.",
+      "deeper": "He also makes a case from craftsmanship. A skilled tradesman finds meaning in the care and skill he brings to his work, and Newport argues a knowledge worker can do the same. Applying full attention to hard problems is what gives ordinary work its depth. A distracted day, by contrast, leaves you tired and with little to show for it.",
+      "source": {
+        "ref": "Ch. 3: Deep Work Is Meaningful"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-07",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "There isn't one right way to make room for focus. There are at least four.",
+      "body": "Newport describes four 'depth philosophies'. **Monastic**: cut out nearly all shallow work, as computer scientist Donald Knuth does by not using email. **Bimodal**: alternate long deep stretches with normal periods, the way Carl Jung retreated to his stone tower at Bollingen. **Rhythmic**: a fixed daily slot, kept like a chain you don't want to break. **Journalistic**: fit depth in wherever your schedule allows.",
+      "deeper": "The journalistic approach is named after Walter Isaacson, who wrote books by slipping away to write whenever a free stretch appeared in a busy journalism career. Newport warns it's hard to pull off, because switching into deep mode on demand takes practice. The rhythmic approach suits many people with regular jobs.",
+      "source": {
+        "ref": "Rule #1: Work Deeply"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-08",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Great thinkers rarely wait for inspiration. They build a routine that summons it.",
+      "body": "Newport recommends turning deep work into a ritual so you don't waste willpower deciding how to start. Decide **where** you'll work and for how long, **how** you'll work (no internet? a word count goal?), and **how you'll support it** (coffee, a walk first, food at hand).",
+      "deeper": "Sometimes a bigger change of scenery helps. Newport calls this a grand gesture: investing real money or effort in your environment to signal that this work matters. One of his examples is J.K. Rowling, who checked into a luxury hotel suite to finish the last Harry Potter book. The cost itself raises the stakes and sharpens focus.",
+      "source": {
+        "ref": "Rule #1: Work Deeply"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-09",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Your evenings are not wasted time. They're part of how good work gets done.",
+      "body": "Newport argues for a hard stop at the end of the workday. Downtime lets your mind recover the capacity to focus, and some problems are better worked on by the unconscious than by forcing more hours. Evening work is usually low-value anyway.",
+      "deeper": "To make the stop stick, he uses a **shutdown ritual**: review unfinished tasks, make sure each one is captured with a plan, check the calendar, then say a set phrase (his is 'Shutdown complete'). Unfinished tasks tend to nag at us, an effect psychologists link to Bluma Zeigarnik. Writing down a plan for each one is often enough to quiet that nagging so you can actually rest.",
+      "source": {
+        "ref": "Rule #1: Work Deeply"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-10",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "You can't switch focus on for an hour if you spend every idle minute reaching for your phone.",
+      "body": "Newport compares concentration to a muscle. If you never let yourself be bored, if every queue or pause gets filled with a screen, your brain loses the ability to stay with one thing. His suggestion flips the usual advice: don't take breaks from distraction; take breaks from focus.",
+      "deeper": "In practice, that means scheduling when you'll use the internet and staying offline outside those blocks, even during leisure time. If you need to go online before your next scheduled block, you wait. The point isn't that the internet is bad. It's that resisting the pull for novelty, again and again, rebuilds your ability to concentrate.",
+      "source": {
+        "ref": "Rule #2: Embrace Boredom"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-11",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Give yourself half the time you think a task needs. Then see what happens.",
+      "body": "Newport calls this working like Teddy Roosevelt, who as a Harvard student packed his days with activities and compressed his studying into short, intensely focused bursts. The idea: pick a deep task, estimate how long it would normally take, then set a much tighter deadline and commit to it.",
+      "deeper": "The tight deadline forces maximum intensity. You can't afford to drift or check anything. Newport suggests doing this occasionally, not constantly, as a training drill. He pairs it with **productive meditation**: on a walk or a commute, hold one well-defined problem in your mind and bring your attention back each time it wanders.",
+      "source": {
+        "ref": "Rule #2: Embrace Boredom"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-12",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "'It might be useful' is a terrible reason to let a tool into your life.",
+      "body": "Newport calls this the **any-benefit approach**: adopting a tool if you can imagine any upside at all, while ignoring its costs. He proposes a **craftsman approach** instead. First name the few goals that really matter in your work and life. Keep a tool only if its benefits to those goals clearly outweigh its harms.",
+      "deeper": "He links this to the law of the vital few: a small number of activities produce most of the results that matter. A tool that adds a trickle of minor benefits while eating time and attention from the activities that matter most is a net loss, even if it isn't useless.",
+      "source": {
+        "ref": "Rule #3: Quit Social Media"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-13",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Wondering if you'd miss social media? Newport has a simple way to find out.",
+      "body": "Rather than agonising over whether to quit, he suggests a 30-day experiment. Stop using the services completely, without announcing it. At the end, ask two questions about each one: would the last month have been notably better if I'd been using it? And did anyone notice or care that I wasn't there?",
+      "deeper": "If the answer to both is no, quit for good. If the answer is clearly yes, go back to it. If it's unclear, use your judgement. He also urges putting real thought into your leisure time, since aimless browsing often fills hours that could go to something more satisfying.",
+      "source": {
+        "ref": "Rule #3: Quit Social Media"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-14",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "A simple question reveals how much of your day is actually deep work.",
+      "body": "Newport suggests rating each task by asking: how many months would it take to train a smart recent graduate with no specialist training to do this? If the answer is weeks or less, it's shallow. If it takes months or years of expertise, it's deep.",
+      "deeper": "He pairs this with scheduling every minute of the workday in blocks. Not to be rigid, but to stop drifting. When something interrupts the plan, you simply redo the schedule for the rest of the day. Over time, this shows you how your hours really go and keeps shallow work from expanding to fill them.",
+      "source": {
+        "ref": "Rule #4: Drain the Shallows"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-15",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Deciding when your workday ends can make you get more done, not less.",
+      "body": "Newport calls it fixed-schedule productivity: pick a firm finishing time, such as 5:30 in the evening, and work backwards to make your days fit. The constraint forces you to be ruthless about shallow commitments, decline low-value requests and protect your deep blocks.",
+      "deeper": "He adds tactics for email: make it a little harder to reach you, so senders have to think before they write; reply in a way that closes the loop instead of starting long back-and-forth chains; and accept that not every message needs a response. The goal is not rudeness but a workday where the important work actually fits.",
+      "source": {
+        "ref": "Rule #4: Drain the Shallows"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-16",
+      "pillar": "work",
+      "format": "challenge",
+      "hook": "Tomorrow, plan every hour of your workday before you open your inbox.",
+      "body": "Take five minutes in the morning to divide your day into blocks: deep work, meetings, email, breaks. Mark which blocks are deep using the 'how long to train a graduate' test. When you get knocked off course, don't give up on the plan; just redraw the rest of the day. At the end, run a short shutdown: capture what's unfinished, then stop.",
+      "source": {
+        "ref": "Rule #1 and Rule #4"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "deep-work-17",
+      "pillar": "work",
+      "format": "recap",
+      "hook": "Three things to remember from Deep Work",
+      "body": "1. **Focus is a competitive advantage.** The ability to concentrate deeply is getting rarer as it becomes more valuable.\n2. **Depth must be designed.** Choose a rhythm, ritualise it, and protect your evenings with a shutdown.\n3. **Starve the shallow.** Practise boredom, be choosy about tools, and schedule your day so the important work fits.",
+      "source": {
+        "ref": "Parts 1 and 2"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
