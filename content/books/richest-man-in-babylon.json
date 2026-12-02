@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "richest-man-in-babylon",
+  "type": "book",
+  "title": "The Richest Man in Babylon",
+  "author": "George S. Clason",
+  "year": 1926,
+  "pillar": "money",
+  "publicDomain": true,
+  "summary": "Short parables set in ancient Babylon on saving a tenth, making money work, avoiding bad deals and getting out of debt.",
+  "estMinutes": 14,
+  "version": 1,
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "richest-man-in-babylon-01",
+      "pillar": "money",
+      "format": "hook",
+      "hook": "A hundred years ago, banks handed out little stories about ancient Babylon. They still teach money better than most finance books.",
+      "body": "George Clason wrote these parables in the 1920s as pamphlets that banks and insurance companies gave to customers, and gathered them into a book in 1926. The setting is an imagined Babylon of chariot builders, camel traders and gold lenders, but the lessons are plain and modern: keep part of what you earn, put it to work, protect it, stay out of debt, and keep getting better at your trade.",
+      "source": {
+        "ref": "Foreword"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-02",
+      "pillar": "money",
+      "format": "story",
+      "hook": "Two men who worked hard every day of their lives sat down and realised they had nothing to show for it.",
+      "body": "The book opens with Bansir, a chariot builder, and his friend Kobbi, a musician. Both are skilled and industrious, yet their purses are empty and their families live hand to mouth. What stings is that their boyhood friend Arkad has become the richest man in the city. They decide to stop wondering and go ask him how he did it.",
+      "deeper": "It's a quiet but important starting point. Bansir and Kobbi don't lack effort; they lack a method. Clason's point is that hard work alone doesn't make a man secure. Wealth follows rules that can be learned, and the sensible move is to learn them from someone who has actually followed them, rather than from people who are as broke as you are.",
+      "source": {
+        "ref": "The Man Who Desired Gold"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-03",
+      "pillar": "money",
+      "format": "quote",
+      "hook": "The whole book rests on one sentence a money lender told a young scribe.",
+      "body": "When Arkad was a poor young scribe, the money lender Algamish told him the secret of wealth. Most people pay the baker, the landlord and the clothier, and keep nothing for themselves. Algamish's rule: before anyone else is paid, set aside at least a tenth of whatever you earn, no matter how little it is, and keep it.",
+      "deeper": "Algamish adds that it can be more than a tenth if you can afford it, and calls the idea paying yourself first. Arkad later says the habit felt strange at first, then normal: he barely noticed living on the rest. The amount matters less than the order. If saving waits for whatever is left over, nothing is left over.",
+      "quote": {
+        "text": "A part of all you earn is yours to keep.",
+        "attribution": "George S. Clason, The Richest Man in Babylon, 'The Richest Man in Babylon'"
+      },
+      "source": {
+        "ref": "The Richest Man in Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-04",
+      "pillar": "money",
+      "format": "story",
+      "hook": "Arkad's first year of savings vanished in one deal. The mistake wasn't trusting someone. It was trusting the wrong expert.",
+      "body": "After a year of saving, Arkad gave his gold to Azmur, a brickmaker, who was travelling to Tyre and promised to buy rare Phoenician jewels to resell. The Phoenicians sold Azmur worthless bits of glass. Algamish's verdict was blunt: why would you take advice on jewels from a man who makes bricks? Ask people who know the trade you're putting money into.",
+      "deeper": "What makes the story useful is what happens next. Algamish doesn't tell Arkad to give up. He tells him his wealth-tree has been pulled up by the roots, and to plant another. Arkad keeps saving a tenth. A loss is a lesson that cost money; quitting turns it into a lesson that cost everything.",
+      "source": {
+        "ref": "The Richest Man in Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-05",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "Saving a tenth isn't enough if you spend everything your savings earn.",
+      "body": "Arkad's next mistake was subtler. He lent his savings to Agger, a shieldmaker, and earned interest, then spent that interest as it came in. Algamish told him he was eating the children of his savings. The gold you save should earn more gold, and those earnings should be left to earn more in turn. That is how a small pile becomes a stream.",
+      "source": {
+        "ref": "The Richest Man in Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-06",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "Whatever you earn, your necessary expenses will quietly grow to match it.",
+      "body": "In 'Seven Cures for a Lean Purse', Arkad teaches a class of a hundred men at the Temple of Learning. The first cure is the one-tenth rule. The second is to **control thy expenditures**. Arkad's warning: what we call necessities tend to rise until they swallow our whole income. His fix is a budget that pays for real needs, some enjoyments and worthwhile desires, all within nine-tenths of what you earn.",
+      "deeper": "Arkad also separates desires from necessities. Nobody can satisfy every desire, he says, so pick the ones that matter and let the rest go. A budget, in his telling, isn't a punishment. It's a tool for getting the things you actually want instead of a scatter of things you half wanted.",
+      "source": {
+        "ref": "Seven Cures for a Lean Purse: the first and second cures"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-07",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "Every coin you own can be a worker or a tourist. Most people's money is on holiday.",
+      "body": "The third cure is **make thy gold multiply**: put each coin to work so it brings in more, like flocks that multiply in the field. The fourth is its partner, **guard thy treasures from loss**. Arkad says the first rule of investing is the safety of your principal. A large return isn't worth chasing if it risks the money that produces it. Before lending or investing, check that you can get your gold back.",
+      "source": {
+        "ref": "Seven Cures for a Lean Purse: the third and fourth cures"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-08",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "Arkad's last three cures aren't about money at all. They're about the man earning it.",
+      "body": "The fifth cure is to own your own home, so rent stops draining your purse and your family has a settled place. The sixth is to **insure a future income**: provide in advance for old age and for your family if you're gone. The seventh and last is to **increase thy ability to earn**: study, grow more skilled, and act in ways that let you respect yourself.",
+      "deeper": "The seventh cure is the one that keeps the others moving. Arkad ties earning power to self-respect: paying debts promptly, caring for your family, making a will, being considerate to those less fortunate. Saving protects what you have; becoming more capable raises what you can have.",
+      "source": {
+        "ref": "Seven Cures for a Lean Purse: the fifth to seventh cures"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-09",
+      "pillar": "money",
+      "format": "story",
+      "hook": "A man spent a whole night deciding whether to buy a flock of sheep. By morning, someone else owned it.",
+      "body": "In 'Meet the Goddess of Good Luck', Arkad's students argue about whether luck can be attracted. One trader confesses that a farmer offered him a large flock at a fine price. He hesitated, waiting for a better moment, and others bought it and sold it on for far more. Another man admits he passed on a sound land deal because new robes tempted him more. The verdict: luck favors the man who acts on opportunity.",
+      "deeper": "Clason calls the culprit procrastination, and the students recognise it in themselves. The chapter's conclusion is that good luck isn't a gift dropped on the lucky. It shows up as opportunities, and it goes to men who are ready to take them when they come.",
+      "source": {
+        "ref": "Meet the Goddess of Good Luck"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-10",
+      "pillar": "money",
+      "format": "quote",
+      "hook": "A rich man sent his son away with gold and a clay tablet. The son came back knowing which was worth more.",
+      "body": "In 'The Five Laws of Gold', the caravan master Kalabab tells how Arkad sent his son Nomasir out into the world for ten years with two gifts: gold, and five laws written on clay. The first law is the one-tenth rule again, now framed as a promise. Save at least a tenth to build an estate for your future and your family, and gold will come to you more and more readily.",
+      "deeper": "The other four laws: gold works hard for the owner who finds it profitable employment; it clings to the cautious owner who invests on the advice of people wise in handling it; it slips away from the man who invests in things he doesn't understand; and it flees the man who chases impossible earnings or follows the advice of tricksters.",
+      "quote": {
+        "text": "Gold cometh gladly and in increasing quantity to any man who will put by not less than one-tenth of his earnings",
+        "attribution": "George S. Clason, The Richest Man in Babylon, 'The Five Laws of Gold'"
+      },
+      "source": {
+        "ref": "The Five Laws of Gold"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-11",
+      "pillar": "money",
+      "format": "story",
+      "hook": "Nomasir lost his father's gold the way most men do: a rigged bet, then a business he didn't understand.",
+      "body": "Away from home, Nomasir lost part of the gold on a horse race fixed by smooth new friends, then more in a shop bought with a partner, a business he didn't understand. Broke, he finally read the tablet. He took work, saved a tenth, and later invested only alongside men who understood the trade. He came home with far more than he'd been given.",
+      "deeper": "Each loss maps neatly onto a law: unfamiliar ventures and tricksters' advice. Nomasir's recovery maps onto the rest: steady saving, careful partners, money put to work. Clason's point is that the laws are not theory. They are what you discover the hard way if no one hands them to you first.",
+      "source": {
+        "ref": "The Five Laws of Gold"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-12",
+      "pillar": "money",
+      "format": "quote",
+      "hook": "A gold lender kept one line carved inside the lid of his box. It's worth carving into yours.",
+      "body": "In 'The Gold Lender of Babylon', Rodan the spearmaker has received fifty pieces of gold from the king, and his sister wants it for her husband's business. He asks Mathon, the gold lender, what to do. Mathon shows him the tokens left by borrowers, good and bad, and explains how to judge a loan: will it come back, and from what?",
+      "quote": {
+        "text": "Better a little caution than a great regret.",
+        "attribution": "George S. Clason, The Richest Man in Babylon, 'The Gold Lender of Babylon'"
+      },
+      "source": {
+        "ref": "The Gold Lender of Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-13",
+      "pillar": "money",
+      "format": "story",
+      "hook": "An army hammered at Babylon's gates while its own soldiers were far away. The city held for one reason.",
+      "body": "In 'The Walls of Babylon', the main armies are away fighting in the east when the Assyrians attack. Old Banzar guards the passage to the walls, and frightened citizens keep asking him whether they are safe. They are, because the walls were built strong long before anyone needed them. Clason's moral: no one can afford to be without protection, and it has to be built in advance.",
+      "deeper": "Clason names the modern equivalents himself: insurance, savings and dependable investments. You can't build a wall while the enemy is at the gate, and you can't buy cover after the accident. The time to protect your family is when it seems unnecessary.",
+      "source": {
+        "ref": "The Walls of Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-14",
+      "pillar": "money",
+      "format": "story",
+      "hook": "A man who'd been sold as a slave came home and paid back every debt. That, he said, is what a free man does.",
+      "body": "In 'The Camel Trader of Babylon', Dabasir finds young Tarkad hungry and avoiding the people he owes, Dabasir among them. Dabasir tells his own story: as a young man he lived beyond his means, ran from his debts, and ended up sold as a slave in Syria. Escaping across the desert, he realised the difference between a slave and a free man is whether you face your problems or run from them. He went home and paid everyone back.",
+      "deeper": "Dabasir's line on his own turnaround is one of the book's best known: where the determination is, the way can be found. It's an old-fashioned idea of debt as a matter of character rather than arithmetic, but it captures something real. Avoiding creditors keeps a man small. Facing them, with a plan, gives him back his self-respect.",
+      "source": {
+        "ref": "The Camel Trader of Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-15",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "Ten, seventy, twenty: a simple plan for getting out of debt without starving your family.",
+      "body": "'The Clay Tablets from Babylon' tells how Dabasir cleared his debts. He split everything he earned three ways. **One-tenth** he kept as savings. **Seven-tenths** paid for his home, food and a little pleasure. **Two-tenths** were divided fairly among his creditors, and he went to each of them to explain the plan. The plan works because it keeps saving even while repaying.",
+      "deeper": "Clason frames the chapter with letters from a modern couple who try the same split on their own debts and report that it worked for them. The point of keeping the tenth even while in debt is psychological as much as financial: you stop feeling like a man who only ever owes, and start feeling like one who is building something.",
+      "source": {
+        "ref": "The Clay Tablets from Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-16",
+      "pillar": "money",
+      "format": "story",
+      "hook": "A rich merchant told his lazy grandson that the luckiest thing that ever happened to him was being a slave.",
+      "body": "In the final story, Sharru Nada, a merchant prince, travels with Hadan Gula, grandson of his old partner, who thinks work is for slaves. Sharru Nada reveals that he was once a slave himself. A fellow slave, the farmer Megiddo, taught him to treat work as a friend and do it well. That attitude, he says, is what turned his life around. His point: work done willingly is a road out, not a sentence.",
+      "deeper": "The title is a deliberate twist. Sharru Nada's luck wasn't gold falling into his lap; it was meeting someone who changed how he saw work. He tells Hadan Gula that nothing takes the place of work, and that respect, freedom and wealth all came through it.",
+      "source": {
+        "ref": "The Luckiest Man in Babylon"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-17",
+      "pillar": "money",
+      "format": "challenge",
+      "hook": "You can start the oldest money rule in the book in about five minutes, before your next payday.",
+      "body": "Set up an automatic transfer of at least a tenth of your pay into a separate savings account, scheduled for the day your salary lands. Do it before you plan any other spending. If a tenth isn't possible yet, start with what is and raise it later; Arkad's point was the habit, not the number. Then leave its earnings alone.",
+      "source": {
+        "ref": "The Richest Man in Babylon; Seven Cures for a Lean Purse"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-18",
+      "pillar": "money",
+      "format": "reflection",
+      "hook": "Whose money advice are you following, and do they actually know the trade?",
+      "body": "Arkad lost his first savings by trusting a brickmaker about jewels. Think about where your money ideas come from: a friend's tip, a colleague, a confident stranger online. Do they have real experience in that field? Have they kept money in it, or only talked about it? Who would be your Algamish, someone you could actually ask?",
+      "source": {
+        "ref": "The Richest Man in Babylon; The Five Laws of Gold"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "richest-man-in-babylon-19",
+      "pillar": "money",
+      "format": "recap",
+      "hook": "Three things to carry out of Babylon.",
+      "body": "1. **Pay yourself first.** Keep at least a tenth of all you earn, before anyone else is paid, and let its earnings keep working.\n2. **Guard it.** Invest only where your principal is safe and the advice comes from people who know the trade. Better a little caution than a great regret.\n3. **Build yourself.** Face your debts with a plan, protect your family in advance, and keep growing your ability to earn.",
+      "source": {
+        "ref": "Whole book"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
