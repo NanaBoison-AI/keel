@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ai-automation-smes",
+    "title": "AI automation for small businesses",
+    "brief": "Document/invoice processing, email triage and reporting automations for SMEs: Ghanaian businesses (Paystack, Mobile Money) and international clients",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "upwork-ai-integration",
+    "title": "AI integration gigs on Upwork",
+    "brief": "Chatbots, RAG over company docs, internal AI tools; positioning his AWS/database background; profile, proposals, first reviews",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "productized-data-cleanup",
+    "title": "Messy data → clean database & dashboard",
+    "brief": "A fixed-price, fixed-scope productized service using AI for extraction and cleaning, with human QA",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "ai-workshops-local",
+    "title": "AI workshops for local teams",
+    "brief": "Half-day practical AI training for Accra businesses: safe use, prompts, workflows; pricing and finding the first host company",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "whatsapp-assistants",
+    "title": "WhatsApp assistants for local businesses",
+    "brief": "Order, FAQ and booking assistants for shops and services; verify WhatsApp Business Platform access and costs from Ghana",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "technical-writing",
+    "title": "AI-assisted technical documentation",
+    "brief": "Docs, tutorials and API references for dev-tool and SaaS companies, with AI drafting and expert editing",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "automation-templates",
+    "title": "Selling automation workflows",
+    "brief": "Reusable automation templates (e.g. n8n/Make/Zapier) sold on marketplaces or directly; verify payouts to Ghana",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "ai-readiness-audits",
+    "title": "AI readiness audits",
+    "brief": "Fixed-price assessment for companies: where AI helps, data readiness, risks, a 90-day plan",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "content-repurposing",
+    "title": "Content repurposing for businesses",
+    "brief": "Turning one long piece (webinar, podcast) into many assets with AI and human editing; retainers",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "micro-tool",
+    "title": "A small paid tool",
+    "brief": "Only after the service months: turn a repeated client need into a simple paid tool; verify a payment route for Ghana first",
+    "status": "queued",
+    "timely": false
+  }
+]

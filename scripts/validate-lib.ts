@@ -1,6 +1,7 @@
 import {
   BuilderTopics,
   Curriculum,
+  EarnModels,
   Pack,
   Queue,
   PACK_FOLDERS,
@@ -25,7 +26,11 @@ const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 export interface ValidateContext {
   /** Ids in builder-topics.json; undefined when the file is missing. */
   topicIds?: Set<string>;
+  /** Ids in earn-models.json; undefined when the file is missing. */
+  modelIds?: Set<string>;
 }
+
+const trackOf = (p: Pack) => p.track ?? "builder";
 
 /** Pure validation: takes loaded JSON, returns problems. */
 export function validatePacks(
@@ -96,6 +101,9 @@ export function validatePacks(
         if (card.code) p("code is only allowed in build packs");
         if (card.project) p("project is only allowed in build packs");
         if (card.format === "project") p('format "project" is only allowed in build packs');
+        if (card.task) p("task is only allowed in earn weeks");
+        if (card.economics) p("economics is only allowed in earn weeks");
+        if (card.decision) p("decision is only allowed in earn weeks");
       }
       if (pack.type === "standalone" && card.pillar !== pack.pillar) {
         p(`card pillar "${card.pillar}" must match standalone pack pillar "${pack.pillar}"`);
@@ -153,6 +161,9 @@ export function validatePacks(
       }
     }
     if (pack.type === "build") validateBuild(file, pack, ctx, buildWeeks, problems);
+    else if (pack.track || pack.modelId || pack.stage) {
+      problems.push({ file, rule: "track, modelId and stage are only allowed in build packs" });
+    }
     if (pack.type === "briefing") {
       if (!pack.expiresAt) problems.push({ file, rule: "briefing requires expiresAt" });
       if (!pack.sources?.length)
@@ -162,42 +173,58 @@ export function validatePacks(
     }
   }
 
+  validateEarnSequence(packs, problems);
   return { problems, packs: packs.map((p) => p.pack) };
 }
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-/** Builder week rules (see CLAUDE.md §5 and §9c). */
+/** Weekly Mentor packs: Builder (§9c) and Earn (§9d) weeks share the shape; each track adds rules. */
 function validateBuild(
   file: string,
   pack: Pack,
   ctx: ValidateContext,
-  buildWeeks: Map<string, string>,
+  weeks: Map<string, string>,
   problems: Problem[],
 ) {
+  const track = trackOf(pack);
+  const earn = track === "earn";
   const bad = (rule: string, cardId?: string) =>
-    problems.push({ file, cardId, rule: `build pack ${rule}` });
+    problems.push({ file, cardId, rule: `${earn ? "earn" : "build"} pack ${rule}` });
   if (pack.origin !== "ai") bad('must have origin "ai"');
   if (pack.pillar !== "mentor") bad('must have pillar "mentor"');
   for (const c of pack.cards)
     if (c.pillar !== "mentor") bad('cards must have pillar "mentor"', c.id);
 
-  const idMatch = /^build-(\d{4}-w\d{2})$/.exec(pack.id);
-  if (!idMatch) bad("id must be build-YYYY-wNN");
+  const prefix = earn ? "earn" : "build";
+  const idMatch = new RegExp(`^${prefix}-(\\d{4}-w\\d{2})$`).exec(pack.id);
+  if (!idMatch) bad(`id must be ${prefix}-YYYY-wNN`);
   if (!pack.weekOf) bad("requires weekOf (the Monday of its ISO week)");
   else {
     if (mondayOf(pack.weekOf) !== pack.weekOf) bad(`weekOf ${pack.weekOf} must be a Monday`);
     if (idMatch && isoWeekId(pack.weekOf) !== idMatch[1]) {
       bad(`weekOf ${pack.weekOf} is in ISO week ${isoWeekId(pack.weekOf)}, not ${idMatch[1]}`);
     }
-    const other = buildWeeks.get(pack.weekOf);
-    if (other) bad(`duplicate build pack for weekOf ${pack.weekOf} (also ${other})`);
-    buildWeeks.set(pack.weekOf, file);
+    const key = `${track}:${pack.weekOf}`;
+    const other = weeks.get(key);
+    if (other) bad(`duplicate ${track} week for weekOf ${pack.weekOf} (also ${other})`);
+    weeks.set(key, file);
   }
-  if (!pack.topicId) bad("requires topicId");
-  else if (!ctx.topicIds) bad("needs content/builder-topics.json to check topicId");
-  else if (!ctx.topicIds.has(pack.topicId))
-    bad(`topicId "${pack.topicId}" is not in builder-topics.json`);
+
+  if (earn) {
+    if (pack.topicId) bad("must not have a topicId (that is for Builder weeks)");
+    if (!pack.modelId) bad("requires modelId");
+    else if (!ctx.modelIds) bad("needs content/earn-models.json to check modelId");
+    else if (!ctx.modelIds.has(pack.modelId))
+      bad(`modelId "${pack.modelId}" is not in earn-models.json`);
+    if (pack.stage === undefined) bad("requires stage (1–4)");
+  } else {
+    if (pack.modelId || pack.stage !== undefined) bad("modelId and stage are only for earn weeks");
+    if (!pack.topicId) bad("requires topicId");
+    else if (!ctx.topicIds) bad("needs content/builder-topics.json to check topicId");
+    else if (!ctx.topicIds.has(pack.topicId))
+      bad(`topicId "${pack.topicId}" is not in builder-topics.json`);
+  }
 
   if (pack.cards.length !== 7)
     bad(`must have exactly 7 cards, Monday to Sunday (has ${pack.cards.length})`);
@@ -219,9 +246,76 @@ function validateBuild(
       if (c.project) bad("only the Saturday card may have a project", c.id);
     }
     if (i === 6 && c.format !== "recap") bad('Sunday card must be format "recap"', c.id);
-    if (i <= 4 && !c.source?.url) bad(`${day} card requires source.url`, c.id);
+
+    if (earn) {
+      if (c.code) bad("code is only allowed in Builder weeks", c.id);
+      if (i <= 4 && !c.task) bad(`${day} card requires a task`, c.id);
+      if (i > 4 && c.task) bad(`only Mon–Fri cards may have a task`, c.id);
+      if (i === 0 && !c.source?.url) bad("Mon card requires source.url", c.id);
+      const economicsHere = pack.stage === 1 && i === 0;
+      if (economicsHere && !c.economics) bad("stage 1 Mon card requires economics", c.id);
+      if (!economicsHere && c.economics)
+        bad("economics is only allowed on the stage 1 Mon card", c.id);
+      const decisionHere = pack.stage === 4 && i === 6;
+      if (decisionHere && !c.decision) bad("stage 4 Sun card requires a decision", c.id);
+      if (!decisionHere && c.decision)
+        bad("decision is only allowed on the stage 4 Sun card", c.id);
+    } else {
+      if (i <= 4 && !c.source?.url) bad(`${day} card requires source.url`, c.id);
+      if (c.task || c.economics || c.decision)
+        bad("task, economics and decision are only for earn weeks", c.id);
+    }
   });
   if (!pack.sources?.length) bad("requires non-empty sources");
+}
+
+/** Earn: stage n > 1 of a model must follow stage n − 1 of the same model in the previous week. */
+function validateEarnSequence(packs: { file: string; pack: Pack }[], problems: Problem[]) {
+  const earn = packs.filter((p) => p.pack.type === "build" && trackOf(p.pack) === "earn");
+  const byWeek = new Map(earn.filter((p) => p.pack.weekOf).map((p) => [p.pack.weekOf!, p.pack]));
+  for (const { file, pack } of earn) {
+    if (!pack.stage || pack.stage === 1 || !pack.weekOf) continue;
+    const prevWeek = addDays(pack.weekOf, -7);
+    const prev = byWeek.get(prevWeek);
+    if (!prev || prev.modelId !== pack.modelId || prev.stage !== pack.stage - 1) {
+      problems.push({
+        file,
+        rule: `earn pack stage ${pack.stage} of "${pack.modelId}" needs stage ${pack.stage - 1} of the same model in the previous week (${prevWeek})`,
+      });
+    }
+  }
+}
+
+/** earn-models.json: schema, unique ids, and every done model has all 4 stages. */
+export function validateEarnModels(raw: unknown, packs: Pack[]): Problem[] {
+  const file = "earn-models.json";
+  const problems: Problem[] = [];
+  const parsed = EarnModels.safeParse(raw);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      problems.push({ file, rule: `schema: ${issue.path.join(".")} — ${issue.message}` });
+    }
+    return problems;
+  }
+  const seen = new Set<string>();
+  for (const m of parsed.data) {
+    if (seen.has(m.id)) problems.push({ file, rule: `duplicate id "${m.id}"` });
+    seen.add(m.id);
+    if (m.status !== "done") continue;
+    const stages = new Set(
+      packs
+        .filter((p) => p.type === "build" && trackOf(p) === "earn" && p.modelId === m.id)
+        .map((p) => p.stage),
+    );
+    const missing = [1, 2, 3, 4].filter((n) => !stages.has(n));
+    if (missing.length) {
+      problems.push({
+        file,
+        rule: `"${m.id}" is done but is missing stage(s) ${missing.join(", ")}`,
+      });
+    }
+  }
+  return problems;
 }
 
 /** builder-topics.json: schema, unique ids, and every done topic has its build pack. */
@@ -236,7 +330,9 @@ export function validateBuilderTopics(raw: unknown, packs: Pack[]): Problem[] {
     return problems;
   }
   const seen = new Set<string>();
-  const built = new Set(packs.filter((p) => p.type === "build").map((p) => p.topicId));
+  const built = new Set(
+    packs.filter((p) => p.type === "build" && trackOf(p) === "builder").map((p) => p.topicId),
+  );
   for (const t of parsed.data) {
     if (seen.has(t.id)) problems.push({ file, rule: `duplicate id "${t.id}"` });
     seen.add(t.id);

@@ -34,6 +34,9 @@ function devContent(): Plugin {
               expiresAt: p.expiresAt,
               weekOf: p.weekOf,
               topicId: p.topicId,
+              track: p.type === "build" ? (p.track ?? "builder") : undefined,
+              modelId: p.modelId,
+              stage: p.stage,
             };
           });
           const index: ContentIndex = { generatedAt: new Date().toISOString(), packs };

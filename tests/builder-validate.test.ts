@@ -161,7 +161,7 @@ describe("build packs (Builder track)", () => {
       })),
     );
     // same id would also clash on file names; use the same weekOf under the same id twice
-    expectRule([a, { ...b }], "duplicate build pack for weekOf 2026-12-07");
+    expectRule([a, { ...b }], "duplicate builder week for weekOf 2026-12-07");
   });
   it("Builder cards may cite sources (Life lessons still may not)", () => {
     expect(rules(build()).some((r) => r.includes("may not contain source references"))).toBe(false);
