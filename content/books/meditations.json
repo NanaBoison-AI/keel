@@ -10,9 +10,252 @@
   "translation": "George Long (1862)",
   "summary": "A Roman emperor's private notes on staying steady, kind and clear-headed under pressure.",
   "estMinutes": 13,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-13",
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-12-03",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "Marcus Aurelius",
+        "title": "Meditations",
+        "subtitle": "A Roman emperor's private notes on staying steady under pressure.",
+        "cardRef": "meditations-01"
+      },
+      {
+        "id": "twenty-years",
+        "type": "number",
+        "duration": 11,
+        "value": "twenty years",
+        "label": "ruling the Roman Empire, much of it on military campaign",
+        "context": "In the margins of that life, he kept a private notebook.",
+        "cardRef": "meditations-01"
+      },
+      {
+        "id": "to-himself",
+        "type": "statement",
+        "duration": 10,
+        "text": "It wasn't written as a book. It's a man talking to himself, and that's why it still works on you.",
+        "emphasis": "a man talking to himself",
+        "cardRef": "meditations-01"
+      },
+      {
+        "id": "debts",
+        "type": "list",
+        "duration": 18,
+        "title": "Book 1 isn't philosophy. It's a list of debts.",
+        "items": [
+          "Gratitude, person by person",
+          "From his mother: piety and generosity",
+          "And a simple way of living, far from the habits of the rich",
+          "Not thanks in general: the specific trait from each person"
+        ],
+        "cardRef": "meditations-02"
+      },
+      {
+        "id": "expect-the-worst",
+        "type": "statement",
+        "duration": 10,
+        "text": "He expected the worst of people before breakfast, and it kept him calm.",
+        "emphasis": "it kept him calm",
+        "cardRef": "meditations-03"
+      },
+      {
+        "id": "morning-quote",
+        "type": "quote",
+        "duration": 14,
+        "text": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",
+        "attribution": "Meditations 2.1 (trans. George Long)",
+        "cardRef": "meditations-03"
+      },
+      {
+        "id": "judgment-flow",
+        "type": "flow",
+        "duration": 18,
+        "title": "Where the suffering comes from",
+        "steps": [
+          "Something happens",
+          "It arrives neutral",
+          "You attach a judgment",
+          "The judgment is what hurts"
+        ],
+        "cardRef": "meditations-04"
+      },
+      {
+        "id": "judgment-quote",
+        "type": "quote",
+        "duration": 13,
+        "text": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it.",
+        "attribution": "Meditations 8.47 (trans. George Long)",
+        "cardRef": "meditations-04"
+      },
+      {
+        "id": "first-ten-seconds",
+        "type": "statement",
+        "duration": 11,
+        "text": "You rarely control what happens. You often control the story you tell in the first ten seconds.",
+        "emphasis": "the first ten seconds",
+        "cardRef": "meditations-04"
+      },
+      {
+        "id": "obstacle",
+        "type": "compare",
+        "duration": 18,
+        "title": "The thing blocking your path can become the path",
+        "left": {
+          "label": "The obstacle",
+          "points": [
+            "A delay",
+            "An insult",
+            "A setback"
+          ]
+        },
+        "right": {
+          "label": "The practice",
+          "points": [
+            "In patience",
+            "In composure",
+            "Shows what you're made of"
+          ]
+        },
+        "cardRef": "meditations-05"
+      },
+      {
+        "id": "retreat",
+        "type": "statement",
+        "duration": 11,
+        "text": "The most reliable retreat costs nothing. It's inside you: on a bus, in a queue, in a car park.",
+        "emphasis": "inside you",
+        "cardRef": "meditations-06"
+      },
+      {
+        "id": "rising",
+        "type": "quote",
+        "duration": 11,
+        "text": "I am rising to the work of a human being.",
+        "attribution": "Meditations 5.1 (trans. George Long)",
+        "cardRef": "meditations-07"
+      },
+      {
+        "id": "dye",
+        "type": "cycle",
+        "duration": 18,
+        "title": "The soul is dyed by the thoughts",
+        "steps": [
+          "Choose the thoughts you want",
+          "Repeat them",
+          "They colour the mind",
+          "The mind returns to them"
+        ],
+        "cardRef": "meditations-08"
+      },
+      {
+        "id": "revenge",
+        "type": "statement",
+        "duration": 11,
+        "text": "When someone wrongs you, the real victory is to refuse to become like them.",
+        "emphasis": "refuse to become like them",
+        "cardRef": "meditations-09"
+      },
+      {
+        "id": "bee",
+        "type": "quote",
+        "duration": 12,
+        "text": "That which is not good for the swarm, neither is it good for the bee.",
+        "attribution": "Meditations 6.54 (trans. George Long)",
+        "cardRef": "meditations-10"
+      },
+      {
+        "id": "greek",
+        "type": "timeline",
+        "duration": 18,
+        "title": "How a private notebook became a book",
+        "events": [
+          {
+            "when": "In his lifetime",
+            "what": "Private notes, written in Greek, not Latin"
+          },
+          {
+            "when": "Later",
+            "what": "A heading added, often translated 'To Himself'"
+          },
+          {
+            "when": "Long after his death",
+            "what": "The notes become a book"
+          }
+        ],
+        "cardRef": "meditations-11"
+      },
+      {
+        "id": "ten-thousand",
+        "type": "number",
+        "duration": 13,
+        "value": "ten thousand",
+        "label": "years: don't act as though you have them",
+        "context": "While you can, be good. The result isn't panic; it's priorities.",
+        "cardRef": "meditations-12"
+      },
+      {
+        "id": "change-mind",
+        "type": "statement",
+        "duration": 11,
+        "text": "Following someone who shows you you're wrong is as free as sticking with your error.",
+        "emphasis": "as free",
+        "cardRef": "meditations-13"
+      },
+      {
+        "id": "wrestler",
+        "type": "compare",
+        "duration": 18,
+        "title": "Life is closer to wrestling than to dancing",
+        "left": {
+          "label": "The dancer",
+          "points": [
+            "Rehearses a known routine"
+          ]
+        },
+        "right": {
+          "label": "The wrestler",
+          "points": [
+            "Meets the sudden and unexpected",
+            "Stays balanced and ready",
+            "Keeps his footing when hit"
+          ]
+        },
+        "cardRef": "meditations-14"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 14,
+        "title": "Before you check your phone",
+        "text": "Name tomorrow's likely friction. Then add one line: 'I can't control that, but I can control how I answer.'",
+        "cardRef": "meditations-15"
+      },
+      {
+        "id": "book-one",
+        "type": "statement",
+        "duration": 11,
+        "text": "Who would you thank if you wrote your own Book 1 today? And have you told them?",
+        "emphasis": "have you told them?",
+        "cardRef": "meditations-16"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 18,
+        "items": [
+          "Your judgments are the part you control.",
+          "Prepare for friction in advance, and use it as practice.",
+          "Don't become what you resent. Keep the common good in view."
+        ],
+        "cardRef": "meditations-17"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "meditations-01",
