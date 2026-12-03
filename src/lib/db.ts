@@ -57,6 +57,16 @@ export interface ProjectCheckRow {
   checkedSteps: number[];
 }
 
+/** Watch: where the viewer is in a pack's Watch, so it resumes. */
+export interface WatchProgressRow {
+  packId: string;
+  sceneIndex: number;
+  /** Set when the Watch was played to the end. */
+  watchedAt?: number;
+  /** The watch.version this position belongs to; a newer Watch restarts from 0. */
+  watchVersion: number;
+}
+
 export class KeelDB extends Dexie {
   packs!: Table<PackRow, string>;
   progress!: Table<ProgressRow, string>;
@@ -66,6 +76,7 @@ export class KeelDB extends Dexie {
   daily!: Table<DailyRow, string>;
   settings!: Table<SettingRow, string>;
   projectChecks!: Table<ProjectCheckRow, string>;
+  watchProgress!: Table<WatchProgressRow, string>;
 
   constructor(name = "keel") {
     super(name);
@@ -80,6 +91,8 @@ export class KeelDB extends Dexie {
     });
     // v2: Builder weekend-project checklists. Existing tables and data are kept as they are.
     this.version(2).stores({ projectChecks: "cardId" });
+    // v3: Watch resume positions. Existing tables and data are kept as they are.
+    this.version(3).stores({ watchProgress: "packId" });
   }
 }
 
@@ -228,6 +241,7 @@ export const PERSONAL_TABLES = [
   "daily",
   "settings",
   "projectChecks",
+  "watchProgress",
 ] as const;
 
 /** Tick or untick one step of a Builder project checklist. */

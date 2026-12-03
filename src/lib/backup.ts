@@ -51,6 +51,17 @@ export const BackupSchema = z.object({
   projectChecks: z
     .array(z.object({ cardId: z.string(), checkedSteps: z.array(z.number().int().min(0)) }))
     .default([]),
+  // Added with Watch; older backups don't have it.
+  watchProgress: z
+    .array(
+      z.object({
+        packId: z.string(),
+        sceneIndex: z.number().int().min(0),
+        watchedAt: z.number().optional(),
+        watchVersion: z.number().int().min(1),
+      }),
+    )
+    .default([]),
 });
 export type Backup = z.infer<typeof BackupSchema>;
 

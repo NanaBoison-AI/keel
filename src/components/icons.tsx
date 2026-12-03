@@ -97,3 +97,20 @@ export const OpenBook = (p: P) => (
     <path d="M12 7v13" />
   </svg>
 );
+
+export const Play = ({ filled = true, ...p }: P & { filled?: boolean }) => (
+  <svg {...base} {...p} fill={filled ? "currentColor" : "none"}>
+    <path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z" />
+  </svg>
+);
+export const Pause = (p: P) => (
+  <svg {...base} {...p} fill="currentColor" stroke="none">
+    <rect x="6" y="4.5" width="4" height="15" rx="1.2" />
+    <rect x="14" y="4.5" width="4" height="15" rx="1.2" />
+  </svg>
+);
+export const Close = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
