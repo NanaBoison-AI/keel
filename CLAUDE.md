@@ -237,9 +237,46 @@ const Pack = z.object({
   track: z.enum(["builder", "earn"]).optional(), // build packs; missing = "builder"
   modelId: z.string().optional(), // Earn weeks: id in earn-models.json
   stage: z.number().int().min(1).max(4).optional(), // Earn weeks: week n of the model's 4
+  watch: Watch.optional(), // books, briefings, Life lessons: the animated Watch script (§9e)
   cards: z.array(Card).min(1),
 });
 ```
+
+### Watch scripts (`watch`)
+
+A Watch is a small script the app animates itself (no video, no audio; see §9e):
+
+```ts
+const SceneBase = {
+  id: z.string().regex(/^[a-z0-9-]+$/), // unique within the watch
+  duration: z.number().int().min(3).max(20), // seconds on screen
+  cardRef: z.string().optional(), // id of the card this scene retells (for "Open card")
+};
+const Scene = z.discriminatedUnion("type", [
+  { type: "title", kicker?: ≤40, title: ≤80, subtitle?: ≤120 },
+  { type: "statement", text: ≤140, emphasis?: ≤40 }, // emphasis is a substring of text
+  { type: "list", title: ≤80, items: 2–5 × ≤80 },
+  { type: "compare", title?: ≤80, left/right: { label: ≤30, points: 1–4 × ≤70 } },
+  { type: "number", value: ≤16, label: ≤80, context?: ≤120 },
+  { type: "flow", title?: ≤80, steps: 2–6 × ≤50 },
+  { type: "cycle", title?: ≤80, steps: 3–6 × ≤40 },
+  { type: "timeline", title?: ≤80, events: 2–6 × { when: ≤24, what: ≤80 } },
+  { type: "chart", kind: "bar" | "line", title: ≤80, unit?: ≤12,
+    points: 2–8 × { label: ≤16, value: number }, sourceNote: ≤100 },
+  { type: "quote", text: ≤240, attribution: ≤100 },
+  { type: "action", title: ≤40, text: ≤160 }, // "Try this"
+  { type: "recap", items: exactly 3 × ≤90 },
+]); // each with ...SceneBase; the exact zod is in schema/content.ts
+const Watch = z.object({
+  version: z.number().int().min(1), // bump when the watch changes
+  scenes: z.array(Scene).min(6).max(30),
+});
+```
+
+`WATCH_REQUIRED_FROM` (in `schema/content.ts`) is the date the Watch feature shipped: books,
+briefings and Life lessons with `createdAt` on or after it must have a `watch`; older packs get one
+from the backfill task. `index.json` entries carry `watchSeconds` (the sum of scene durations) for
+packs with a Watch.
 
 `index.json` entries also carry `weekOf`, `topicId`, `track`, `modelId` and `stage` for build
 packs. A Builder week's `title` is the topic title (the app shows "Week 50 · <topic>"); an Earn
@@ -284,6 +321,20 @@ week's `title` is the model title (the app shows "<model> · Week 2 of 4").
 - `mentor-curriculum.json` validates against its own schema (below) and every `done` entry
   has `content/series/<id>.json` with `origin: "ai"`.
 - `queue.json` validates against its own schema (below) and every `done` entry has a pack file.
+- **Watch** (`watch`, §9e):
+  - Allowed only on `book`, `briefing`, and `series` packs with `origin: "ai"` (Life lessons);
+    forbidden on `standalone`, `build` and source series.
+  - Required on those packs when `createdAt >= WATCH_REQUIRED_FROM`; optional on older packs.
+  - Books: 15–30 scenes, 180–420 s in total. Briefings: 8–20 scenes, 90–240 s. Life lessons:
+    6–14 scenes, 60–200 s.
+  - First scene `title`, last `recap`; scene ids unique; `cardRef`, when present, is a card in the
+    same pack.
+  - Grounding: every `number.value` appears verbatim in some card's `hook`, `body`, `deeper` or
+    `quote.text` in the same pack; every `chart` has a `cardRef`; `emphasis` is a substring of its
+    scene's `text`.
+  - Quotes: Life lessons have no `quote` scenes. With `publicDomain: false`, a `quote` scene is
+    ≤ 15 words and equals the text of the pack's quote card. With `publicDomain: true`, it must be
+    taken from a quote already in the pack's cards. A Watch never adds a new quote.
 - Fail with a clear, human-readable message naming file, card id and rule.
 
 ### `content/queue.json`
@@ -398,7 +449,28 @@ Not shipped to the app.
    Earn cards render the weekday `task` ("About 2 h" + a checklist), the stage 1 `economics` box,
    the Saturday sprint ("Weekend sprint (~10 h)", "Tools") and the stage 4 `decision` ("Keep
    going if…" / "Stop if…", checkable). All checks are saved in `projectChecks` by card id.
-6. **Release rule:** a card with `releaseOn` is shown nowhere (Today, decks, Library, Journey,
+6. **Watch** (`/watch/:packId`, `src/app/Watch.tsx`) — the animated ~5-minute retelling of a
+   book, briefing or Life lesson (§9e), played from the pack's `watch` script.
+   - **Entry points:** a **"Watch · 5 min"** button (play icon; minutes from the Watch's total
+     duration) on Library rows, in the Deck header, and on Journey's Continue item and "This week"
+     briefing. Packs without a `watch` show no button.
+   - **Player:** full screen (no header or tab bar), safe areas honoured, screen kept on (wake
+     lock) while playing. A segmented progress bar at the top (one segment per scene, filling over
+     its `duration`). Tap the right half = next scene, left half = previous; press and hold =
+     pause, release = resume; swipe down or the close button = exit. A visible play/pause button
+     and keys (space, ←, →, Esc) do the same. Scene text is announced in an `aria-live="polite"`
+     region; screen-reader-only Previous/Next buttons.
+   - **Paused** (button or space): "Resume", "Open card" (when the scene has a `cardRef`: opens
+     the deck at that card), "Read the deck", "Close".
+   - **End:** the recap stays up with "Read the full deck", "Save the recap" (a Notebook snapshot
+     of the three recap items) and "Watch again".
+   - **Resume:** the position is saved in `watchProgress`; a Watch whose `version` changed, or
+     that was watched to the end, starts from the first scene.
+   - **Reduced motion:** no movement or scaling; scenes crossfade and still auto-advance.
+   - **Templates:** one component per scene type in `src/components/watch/`. Text never
+     overflows at 360×640 or on a large phone, light or dark. A dev-only route,
+     `/dev/watch-gallery`, plays every scene type with worst-case (max-length) text.
+7. **Release rule:** a card with `releaseOn` is shown nowhere (Today, decks, Library, Journey,
    mix) before that local date (`isReleased` in `src/lib/release.ts`). Build packs never enter
    the daily mix.
 
@@ -489,7 +561,7 @@ buildDailyStack({ date, packs, weights, affinity, seen, size }): CardRef[]
 
 - Build step copies all packs (except `queue.json`) to `dist/content/...` and writes
   `dist/content/index.json`:
-  `{ generatedAt, packs: [{ id, type, title, author, pillar, version, path, cardCount, estMinutes, expiresAt? }] }`.
+  `{ generatedAt, packs: [{ id, type, title, author, pillar, version, path, cardCount, estMinutes, expiresAt?, watchSeconds? }] }`.
 - On app launch (and when returning to foreground, at most every 30 min):
   fetch `index.json` (network-first, fall back to cache), then download any pack whose
   `version` is newer than the cached one. Packs are small; download all of them.
@@ -509,6 +581,8 @@ saves     : cardId, packId, savedAt, snapshot (hook, body, deeper, quote, source
 feedback  : cardId, pillar, signal ("less" | "expand" | "save"), at
 daily     : date, cardIds[], position
 settings  : key, value
+projectChecks : cardId, checkedSteps[]          (Builder/Earn checklists)
+watchProgress : packId, sceneIndex, watchedAt?, watchVersion   (Watch resume; v3)
 ```
 
 - **Backup:** export all personal tables (not `packs`) as `keel-backup-YYYY-MM-DD.json`.
@@ -717,6 +791,45 @@ may mark a model `skipped` himself to drop it early; then start the next model a
 the following week). A **timely** model may be added (`timely: true`) only for a genuinely new,
 verified opportunity.
 
+## 9e. Watch scripts (books, briefings, Life lessons)
+
+A Watch is an animated, story-style retelling of a pack, about 5 minutes for a book. The
+app animates it from a small JSON script, with no video and no audio. Not for standalone packs
+and not for Builder/Earn.
+
+### Grounding (non-negotiable)
+- A Watch **retells the pack's own cards**. It adds **no** new facts, numbers, names, quotes or
+  claims. If it isn't in the cards, it isn't in the Watch.
+- Set `cardRef` on every scene that retells a specific card (always for `chart` and `number`).
+- `number` values must appear verbatim in the cards (the validator checks this).
+- Quotes: a Watch may reuse the deck's existing quote (modern books: the single ≤15-word quote;
+  public-domain books: quotes from the PD text that already appear in the cards). It never adds
+  new quotes. Life lessons have no quote scenes.
+- Briefing charts use only numbers that appear in the briefing's cards, with the source in
+  `sourceNote`.
+
+### Shape
+| Pack | Scenes | Total |
+|---|---|---|
+| Book | 15–30 | 180–420 s (~3–7 min, aim ~5) |
+| Briefing | 8–20 | 90–240 s ("the week in ~2–3 minutes") |
+| Life lesson | 6–14 | 60–200 s |
+
+Start with `title` and end with `recap`. Follow the deck's order. Books: the big question →
+each core idea → how to apply it (`action`) → `recap`. Briefings: the week in headlines →
+one scene per major story (prefer `number`, `chart`, `timeline`, `compare`) → what to
+watch → `recap`.
+
+### Craft
+- **One idea per scene.** Short phrases, not sentences copied from cards: rewrite them for the
+  screen. Respect the max lengths.
+- **Visual variety:** at least 5 different scene types in a book Watch, and never 3
+  `statement` scenes in a row. Use `compare`, `flow`, `cycle` and `timeline` wherever the idea
+  has that shape.
+- **Durations follow reading time:** about 3 s plus 1 s per 12 words on screen, rounded. Lists
+  and diagrams get extra time for their reveals.
+- It must make sense with no sound and no prior reading.
+
 ---
 
 ## 10. Content pipeline (how scheduled tasks use this repo)
@@ -727,15 +840,19 @@ Scheduled Claude tasks clone this repo, read this file, and do one job per run.
 
 1. Pick the first `queued` item in `content/queue.json`; set it to `in_progress`.
 2. Write `content/books/<id>.json` per §5 and §9. Run the verification pass.
-3. Set the queue item to `done`. Run `npm ci && npm run validate`. Fix until it passes.
-4. Branch `content/book-<id>`, commit `content: add book <title>`, push, open a PR
+3. Write the pack's `watch` per §9e (required for packs created on or after
+   `WATCH_REQUIRED_FROM`).
+4. Set the queue item to `done`. Run `npm ci && npm run validate`. Fix until it passes.
+5. Branch `content/book-<id>`, commit `content: add book <title>`, push, open a PR
    titled `Book: <title> — <author>` with a short summary of the deck in the description.
 
 **Weekly briefing (Sunday evening UTC)**
 
 1. Research the past 7 days' economy and world news from reputable sources.
 2. Write `content/briefings/<YYYY-wNN>.json` (ISO week). Verification pass.
-3. `npm ci && npm run validate`. Commit `content: briefing <YYYY-wNN>` and push directly
+3. Write the pack's `watch` per §9e (required for packs created on or after
+   `WATCH_REQUIRED_FROM`).
+4. `npm ci && npm run validate`. Commit `content: briefing <YYYY-wNN>` and push directly
    to `main` (so it deploys for Monday).
 
 **Mentor lessons (weekly)**
@@ -744,8 +861,10 @@ Scheduled Claude tasks clone this repo, read this file, and do one job per run.
    `content/mentor-<id>` PR); set it to `in_progress`.
 2. Write `content/series/<id>.json` per §5 and §9b, following the item's `brief`.
 3. Re-read as a skeptical editor: remove any attribution, quote, invented fact or preachiness.
-4. Set the item to `done`. `npm ci && npm run validate && npm test`. Fix until green.
-5. Branch `content/mentor-<id>`, commit `content: add mentor lesson <title>`, push, open a
+4. Write the pack's `watch` per §9e (required for packs created on or after
+   `WATCH_REQUIRED_FROM`).
+5. Set the item to `done`. `npm ci && npm run validate && npm test`. Fix until green.
+6. Branch `content/mentor-<id>`, commit `content: add mentor lesson <title>`, push, open a
    PR titled `Mentor: <title>`.
 
 **Builder week (Saturday evening UTC, auto-publish)**
@@ -769,6 +888,16 @@ Scheduled Claude tasks clone this repo, read this file, and do one job per run.
 4. `npm ci && npm run validate && npm test`; fix until green.
 5. Commit `content: earn week <YYYY-wNN> — <model> (week n/4)` and push directly to `main`.
    If validation can't pass, open a draft PR via the REST API instead.
+
+**Watch backfill (daily until done, auto-publish)**
+1. Find packs that should have a Watch but don't: `book` packs, non-expired `briefing` packs,
+   and `series` packs with `origin: "ai"`. Oldest `createdAt` first, books before lessons
+   before briefings.
+2. Take up to 3. For each, write `watch` per §9e from the pack's existing cards **only**.
+   Do not change any card. Bump the pack `version` and set `updatedAt` to today.
+3. `npm ci && npm run validate && npm test`; fix until green.
+4. Commit `content: add watch to <ids>` and push directly to `main`. If nothing is left,
+   report "all packs have watches" and change nothing.
 
 **Rules for tasks:** never modify app code, schemas or workflows; only `content/`.
 If validation can't be made to pass, open a PR (or issue) describing the problem instead

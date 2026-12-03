@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { loadPacks } from "./scripts/validate-content";
-import { Pack, PACK_FOLDERS, type ContentIndex } from "./schema/content";
+import { Pack, PACK_FOLDERS, watchSeconds, type ContentIndex } from "./schema/content";
 
 /** In dev, serve /content/index.json and packs straight from ./content (build does this in build:index). */
 function devContent(): Plugin {
@@ -37,6 +37,7 @@ function devContent(): Plugin {
               track: p.type === "build" ? (p.track ?? "builder") : undefined,
               modelId: p.modelId,
               stage: p.stage,
+              watchSeconds: p.watch ? watchSeconds(p.watch) : undefined,
             };
           });
           const index: ContentIndex = { generatedAt: new Date().toISOString(), packs };

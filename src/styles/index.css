@@ -5,6 +5,8 @@
 @layer base {
   :root {
     --reader-size: 19px;
+    /* Brass (amber) as RGB channels, for the Watch highlight. */
+    --watch-amber: 242 160 61;
   }
   html,
   body,
@@ -54,6 +56,14 @@
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.3),
       0 4px 12px -3px rgba(0, 0, 0, 0.5);
+  }
+  /* The Watch player is full screen: keep its controls clear of the notch and home indicator. */
+  .watch-player {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+  .watch-end {
+    padding-bottom: 0.75rem;
   }
   .stack-surface {
     overscroll-behavior: none;

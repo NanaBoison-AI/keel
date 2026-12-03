@@ -5,6 +5,8 @@ import {
   Pack,
   Queue,
   PACK_FOLDERS,
+  WATCH_REQUIRED_FROM,
+  watchSeconds,
   type PackType,
 } from "../schema/content";
 import { addDays, isoWeekId, mondayOf } from "../src/lib/dates";
@@ -164,6 +166,7 @@ export function validatePacks(
     else if (pack.track || pack.modelId || pack.stage) {
       problems.push({ file, rule: "track, modelId and stage are only allowed in build packs" });
     }
+    validateWatch(file, pack, problems);
     if (pack.type === "briefing") {
       if (!pack.expiresAt) problems.push({ file, rule: "briefing requires expiresAt" });
       if (!pack.sources?.length)
@@ -175,6 +178,102 @@ export function validatePacks(
 
   validateEarnSequence(packs, problems);
   return { problems, packs: packs.map((p) => p.pack) };
+}
+
+type WatchKind = "book" | "briefing" | "lesson";
+/** Which packs may carry a Watch: books, briefings and Life lessons (ai series). */
+export function watchKind(pack: Pack): WatchKind | null {
+  if (pack.type === "book") return "book";
+  if (pack.type === "briefing") return "briefing";
+  if (pack.type === "series" && pack.origin === "ai") return "lesson";
+  return null;
+}
+const WATCH_SHAPE: Record<WatchKind, { scenes: [number, number]; seconds: [number, number] }> = {
+  book: { scenes: [15, 30], seconds: [180, 420] },
+  briefing: { scenes: [8, 20], seconds: [90, 240] },
+  lesson: { scenes: [6, 14], seconds: [60, 200] },
+};
+const KIND_LABEL: Record<WatchKind, string> = {
+  book: "book",
+  briefing: "briefing",
+  lesson: "Life lesson",
+};
+
+/** Watch scripts (§9e): where they are allowed or required, their shape, and grounding in the cards. */
+function validateWatch(file: string, pack: Pack, problems: Problem[]) {
+  const kind = watchKind(pack);
+  const w = pack.watch;
+  const bad = (rule: string, sceneId?: string) =>
+    problems.push({ file, rule: `watch${sceneId ? ` scene "${sceneId}"` : ""}: ${rule}` });
+  if (!kind) {
+    if (w)
+      bad(
+        `is only allowed on books, briefings and Life lessons (not ${pack.type === "series" ? "source series" : pack.type} packs)`,
+      );
+    return;
+  }
+  if (!w) {
+    if (pack.createdAt.slice(0, 10) >= WATCH_REQUIRED_FROM) {
+      bad(`is required on ${KIND_LABEL[kind]} packs created on or after ${WATCH_REQUIRED_FROM}`);
+    }
+    return;
+  }
+  const shape = WATCH_SHAPE[kind];
+  const n = w.scenes.length;
+  if (n < shape.scenes[0] || n > shape.scenes[1]) {
+    bad(`a ${KIND_LABEL[kind]} needs ${shape.scenes[0]}–${shape.scenes[1]} scenes (has ${n})`);
+  }
+  const total = watchSeconds(w);
+  if (total < shape.seconds[0] || total > shape.seconds[1]) {
+    bad(
+      `a ${KIND_LABEL[kind]} runs ${shape.seconds[0]}–${shape.seconds[1]} s in total (is ${total} s)`,
+    );
+  }
+  if (w.scenes[0]?.type !== "title") bad('first scene must be type "title"');
+  if (w.scenes[n - 1]?.type !== "recap") bad('last scene must be type "recap"');
+
+  const cardIds = new Set(pack.cards.map((c) => c.id));
+  const cardText = pack.cards
+    .map((c) => [c.hook, c.body, c.deeper ?? "", c.quote?.text ?? ""].join("\n"))
+    .join("\n");
+  const cardQuotes = pack.cards.flatMap((c) => (c.quote ? [c.quote.text] : []));
+  const ids = new Set<string>();
+  for (const sc of w.scenes) {
+    if (ids.has(sc.id)) bad("duplicate scene id", sc.id);
+    ids.add(sc.id);
+    if (sc.cardRef !== undefined && !cardIds.has(sc.cardRef)) {
+      bad(`cardRef "${sc.cardRef}" is not a card in this pack`, sc.id);
+    }
+    if (sc.type === "statement" && sc.emphasis !== undefined && !sc.text.includes(sc.emphasis)) {
+      bad(`emphasis "${sc.emphasis}" must appear in the scene's text`, sc.id);
+    }
+    if (sc.type === "number" && !cardText.includes(sc.value)) {
+      bad(`number "${sc.value}" must appear verbatim in one of the pack's cards`, sc.id);
+    }
+    if (sc.type === "chart" && !sc.cardRef) bad("chart scenes need a cardRef", sc.id);
+    if (sc.type === "quote") {
+      if (kind === "lesson") bad("Life lessons may not have quote scenes", sc.id);
+      else if (!pack.publicDomain) {
+        if (wordCount(sc.text) > 15) {
+          bad(
+            `quote in a non-public-domain pack must be ≤ 15 words (is ${wordCount(sc.text)})`,
+            sc.id,
+          );
+        }
+        if (!cardQuotes.includes(sc.text)) {
+          bad(
+            "quote must be the pack's own quote card text, word for word (a Watch never adds quotes)",
+            sc.id,
+          );
+        }
+      } else if (!cardQuotes.some((q) => q.includes(sc.text))) {
+        bad(
+          "quote must come from a quote already in the pack's cards (a Watch never adds quotes)",
+          sc.id,
+        );
+      }
+    }
+  }
 }
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];

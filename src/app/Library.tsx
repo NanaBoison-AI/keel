@@ -7,6 +7,7 @@ import { db } from "../lib/db";
 import { useLivePacks } from "../lib/hooks";
 import { PillarChip } from "../components/PillarChip";
 import { Bar } from "./Progress";
+import { WatchButton } from "../components/WatchButton";
 import type { Pack, PackType, PillarId } from "../../schema/content";
 import { hasReleasedCards, releasedCards, trackOf, weeklyTitle } from "../lib/release";
 import { localDate } from "../lib/dates";
@@ -152,8 +153,9 @@ export function Library() {
               : Math.min(r.cardIndex + 1, visible) / p.cards.length
             : 0;
           return (
-            <li key={p.id}>
-              <Link to={`/deck/${p.id}`} className="card-surface block active:opacity-80">
+            // The whole card opens the deck (a stretched link); the Watch button sits above it.
+            <li key={p.id} className="card-surface relative active:opacity-80">
+              <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <PillarChip pillar={p.pillar} />
                   <span
@@ -168,7 +170,12 @@ export function Library() {
                   )}
                 </div>
                 <h3 className="mt-2 font-display text-lg font-semibold leading-snug">
-                  {displayTitle(p)}
+                  <Link
+                    to={`/deck/${p.id}`}
+                    className="before:absolute before:inset-0 before:rounded-3xl before:content-['']"
+                  >
+                    {displayTitle(p)}
+                  </Link>
                 </h3>
                 <p className="font-sans text-xs text-ink/70 dark:text-paper/70">
                   {[
@@ -183,7 +190,8 @@ export function Library() {
                   {p.summary}
                 </p>
                 {value > 0 && <Bar value={value} className="mt-3" />}
-              </Link>
+              </div>
+              <WatchButton pack={p} className="relative mt-3" />
             </li>
           );
         })}

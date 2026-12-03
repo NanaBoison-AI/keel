@@ -6,6 +6,7 @@ import { useToast } from "../components/Toast";
 import { db, addFeedback, markSeen, saveProgress, toggleSave, undoLess } from "../lib/db";
 import { useAllPacks, useLivePacks, useSettings } from "../lib/hooks";
 import { Dots } from "./Progress";
+import { WatchButton } from "../components/WatchButton";
 import { suggestDecks } from "../lib/suggest";
 import { useAffinity, useSavedIds } from "../lib/session";
 import { releasedCards, weeklyTitle } from "../lib/release";
@@ -196,10 +197,13 @@ export function Deck() {
       onLess={onLess}
       header={
         <div>
-          <div className="px-5 pt-1 font-sans text-xs text-ink/70 dark:text-paper/70">
-            <Link to="/journey" className="flex min-h-[32px] items-center truncate">
-              ← {pack.type === "build" ? weeklyTitle(pack) : pack.title}
+          <div className="flex items-center gap-3 px-5 pt-1 font-sans text-xs text-ink/70 dark:text-paper/70">
+            <Link to="/journey" className="flex min-h-[32px] min-w-0 flex-1 items-center">
+              <span className="truncate">
+                ← {pack.type === "build" ? weeklyTitle(pack) : pack.title}
+              </span>
             </Link>
+            <WatchButton pack={pack} className="min-h-[36px] text-xs" />
           </div>
           <Dots total={cards.length} index={index} />
         </div>

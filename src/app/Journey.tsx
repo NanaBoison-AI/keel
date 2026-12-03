@@ -10,27 +10,39 @@ import type { Pack } from "../../schema/content";
 import { currentWeekPack } from "../lib/release";
 import { localDate } from "../lib/dates";
 import { ThisWeeksBuild } from "./ThisWeeksBuild";
+import { WatchButton } from "../components/WatchButton";
 
 function DeckRow({
   pack,
   note,
   cta,
   progress,
+  watch = false,
 }: {
   pack: Pack;
   note?: string;
   cta: string;
   progress?: number;
+  /** Show the Watch button when the pack has a Watch. */
+  watch?: boolean;
 }) {
   return (
-    <Link to={`/deck/${pack.id}`} className="card-surface block active:opacity-80">
+    // The whole card opens the deck (a stretched link); the Watch button sits above it.
+    <div className="card-surface relative active:opacity-80">
       <div className="flex items-center justify-between gap-3">
         <PillarChip pillar={pack.pillar} />
         <span className="font-sans text-xs text-ink/70 dark:text-paper/70">
           {pack.estMinutes} min
         </span>
       </div>
-      <h3 className="mt-2 font-display text-lg font-semibold leading-snug">{pack.title}</h3>
+      <h3 className="mt-2 font-display text-lg font-semibold leading-snug">
+        <Link
+          to={`/deck/${pack.id}`}
+          className="before:absolute before:inset-0 before:rounded-3xl before:content-['']"
+        >
+          {pack.title}
+        </Link>
+      </h3>
       {(pack.origin === "ai" || pack.author) && (
         <p className="font-sans text-xs text-ink/70 dark:text-paper/70">
           {pack.origin === "ai" ? "Written by Claude" : pack.author}
@@ -40,10 +52,13 @@ function DeckRow({
         {note ?? pack.summary}
       </p>
       {progress !== undefined && <Bar value={progress} className="mt-3" />}
-      <span className="mt-3 inline-block font-sans text-sm font-semibold text-sea dark:text-sea-light">
-        {cta} →
-      </span>
-    </Link>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-sans text-sm font-semibold text-sea dark:text-sea-light" aria-hidden>
+          {cta} →
+        </span>
+        {watch && <WatchButton pack={pack} className="relative" />}
+      </div>
+    </div>
   );
 }
 
@@ -117,6 +132,7 @@ export function Journey() {
           note={`Card ${current.cardIndex + 1} of ${currentPack.cards.length}`}
           cta="Resume"
           progress={(current.cardIndex + 1) / currentPack.cards.length}
+          watch
         />
       ) : (
         <p className="font-reading text-ink/70 dark:text-paper/70">
@@ -126,7 +142,7 @@ export function Journey() {
 
       <H>This week</H>
       {briefing ? (
-        <DeckRow pack={briefing} cta="Read the briefing" />
+        <DeckRow pack={briefing} cta="Read the briefing" watch />
       ) : (
         <div className="card-surface font-reading text-ink/75 dark:text-paper/75">
           Your first weekly briefing arrives Sunday evening.

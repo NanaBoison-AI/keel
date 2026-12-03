@@ -240,7 +240,7 @@ describe("Builder project checklists", () => {
     v1.close();
     const v2 = new KeelDB(name);
     await v2.open();
-    expect(v2.verno).toBe(2);
+    expect(v2.verno).toBe(3);
     expect(await v2.seen.get("old-card")).toEqual({ cardId: "old-card", seenAt: 1 });
     await v2.projectChecks.put({ cardId: "p", checkedSteps: [0] });
     expect(await v2.projectChecks.count()).toBe(1);

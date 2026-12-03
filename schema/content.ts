@@ -88,6 +88,122 @@ export const Card = z.object({
 });
 export type Card = z.infer<typeof Card>;
 
+/**
+ * Watch: an animated, story-style retelling of a pack, played by the app from this script (§9e).
+ * No video, no audio. Books, briefings and Life lessons only.
+ */
+const SceneBase = {
+  id: z.string().regex(/^[a-z0-9-]+$/), // unique within the watch
+  duration: z.number().int().min(3).max(20), // seconds on screen
+  cardRef: z.string().optional(), // id of the card this scene retells ("Open card")
+};
+const Steps = (min: number, max: number, len: number) =>
+  z.array(z.string().max(len)).min(min).max(max);
+const Side = z.object({ label: z.string().max(30), points: Steps(1, 4, 70) });
+
+export const Scene = z.discriminatedUnion("type", [
+  z.object({
+    ...SceneBase,
+    type: z.literal("title"),
+    kicker: z.string().max(40).optional(),
+    title: z.string().max(80),
+    subtitle: z.string().max(120).optional(),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("statement"),
+    text: z.string().max(140),
+    emphasis: z.string().max(40).optional(), // must be a substring of text
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("list"),
+    title: z.string().max(80),
+    items: Steps(2, 5, 80),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("compare"),
+    title: z.string().max(80).optional(),
+    left: Side,
+    right: Side,
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("number"),
+    value: z.string().max(16),
+    label: z.string().max(80),
+    context: z.string().max(120).optional(),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("flow"),
+    title: z.string().max(80).optional(),
+    steps: Steps(2, 6, 50),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("cycle"),
+    title: z.string().max(80).optional(),
+    steps: Steps(3, 6, 40),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("timeline"),
+    title: z.string().max(80).optional(),
+    events: z
+      .array(z.object({ when: z.string().max(24), what: z.string().max(80) }))
+      .min(2)
+      .max(6),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("chart"),
+    kind: z.enum(["bar", "line"]),
+    title: z.string().max(80),
+    unit: z.string().max(12).optional(),
+    points: z
+      .array(z.object({ label: z.string().max(16), value: z.number() }))
+      .min(2)
+      .max(8),
+    sourceNote: z.string().max(100),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("quote"),
+    text: z.string().max(240),
+    attribution: z.string().max(100),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("action"),
+    title: z.string().max(40),
+    text: z.string().max(160),
+  }),
+  z.object({
+    ...SceneBase,
+    type: z.literal("recap"),
+    items: z.array(z.string().max(90)).length(3),
+  }),
+]);
+export type Scene = z.infer<typeof Scene>;
+export type SceneType = Scene["type"];
+
+export const Watch = z.object({
+  version: z.number().int().min(1), // bump when the watch changes
+  scenes: z.array(Scene).min(6).max(30),
+});
+export type Watch = z.infer<typeof Watch>;
+
+/**
+ * Packs (books, briefings, Life lessons) created on or after this date must have a Watch.
+ * Older packs are optional until the backfill task adds one. Set to the day the Watch PR merged.
+ */
+export const WATCH_REQUIRED_FROM = "2026-12-03";
+
+/** Total running time of a Watch, in seconds. */
+export const watchSeconds = (w: Watch) => w.scenes.reduce((s, x) => s + x.duration, 0);
+
 export const Pack = z.object({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -112,6 +228,7 @@ export const Pack = z.object({
   track: z.enum(["builder", "earn"]).optional(),
   modelId: z.string().optional(), // earn weeks: id in earn-models.json
   stage: z.number().int().min(1).max(4).optional(), // earn weeks: week n of the model's 4
+  watch: Watch.optional(), // books, briefings, Life lessons: see §9e
   cards: z.array(Card).min(1),
 });
 export type Pack = z.infer<typeof Pack>;
@@ -189,6 +306,8 @@ export interface IndexEntry {
   track?: "builder" | "earn";
   modelId?: string;
   stage?: number;
+  /** Total Watch duration in seconds, when the pack has a Watch. */
+  watchSeconds?: number;
 }
 export interface ContentIndex {
   generatedAt: string;
