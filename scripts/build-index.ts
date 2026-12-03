@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadPacks } from "./validate-content";
-import { Pack, PACK_FOLDERS, type ContentIndex } from "../schema/content";
+import { Pack, PACK_FOLDERS, watchSeconds, type ContentIndex } from "../schema/content";
 
 const base = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { files } = loadPacks();
@@ -31,6 +31,7 @@ for (const f of files) {
     track: pack.type === "build" ? (pack.track ?? "builder") : undefined,
     modelId: pack.modelId,
     stage: pack.stage,
+    watchSeconds: pack.watch ? watchSeconds(pack.watch) : undefined,
   });
 }
 const index: ContentIndex = { generatedAt: new Date().toISOString(), packs };
