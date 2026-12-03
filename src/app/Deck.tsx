@@ -35,10 +35,12 @@ export function Deck() {
 
   // Initial position: resume where the reader left off (restart if the deck was completed).
   useEffect(() => {
-    if (!pack || init.current === pack.id) return;
+    // Re-initialise for a different deck, or a different ?card= link into the same deck.
+    const initKey = `${pack?.id}|${startCard ?? ""}`;
+    if (!pack || init.current === initKey) return;
     (async () => {
       const row = await db.progress.get(pack.id);
-      init.current = pack.id;
+      init.current = initKey;
       setFinished(false);
       const visible = releasedCards(pack);
       const linked = startCard ? visible.findIndex((c) => c.id === startCard) : -1;

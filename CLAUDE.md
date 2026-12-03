@@ -47,7 +47,7 @@ Every card belongs to exactly one pillar. Nine are book-based; **Mentor** is AI-
 | `work`       | Work & Productivity    |             10 | Focus, career, leadership, negotiation, habits                 |
 | `body`       | Body                   |              8 | Strength, sleep, nutrition, energy                             |
 | `competence` | Competence             |              7 | Practical skills: home repair, cooking, first aid, car, crisis |
-| `mentor`     | Mentor                 |             10 | Original AI-written lessons. Life track: "Things I would teach a human whom I want to succeed in life". Builder track: one tech topic a week for a systems developer (AI at work, databases, AWS, DevOps, APIs). |
+| `mentor`     | Mentor                 |             10 | Original AI-written lessons. Life track: "Things I would teach a human whom I want to succeed in life". Builder track: one tech topic a week for a systems developer (AI at work, databases, AWS, DevOps, APIs). Earn track: making side income with AI, one model over 4 weeks. |
 
 Weights are user-adjustable in Settings (they must always sum to 100; the UI normalizes).
 
@@ -89,10 +89,11 @@ No backend. No database server. No environment secrets.
 │   ├── briefings/            ← weekly briefings, e.g. 2026-w46.json
 │   ├── series/               ← multi-card themed series, e.g. better-listener.json
 │   ├── standalone/           ← loose cards grouped by pillar, e.g. family.json
-│   ├── builds/               ← Builder weeks, e.g. build-2026-w50.json
+│   ├── builds/               ← weekly Mentor packs: Builder build-2026-w50.json, Earn earn-2026-w50.json
 │   ├── queue.json            ← books waiting to be generated (NOT shipped to the app)
 │   ├── mentor-curriculum.json ← Mentor lesson topics (NOT shipped)
-│   └── builder-topics.json   ← Builder topic backlog (NOT shipped)
+│   ├── builder-topics.json   ← Builder topic backlog (NOT shipped)
+│   └── earn-models.json      ← Earn model backlog (NOT shipped)
 ├── schema/
 │   └── content.ts            ← zod schemas (single source of truth for content shape)
 ├── scripts/
@@ -195,6 +196,22 @@ const Card = z.object({
       teardown: z.string().max(300).optional(), // how to remove cloud resources
     })
     .optional(),
+  // Earn track only (earn weeks):
+  task: z // Mon–Fri: the ~2 h task
+    .object({
+      minutes: z.number().int().min(15).max(150),
+      steps: z.array(z.string().max(200)).min(2).max(6),
+    })
+    .optional(),
+  economics: z // stage 1 Monday: the honesty box (each field z.string().max(220))
+    .object({ startupCost, timeToFirstSale, paymentRoute, commonFailure, suits, notFor })
+    .optional(),
+  decision: z // stage 4 Sunday: the go/no-go
+    .object({
+      goIf: z.array(z.string().max(200)).min(2).max(5),
+      stopIf: z.array(z.string().max(200)).min(2).max(5),
+    })
+    .optional(),
 });
 
 const Pack = z.object({
@@ -216,13 +233,17 @@ const Pack = z.object({
   expiresAt: z.string().optional(), // briefings only: createdAt + 21 days
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(), // briefings, builds
   weekOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), // builds: the Monday of the week
-  topicId: z.string().optional(), // builds: id in builder-topics.json
+  topicId: z.string().optional(), // Builder weeks: id in builder-topics.json
+  track: z.enum(["builder", "earn"]).optional(), // build packs; missing = "builder"
+  modelId: z.string().optional(), // Earn weeks: id in earn-models.json
+  stage: z.number().int().min(1).max(4).optional(), // Earn weeks: week n of the model's 4
   cards: z.array(Card).min(1),
 });
 ```
 
-`index.json` entries also carry `weekOf` and `topicId` for build packs. A build pack's `title` is
-the topic title (the app shows it as "Week 50 · <topic>").
+`index.json` entries also carry `weekOf`, `topicId`, `track`, `modelId` and `stage` for build
+packs. A Builder week's `title` is the topic title (the app shows "Week 50 · <topic>"); an Earn
+week's `title` is the model title (the app shows "<model> · Week 2 of 4").
 
 ### Cross-file rules enforced by `validate-content.ts`
 
@@ -242,14 +263,22 @@ the topic title (the app shows it as "Week 50 · <topic>").
   `content/series/`); no `author`, no `year`; `publicDomain` false; **no card may have a
   `quote`** and **no card may have `source`**; 6–10 cards; first card `format: "hook"` and last
   `format: "recap"` (both `mixable: false`); at least one `challenge` or `reflection` card.
-- Build packs (`type: "build"`, Builder track): `origin: "ai"`, `pillar: "mentor"`, every card
-  `pillar: "mentor"`; id `build-YYYY-wNN` and `weekOf` is the Monday of that ISO week;
-  `topicId` exists in `builder-topics.json`; exactly **7 cards**, card *i* (0–6) has
-  `releaseOn = weekOf + i days`, all `mixable: false`; card 5 (Saturday) is `format: "project"`
-  with `project`, and no other card has either; card 6 (Sunday) is `format: "recap"`; cards 0–4
-  each have `source.url` and the pack has non-empty `sources`; no `quote` anywhere; at most one
-  build pack per `weekOf`.
-- `releaseOn`, `code`, `project` and the `project` format are only allowed in build packs.
+- Build packs (`type: "build"`, both tracks): `origin: "ai"`, `pillar: "mentor"`, every card
+  `pillar: "mentor"`; id `build-YYYY-wNN` (Builder) or `earn-YYYY-wNN` (Earn), and `weekOf` is
+  the Monday of that ISO week; exactly **7 cards**, card *i* (0–6) has `releaseOn = weekOf + i
+  days`, all `mixable: false`; card 5 (Saturday) is `format: "project"` with `project`, and no
+  other card has either; card 6 (Sunday) is `format: "recap"`; non-empty `sources`; no `quote`
+  anywhere; at most one pack per **(track, weekOf)**.
+- Builder weeks only: `topicId` required and in `builder-topics.json`; cards 0–4 each have
+  `source.url`; `code` is Builder-only.
+- Earn weeks only: `modelId` in `earn-models.json`, `stage` 1–4, no `topicId`; cards 0–4 each
+  have a `task` (and only they may); card 0 has `source.url`; stage 1 card 0 has `economics`
+  (allowed nowhere else); stage 4 card 6 has `decision` (allowed nowhere else); stage *n > 1*
+  requires the same `modelId` at stage *n−1* in the previous week.
+- `releaseOn`, `code`, `project` and the `project` format are only allowed in build packs;
+  `task`, `economics`, `decision`, `track`, `modelId` and `stage` only in Earn/build packs as above.
+- `earn-models.json` validates against its own schema (below); every `done` model has all 4
+  stages (an `in_progress` model may be partial).
 - `builder-topics.json` validates against its own schema (below) and every `done` topic has a
   build pack with that `topicId`.
 - `mentor-curriculum.json` validates against its own schema (below) and every `done` entry
@@ -306,6 +335,22 @@ const BuilderTopics = z.array(BuilderTopic); // processed top to bottom
 
 Not shipped to the app either.
 
+### `content/earn-models.json`
+
+```ts
+const EarnModel = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  brief: z.string().max(400),
+  status: z.enum(["queued", "in_progress", "done", "skipped"]),
+  timely: z.boolean().default(false),
+  note: z.string().optional(), // e.g. why skipped, or the reader's go/no-go result
+});
+const EarnModels = z.array(EarnModel); // processed top to bottom
+```
+
+Not shipped to the app.
+
 ---
 
 ## 6. The app
@@ -323,6 +368,8 @@ Not shipped to the app either.
      doesn't affect weights). If the build pack arrives after the stack was built, it is inserted
      at the reader's current position (the next card they see), never duplicated. It counts
      toward "done for today" like any other card.
+   - **Earn card:** the same for the Earn track, pinned right after the Builder card (12 + 2
+     when both are on). Each track's card is inserted, kept and removed independently.
 2. **Journey** — for long sessions (commutes).
    - **Continue** the current deck (resume at last card).
    - **This week** — latest non-expired briefing, if any.
@@ -331,20 +378,26 @@ Not shipped to the app either.
    - **This week's build** (top, when the Builder track is on and a build pack exists for the
      current week): topic, released days (each opens its card), locked days as "Unlocks Thu"
      with no content, and from Saturday the weekend project's progress.
+   - **This week's earn** (below it, when the Earn track is on): the same for the current Earn
+     week, shown as "<model> · Week n of 4", with the weekend sprint's progress from Saturday.
    - In-deck view: same card UI and the same progress stepper (dots) as Today, with a "← deck title"
      link above it (no "Card 7 of 16" count), finish screen with recap and "Next deck".
 3. **Library** — browse all packs, grouped/filterable by pillar and type.
    Show title, author, year, minutes, progress bar, "Public domain" badge where true.
    Build packs show as **"Build week"** under Mentor, titled "Week 50 · <topic>", with
    "Written by Claude". Past weeks are fully readable; the current week shows released cards only;
-   a week with nothing released yet is hidden.
+   a week with nothing released yet is hidden. Earn weeks show as **"Earn week"** (filter
+   "Earn"), titled "<model> · Week n of 4", grouped by model in stage order.
 4. **Notebook** — saved cards, grouped by pack, filterable by pillar. Saved cards store a
    **snapshot** of the card text, so they survive briefing expiry or pack edits.
 5. **Settings** — pillar weights (sliders, auto-normalized to 100), daily stack size,
    text size (4 steps), theme (system / light / dark), reset "less like this" signals,
    **Backup** (export JSON file) and **Restore** (import JSON file), keep screen on while
-   reading, **Builder track** toggle (default on; off = no pinned card and no Journey section,
-   packs stay in the Library), About.
+   reading, **Builder track** and **Earn track** toggles (default on; off = no pinned card and no
+   Journey section for that track, packs stay in the Library), About.
+   Earn cards render the weekday `task` ("About 2 h" + a checklist), the stage 1 `economics` box,
+   the Saturday sprint ("Weekend sprint (~10 h)", "Tools") and the stage 4 `decision` ("Keep
+   going if…" / "Stop if…", checkable). All checks are saved in `projectChecks` by card id.
 6. **Release rule:** a card with `releaseOn` is shown nowhere (Today, decks, Library, Journey,
    mix) before that local date (`isReleased` in `src/lib/release.ts`). Build packs never enter
    the daily mix.
@@ -608,6 +661,64 @@ Every card opens with a real hook. `body` is the short version; use `deeper` for
 
 ---
 
+## 9d. Earn track rules (Mentor, AI-written, researched)
+
+**Promise:** credible ways to earn side income with AI, with honest economics and steps the
+reader can actually take this week. **Never** "proven money-makers" and never income promises.
+
+**Reader:** lives in **Ghana**; ~2 h each weekday and ~10 h at the weekend; wants **side income**;
+is a developer (databases, AWS, DevOps, APIs), though models need not be dev-only.
+
+### The month (one model, 4 weekly packs, stages 1–4)
+| Stage | Theme | Weekend sprint |
+|---|---|---|
+| 1 | Pick & validate: the model, who pays, economics, Ghana payment route, risks | Talk to ≥5 potential buyers or run a real demand test |
+| 2 | Build the offer: scope, pricing, the AI workflow, quality control | Build the offer, a sample/demo and a one-page pitch |
+| 3 | First customers: where buyers are, outreach, profiles/listings | Send ~20 targeted pitches or launch the listing |
+| 4 | Deliver, price & decide: delivery, systems, repricing | Deliver or finish the test; Sunday = go/no-go `decision` |
+
+Each week: Mon–Fri cards each with a `task` of at most ~2 h (`minutes` ≤ 150), Sat `project`
+= weekend sprint (~10 h total, Sat+Sun), Sun `recap`. Every card opens with a real hook.
+
+### Honesty (non-negotiable)
+- Stage 1 card 0 carries `economics`: realistic startup cost, time to a *possible* first
+  sale, how he gets paid from Ghana, the most common way this fails, who it suits, who it doesn't.
+- No income promises or "you can make $X". Any earnings example is from a source you fetched,
+  attributed and labelled **self-reported**. Prefer "what the price depends on" over figures.
+- Say plainly that AI is the accelerator, not the business: the value is a real customer, a
+  real problem and quality he stands behind.
+- Saying "stop" is a valid outcome. The stage-4 `decision` gives honest, measurable criteria.
+
+### Ghana-specific accuracy
+- **Getting paid is checked every month.** Before recommending any route, verify on the
+  provider's **official** pages, fetched that run, that it works for Ghana residents (signup,
+  receiving, withdrawal) and what it costs. Sources conflict, e.g. on PayPal's status in Ghana,
+  so never rely on blogs or memory for this. Routes to check include marketplace payouts
+  (e.g. via Payoneer), multi-currency accounts, and Paystack for direct sales (note that
+  Ghana-based Paystack merchants are settled in cedis). If a model's buyers can't pay him
+  through a verified route, reject the model.
+- Platform availability, fees, terms and AI-disclosure rules come from official pages fetched
+  that run, cited with `source.url`, and listed in `sources`.
+- Tax: say he should check registration and obligations with the Ghana Revenue Authority.
+  No tax, legal or financial advice.
+- Consider local buyers (Ghanaian businesses, Mobile Money via Paystack) as well as
+  international ones.
+
+### Hard exclusions
+Fake reviews or testimonials; spam or mass unsolicited messaging; content farms; impersonation;
+passing off AI work as human where disclosure is required; anything breaking platform terms;
+"get rich" schemes, MLM, trading/crypto/betting signals; anything needing upfront fees to a
+"program".
+
+### Model choice
+Continue the `in_progress` model at the next stage. When a model finishes stage 4, mark it
+`done` and start the next `queued` model at stage 1. Skip models marked `skipped` (the reader
+may mark a model `skipped` himself to drop it early; then start the next model at stage 1
+the following week). A **timely** model may be added (`timely: true`) only for a genuinely new,
+verified opportunity.
+
+---
+
 ## 10. Content pipeline (how scheduled tasks use this repo)
 
 Scheduled Claude tasks clone this repo, read this file, and do one job per run.
@@ -645,6 +756,18 @@ Scheduled Claude tasks clone this repo, read this file, and do one job per run.
    version and code snippet against sources).
 4. `npm ci && npm run validate && npm test`; fix until green.
 5. Commit `content: builder week <YYYY-wNN> — <topic>` and push directly to `main`.
+   If validation can't pass, open a draft PR via the REST API instead.
+
+**Earn week (Saturday evening, auto-publish)**
+1. Target week = ISO week starting next Monday (unless the run names one). If
+   `content/builds/earn-<YYYY-wNN>.json` exists, stop.
+2. Find the latest earn pack. If its model is still `in_progress` and its stage < 4 → same
+   model, stage+1. Otherwise (stage 4 done, or model `skipped`) → mark it `done` (if stage 4)
+   and take the next `queued` model at stage 1 (set `in_progress`).
+3. Research (official pages for platforms, payments and fees, fetched this run), write the
+   7-card pack per §9d, verification pass.
+4. `npm ci && npm run validate && npm test`; fix until green.
+5. Commit `content: earn week <YYYY-wNN> — <model> (week n/4)` and push directly to `main`.
    If validation can't pass, open a draft PR via the REST API instead.
 
 **Rules for tasks:** never modify app code, schemas or workflows; only `content/`.

@@ -250,6 +250,17 @@ describe("Earn track: pinning alongside Builder", () => {
     expect(later.cardIds).toEqual([bRef.cardId, "a", "b", eRef.cardId, "c"]);
     expect(later.position).toBe(3);
   });
+  it("Earn arriving while the reader is still on the Builder card goes after it, not before", () => {
+    const withB = applyPinned(fresh, [bRef], isPinned); // [builder, a, b, c], position 0
+    const s = applyPinned(withB, [bRef, eRef], isPinned);
+    expect(s.cardIds).toEqual([bRef.cardId, eRef.cardId, "a", "b", "c"]);
+    expect(s.position).toBe(0);
+  });
+  it("Builder arriving after Earn (reader still on Earn): the new card is next, as for any late pin", () => {
+    const withE = applyPinned(fresh, [eRef], isPinned); // [earn, a, b, c]
+    const s = applyPinned(withE, [bRef, eRef], isPinned);
+    expect(s.cardIds).toEqual([bRef.cardId, eRef.cardId, "a", "b", "c"]);
+  });
   it("both arriving late are inserted together, in order", () => {
     const s = applyPinned({ ...fresh, position: 2 }, [bRef, eRef], isPinned);
     expect(s.cardIds).toEqual(["a", "b", bRef.cardId, eRef.cardId, "c"]);

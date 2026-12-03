@@ -10,7 +10,8 @@ export function cardView(card: Card, pack: Pack, opts: { fromDeck?: boolean } = 
           title: pack.title,
           day: pack.cards.findIndex((c) => c.id === card.id) + 1,
           stage: pack.stage,
-          sourceUrl: card.source?.url,
+          // Cards without their own source link to the week's sources list.
+          sourceUrl: card.source?.url ?? pack.sources?.[0]?.url,
         }
       : undefined;
   return {

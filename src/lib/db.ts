@@ -232,11 +232,14 @@ export const PERSONAL_TABLES = [
 
 /** Tick or untick one step of a Builder project checklist. */
 export async function toggleProjectStep(cardId: string, step: number, d = db): Promise<number[]> {
-  const row = await d.projectChecks.get(cardId);
-  const set = new Set(row?.checkedSteps ?? []);
-  if (set.has(step)) set.delete(step);
-  else set.add(step);
-  const checkedSteps = [...set].sort((a, b) => a - b);
-  await d.projectChecks.put({ cardId, checkedSteps });
-  return checkedSteps;
+  // One transaction, so two quick taps can't overwrite each other's tick.
+  return d.transaction("rw", d.projectChecks, async () => {
+    const row = await d.projectChecks.get(cardId);
+    const set = new Set(row?.checkedSteps ?? []);
+    if (set.has(step)) set.delete(step);
+    else set.add(step);
+    const checkedSteps = [...set].sort((a, b) => a - b);
+    await d.projectChecks.put({ cardId, checkedSteps });
+    return checkedSteps;
+  });
 }

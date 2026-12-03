@@ -100,6 +100,7 @@ type Ref = { cardId: string; packId: string };
  * Pin today's track cards (Builder, then Earn) into the day's stack.
  * - Missing pins are inserted, in track order, at the reader's current position, so they're the
  *   next cards they see (position 0 for a fresh stack, i.e. first; mid-way after a late sync).
+ *   If an earlier track's pin is already waiting at that position, they go right after it.
  * - Pins already in the stack are left alone (never duplicated).
  * - Pinned cards that shouldn't be there any more (a track switched off) are removed, keeping
  *   the reader's place.
@@ -126,10 +127,15 @@ export function applyPinned(
 
   const missing = pins.filter((p) => !cardIds.includes(p.cardId));
   if (missing.length) {
-    const at = Math.min(Math.max(position, 0), cardIds.length);
+    position = Math.min(Math.max(position, 0), cardIds.length);
+    // Insert at the reader's position, but after any earlier-track pins waiting right there,
+    // so the order stays Builder, then Earn (e.g. packs that arrive one by one on first launch).
+    const order = new Map(pins.map((p, i) => [p.cardId, i]));
+    const firstMissing = order.get(missing[0].cardId)!;
+    let at = position;
+    while (at < cardIds.length && (order.get(cardIds[at]) ?? Infinity) < firstMissing) at++;
     cardIds = [...cardIds.slice(0, at), ...missing.map((p) => p.cardId), ...cardIds.slice(at)];
     packIds = [...packIds.slice(0, at), ...missing.map((p) => p.packId), ...packIds.slice(at)];
-    position = at;
     changed = true;
   }
 

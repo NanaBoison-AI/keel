@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import type { Pack } from "../schema/content";
@@ -142,8 +142,12 @@ describe("Earn card pieces", () => {
     expect(boxes).toHaveLength(4);
     await userEvent.click(boxes[1]); // keep going: second line
     await userEvent.click(boxes[2]); // stop: first line
-    expect((await db.projectChecks.get("earn-x-07"))?.checkedSteps).toEqual([1, STOP_OFFSET]);
-    expect(screen.getAllByRole("checkbox")[2]).toHaveAttribute("aria-checked", "true");
+    await waitFor(async () =>
+      expect((await db.projectChecks.get("earn-x-07"))?.checkedSteps).toEqual([1, STOP_OFFSET]),
+    );
+    await waitFor(() =>
+      expect(screen.getAllByRole("checkbox")[2]).toHaveAttribute("aria-checked", "true"),
+    );
   });
 
   it("Saturday on an Earn week is a weekend sprint with tools", () => {
@@ -175,6 +179,19 @@ describe("Earn card pieces", () => {
     );
     expect(screen.getByTestId("economics")).toBeInTheDocument();
     expect(screen.getByTestId("task")).toBeInTheDocument();
+  });
+
+  it("a card without its own source still links to the week's sources", () => {
+    const p = earnPack("2026-11-30", 2);
+    render(
+      <MemoryRouter>
+        <CardFace view={cardView(p.cards[3], p)} expanded={false} onToggleExpand={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Sources" })).toHaveAttribute(
+      "href",
+      "https://paystack.com/gh",
+    );
   });
 
   it("stage 4 Sunday shows the go/no-go", () => {
