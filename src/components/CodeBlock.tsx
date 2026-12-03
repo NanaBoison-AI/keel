@@ -50,13 +50,17 @@ export function CodeBlock({ language, snippet }: { language: string; snippet: st
         <button
           type="button"
           onClick={copy}
-          className="min-h-[36px] rounded-lg px-2 font-semibold text-sea active:bg-ink/10 dark:text-sea-light dark:active:bg-paper/10"
+          className="min-h-[36px] rounded-lg px-2 font-semibold text-sea-dark active:bg-ink/10 dark:text-sea-light dark:active:bg-paper/10"
           aria-label={copied ? "Copied" : `Copy ${language} code`}
         >
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className="overflow-x-auto whitespace-pre p-3 font-mono text-[13px] leading-relaxed text-ink dark:text-paper [overscroll-behavior-x:contain]">
+      <pre
+        tabIndex={0}
+        aria-label={`${language} code`}
+        className="outline-none focus-visible:ring-2 focus-visible:ring-brass/60 overflow-x-auto whitespace-pre p-3 font-mono text-[13px] leading-relaxed text-ink dark:text-paper [overscroll-behavior-x:contain]"
+      >
         <code>{snippet}</code>
       </pre>
     </div>

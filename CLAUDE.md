@@ -18,6 +18,8 @@ simplest option that respects the Product Principles, and note the decision in
    the nine book pillars summarizes an actual, well-known book. No invented quotes,
    statistics, studies, chapters or anecdotes. The **Mentor** pillar is the only exception:
    original lessons written by Claude, always labelled "Written by Claude" (see §9b).
+   Mentor's **Builder** track is also written by Claude but is researched against current
+   official documentation and sourced on every lesson card (see §9c).
 2. **It has an end.** The daily stack finishes with "You're done for today." No infinite feed.
 3. **Never boring, never a chore.** Hooks first, varied formats, no guilt mechanics
    (no punishing streaks, no red badges, no nagging notifications).
@@ -45,7 +47,7 @@ Every card belongs to exactly one pillar. Nine are book-based; **Mentor** is AI-
 | `work`       | Work & Productivity    |             10 | Focus, career, leadership, negotiation, habits                 |
 | `body`       | Body                   |              8 | Strength, sleep, nutrition, energy                             |
 | `competence` | Competence             |              7 | Practical skills: home repair, cooking, first aid, car, crisis |
-| `mentor`     | Mentor                 |             10 | Original AI-written lessons: "Things I would teach a human whom I want to succeed in life" |
+| `mentor`     | Mentor                 |             10 | Original AI-written lessons. Life track: "Things I would teach a human whom I want to succeed in life". Builder track: one tech topic a week for a systems developer (AI at work, databases, AWS, DevOps, APIs). |
 
 Weights are user-adjustable in Settings (they must always sum to 100; the UI normalizes).
 
@@ -87,8 +89,10 @@ No backend. No database server. No environment secrets.
 │   ├── briefings/            ← weekly briefings, e.g. 2026-w46.json
 │   ├── series/               ← multi-card themed series, e.g. better-listener.json
 │   ├── standalone/           ← loose cards grouped by pillar, e.g. family.json
+│   ├── builds/               ← Builder weeks, e.g. build-2026-w50.json
 │   ├── queue.json            ← books waiting to be generated (NOT shipped to the app)
-│   └── mentor-curriculum.json ← Mentor lesson topics (NOT shipped)
+│   ├── mentor-curriculum.json ← Mentor lesson topics (NOT shipped)
+│   └── builder-topics.json   ← Builder topic backlog (NOT shipped)
 ├── schema/
 │   └── content.ts            ← zod schemas (single source of truth for content shape)
 ├── scripts/
@@ -154,6 +158,7 @@ const CardFormat = z.enum([
   "reflection", // a question to think about
   "howto", // practical steps (mostly the competence pillar)
   "recap", // closing card: the 3 things to remember
+  "project", // Builder weekend project (build packs only)
 ]);
 
 const Card = z.object({
@@ -177,12 +182,25 @@ const Card = z.object({
     .optional(),
   mixable: z.boolean().default(true), // may appear in the daily mix outside its deck
   version: z.number().int().min(1).default(1),
+  // Builder track only (build packs):
+  releaseOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), // local date the card unlocks
+  code: z.object({ language: z.string(), snippet: z.string().max(1500) }).optional(),
+  project: z
+    .object({
+      goal: z.string().max(400),
+      stack: z.array(z.string()).min(1).max(8),
+      steps: z.array(z.string().max(200)).min(3).max(10),
+      doneWhen: z.array(z.string().max(200)).min(1).max(6),
+      stretch: z.array(z.string().max(200)).max(4).optional(),
+      teardown: z.string().max(300).optional(), // how to remove cloud resources
+    })
+    .optional(),
 });
 
 const Pack = z.object({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9-]+$/), // must equal the filename without .json
-  type: z.enum(["book", "briefing", "series", "standalone"]),
+  type: z.enum(["book", "briefing", "series", "standalone", "build"]), // build → content/builds/
   title: z.string(),
   author: z.string().optional(), // required for books
   year: z.number().int().optional(), // original publication year (books)
@@ -196,10 +214,15 @@ const Pack = z.object({
   createdAt: z.string(), // ISO date
   updatedAt: z.string(), // ISO date
   expiresAt: z.string().optional(), // briefings only: createdAt + 21 days
-  sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(), // briefings
+  sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(), // briefings, builds
+  weekOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), // builds: the Monday of the week
+  topicId: z.string().optional(), // builds: id in builder-topics.json
   cards: z.array(Card).min(1),
 });
 ```
+
+`index.json` entries also carry `weekOf` and `topicId` for build packs. A build pack's `title` is
+the topic title (the app shows it as "Week 50 · <topic>").
 
 ### Cross-file rules enforced by `validate-content.ts`
 
@@ -215,10 +238,20 @@ const Pack = z.object({
 - No duplicate `hook` text across all packs.
 - `pack.pillar === "mentor"` ⇔ `pack.origin === "ai"`. In an `ai` pack every card has
   `pillar: "mentor"`; in a `source` pack no card does.
-- `ai` packs: `type` must be `"series"` (in `content/series/`); no `author`, no `year`;
-  `publicDomain` false; **no card may have a `quote`** and **no card may have `source`**;
-  6–10 cards; first card `format: "hook"` and last `format: "recap"` (both
-  `mixable: false`); at least one `challenge` or `reflection` card.
+- `ai` packs other than build packs (Life lessons): `type` must be `"series"` (in
+  `content/series/`); no `author`, no `year`; `publicDomain` false; **no card may have a
+  `quote`** and **no card may have `source`**; 6–10 cards; first card `format: "hook"` and last
+  `format: "recap"` (both `mixable: false`); at least one `challenge` or `reflection` card.
+- Build packs (`type: "build"`, Builder track): `origin: "ai"`, `pillar: "mentor"`, every card
+  `pillar: "mentor"`; id `build-YYYY-wNN` and `weekOf` is the Monday of that ISO week;
+  `topicId` exists in `builder-topics.json`; exactly **7 cards**, card *i* (0–6) has
+  `releaseOn = weekOf + i days`, all `mixable: false`; card 5 (Saturday) is `format: "project"`
+  with `project`, and no other card has either; card 6 (Sunday) is `format: "recap"`; cards 0–4
+  each have `source.url` and the pack has non-empty `sources`; no `quote` anywhere; at most one
+  build pack per `weekOf`.
+- `releaseOn`, `code`, `project` and the `project` format are only allowed in build packs.
+- `builder-topics.json` validates against its own schema (below) and every `done` topic has a
+  build pack with that `topicId`.
 - `mentor-curriculum.json` validates against its own schema (below) and every `done` entry
   has `content/series/<id>.json` with `origin: "ai"`.
 - `queue.json` validates against its own schema (below) and every `done` entry has a pack file.
@@ -256,6 +289,23 @@ const CurriculumItem = z.object({
 
 Like `queue.json`, it is not shipped to the app.
 
+### `content/builder-topics.json`
+
+```ts
+const BuilderTopic = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  group: z.enum(["ai-foundations", "ai-systems", "ai-on-aws", "ai-at-work", "core-systems"]),
+  brief: z.string().max(300),
+  status: z.enum(["queued", "in_progress", "done", "skipped"]),
+  timely: z.boolean().default(false), // added by the task because of something new that week
+  note: z.string().optional(),
+});
+const BuilderTopics = z.array(BuilderTopic); // processed top to bottom
+```
+
+Not shipped to the app either.
+
 ---
 
 ## 6. The app
@@ -268,20 +318,36 @@ Like `queue.json`, it is not shipped to the app.
      "Start a Journey" and "See what you saved". No auto-refill.
    - The stack is deterministic for the day: reopening the app shows the same stack
      and resumes position.
+   - **Builder card:** when the Builder track is on and a build card has `releaseOn` = today,
+     it is pinned as the **first** card, on top of the normal stack (12 + 1; it takes no slot and
+     doesn't affect weights). If the build pack arrives after the stack was built, it is inserted
+     at the reader's current position (the next card they see), never duplicated. It counts
+     toward "done for today" like any other card.
 2. **Journey** — for long sessions (commutes).
    - **Continue** the current deck (resume at last card).
    - **This week** — latest non-expired briefing, if any.
    - **Up Next** — 3 suggested unstarted decks, ranked by pillar weight × affinity,
      favoring pillars underrepresented in recent reading.
+   - **This week's build** (top, when the Builder track is on and a build pack exists for the
+     current week): topic, released days (each opens its card), locked days as "Unlocks Thu"
+     with no content, and from Saturday the weekend project's progress.
    - In-deck view: same card UI and the same progress stepper (dots) as Today, with a "← deck title"
      link above it (no "Card 7 of 16" count), finish screen with recap and "Next deck".
 3. **Library** — browse all packs, grouped/filterable by pillar and type.
    Show title, author, year, minutes, progress bar, "Public domain" badge where true.
+   Build packs show as **"Build week"** under Mentor, titled "Week 50 · <topic>", with
+   "Written by Claude". Past weeks are fully readable; the current week shows released cards only;
+   a week with nothing released yet is hidden.
 4. **Notebook** — saved cards, grouped by pack, filterable by pillar. Saved cards store a
    **snapshot** of the card text, so they survive briefing expiry or pack edits.
 5. **Settings** — pillar weights (sliders, auto-normalized to 100), daily stack size,
    text size (4 steps), theme (system / light / dark), reset "less like this" signals,
-   **Backup** (export JSON file) and **Restore** (import JSON file), About.
+   **Backup** (export JSON file) and **Restore** (import JSON file), keep screen on while
+   reading, **Builder track** toggle (default on; off = no pinned card and no Journey section,
+   packs stay in the Library), About.
+6. **Release rule:** a card with `releaseOn` is shown nowhere (Today, decks, Library, Journey,
+   mix) before that local date (`isReleased` in `src/lib/release.ts`). Build packs never enter
+   the daily mix.
 
 ### Card interaction
 
@@ -496,6 +562,52 @@ examples. Each lesson should feel like a new letter, not a remix.
 
 ---
 
+## 9c. Builder track rules (Mentor, AI-written, researched)
+
+**Reader:** a developer who builds systems — databases, AWS, DevOps, APIs. Skills go stale
+fast in the AI era; each week should leave him more capable at work.
+
+### The week (one pack, 7 cards, Monday → Sunday, `releaseOn` = weekOf + 0…6)
+| Day | Format | Card |
+|---|---|---|
+| Mon | `idea` | **Why it matters:** what the topic is, why it matters *now*, where it shows up in his work |
+| Tue | `idea` | **How it works:** core concepts and the mental model |
+| Wed | `howto` | **Hands-on:** a small concrete example; use `code` for a snippet, command or config |
+| Thu | `idea` | **In the workplace:** how real teams use it; how it fits databases, AWS, DevOps, APIs |
+| Fri | `fact` or `idea` | **Pitfalls:** security, cost, failure modes, what to watch for |
+| Sat | `project` | **Weekend project:** a build brief using `project` |
+| Sun | `recap` | **Recap & self-check:** 3 key points, 3 self-check questions (answers in `deeper`), next week's topic as a teaser |
+
+Every card opens with a real hook. `body` is the short version; use `deeper` for detail.
+
+### Accuracy (non-negotiable)
+- Research every week. Fetch current **official** docs (AWS docs, vendor docs, RFCs, project
+  READMEs/changelogs) and reputable engineering sources. Mon–Fri cards each carry
+  `source.url` to a page you actually fetched, and the pack's `sources` lists all of them.
+- Never state a version, limit, price, API name or default from memory. Confirm it in
+  that week's sources, or leave it out. If a price matters, say "as of <month year>".
+- Code must be correct, minimal and runnable as shown. Prefer Python, TypeScript, SQL,
+  bash or Terraform. No secrets or keys; use least-privilege IAM and safe defaults.
+- Honest about limits and hype. Say when *not* to use AI.
+- Paraphrase docs in your own words; code snippets are original.
+
+### The project
+- Buildable in a weekend (roughly 4–8 hours) by one developer, using his stack where it
+  fits (Postgres, AWS: Lambda, API Gateway, S3, DynamoDB, Bedrock, plus Docker, Terraform,
+  GitHub Actions). It uses Mon–Fri directly.
+- 3–10 concrete steps, clear "done when" criteria, optional stretch goals.
+- Cost-aware: low cost or free tier, and include a `teardown` note for cloud resources.
+- No real customer or personal data.
+
+### Topic choice
+- Take the first `queued` topic in `builder-topics.json`. Swap in a **timely** topic only
+  if something genuinely important for working developers happened recently (a major
+  release, protocol or service). Add it to the backlog with `timely: true` and use it.
+- Roughly 70% AI-related, 30% core systems. Don't repeat a topic, and read the recent
+  build packs to keep the weeks building on each other.
+
+---
+
 ## 10. Content pipeline (how scheduled tasks use this repo)
 
 Scheduled Claude tasks clone this repo, read this file, and do one job per run.
@@ -524,6 +636,16 @@ Scheduled Claude tasks clone this repo, read this file, and do one job per run.
 4. Set the item to `done`. `npm ci && npm run validate && npm test`. Fix until green.
 5. Branch `content/mentor-<id>`, commit `content: add mentor lesson <title>`, push, open a
    PR titled `Mentor: <title>`.
+
+**Builder week (Saturday evening UTC, auto-publish)**
+1. Target week = the ISO week starting next Monday (unless the run's instructions name a
+   week). If `content/builds/build-<YYYY-wNN>.json` exists, stop.
+2. Pick the topic per §9c; mark it `in_progress`, then `done`.
+3. Research, write the 7-card pack per §9c, verification pass (re-check every fact,
+   version and code snippet against sources).
+4. `npm ci && npm run validate && npm test`; fix until green.
+5. Commit `content: builder week <YYYY-wNN> — <topic>` and push directly to `main`.
+   If validation can't pass, open a draft PR via the REST API instead.
 
 **Rules for tasks:** never modify app code, schemas or workflows; only `content/`.
 If validation can't be made to pass, open a PR (or issue) describing the problem instead

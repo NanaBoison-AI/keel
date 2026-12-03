@@ -116,7 +116,9 @@ export function Library() {
               <Link to={`/deck/${p.id}`} className="card-surface block active:opacity-80">
                 <div className="flex flex-wrap items-center gap-2">
                   <PillarChip pillar={p.pillar} />
-                  <span className="font-sans text-xs capitalize text-ink/70 dark:text-paper/70">
+                  <span
+                    className={`font-sans text-xs ${p.type === "build" ? "" : "capitalize"} text-ink/70 dark:text-paper/70`}
+                  >
                     {typeLabel(p)}
                   </span>
                   {p.publicDomain && (

@@ -26,7 +26,7 @@ export function ProjectChecklist({ cardId, project }: { cardId: string; project:
         {project.stack.map((s) => (
           <li
             key={s}
-            className="rounded-full bg-sea/10 px-3 py-1 font-sans text-sm text-sea dark:bg-sea-light/15 dark:text-sea-light"
+            className="rounded-full bg-[#c9ebf2] px-3 py-1 font-sans text-sm text-[#1a5f72] dark:bg-[#17444f] dark:text-[#a5dbe8]"
           >
             {s}
           </li>
