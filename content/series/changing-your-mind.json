@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "changing-your-mind",
+  "type": "series",
+  "title": "The strength to change your mind",
+  "pillar": "mentor",
+  "origin": "ai",
+  "publicDomain": false,
+  "summary": "Being wrong is unavoidable. Here is how to notice it sooner, update without losing face, and still hold your ground when it counts.",
+  "estMinutes": 7,
+  "version": 1,
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "changing-your-mind-01",
+      "pillar": "mentor",
+      "format": "hook",
+      "hook": "The most dangerous belief you hold is one you'd never think to question, because it doesn't feel like a belief. It feels like the truth.",
+      "body": "Everyone is wrong about some things. You are too, right now, and so am I. The question isn't whether you have mistaken beliefs. It's whether you have a way of finding them.\n\nMost men don't. We pick up opinions early, defend them out of habit, and treat a change of mind as a defeat. I'd like you to see it the other way round: being able to change your mind cleanly is one of the strongest things a man can do. This lesson is about how.",
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-02",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "From the inside, being wrong feels exactly like being right. That's the whole problem.",
+      "body": "There's no warning light. A mistaken belief doesn't feel shaky; it feels obvious, the same as a true one. You only notice it was wrong afterwards, and by then it has often cost you something.\n\nSo you can't rely on the feeling of certainty to tell you when you're right. Certainty is a mood, not evidence. The strongest feeling of \"I know I'm right\" can sit on top of something you heard once, years ago, from someone you've forgotten.",
+      "deeper": "Try this on yourself. Pick a few opinions you hold firmly, about money, people, how children should be raised, how the world works. For each one, ask: *where did I actually get this?*\n\nSome you'll be able to trace to good reasons: experience, careful reading, someone who really knew. Others will turn out to be borrowed: from a parent, a mate, a headline, the general mood of the people around you. That doesn't make them wrong. But it should make you hold them a little more loosely than you did a minute ago.\n\nThe point isn't to doubt everything, which would leave you paralysed. It's to know which of your beliefs are standing on solid ground and which are just standing there because nobody has pushed.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-03",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Once a belief becomes part of who you are, every argument against it feels like an attack on you.",
+      "body": "\"I think this policy is wrong\" is an opinion. \"I'm the kind of man who…\" is an identity. Opinions can be revised over a coffee. Identities get defended to the death, because giving one up feels like losing a piece of yourself.\n\nWatch for the moment you feel *insulted* by a disagreement rather than curious about it. That heat is usually a sign the belief has moved from your head into your sense of self, and that you've stopped thinking about it at all.",
+      "deeper": "I'm not saying you should have no convictions. Some things are worth building yourself around: how you treat people, keeping your word, looking after the ones who depend on you. Those are values, and they should be sturdy.\n\nBut most beliefs aren't like that. Which diet works, which team is better run, which way to do a job, what's really going on in some distant country: these are questions about how the world is, and the world doesn't care which answer you've grown attached to.\n\nOne habit helps: try to be loyal to *getting it right* rather than to any particular answer. Then, when the evidence moves, changing your mind isn't betraying yourself. It's being exactly who you said you were.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-04",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "You don't have to flip from \"yes\" to \"no.\" Most of the time, you only need to turn the dial.",
+      "body": "People treat beliefs like light switches: on or off, right or wrong. That makes changing your mind feel huge, so they avoid it until the evidence is overwhelming.\n\nA better picture is a dial. How sure am I? Very, fairly, not really? When you hear a good argument against your view, you don't have to surrender. Just turn it down a notch. When something backs it up, turn it up a little. Small, honest adjustments, made often, keep you far closer to the truth than rare, dramatic U-turns.",
+      "deeper": "This also makes conversations easier. \"You might be right, I'm less sure than I was\" is a perfectly good thing to say. It costs you no pride, and it's usually more accurate than either digging in or caving.\n\nA useful habit is to say roughly how sure you are when you give an opinion: \"I'm fairly confident,\" \"this is a hunch,\" \"I really don't know.\" It keeps you honest with yourself, and it tells the people listening how much weight to give your words.\n\nThe limit: some decisions still need a clear yes or no. You can be sixty-forty on whether to take a job and still have to take it or not. That's fine. Act on your best guess, and keep the dial in your head where it belongs.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-05",
+      "pillar": "mentor",
+      "format": "story",
+      "hook": "A parable: the navigator trusted his chart so completely that he argued with the coastline.",
+      "body": "Imagine a ship's navigator with a fine old chart he had used for years. One grey morning the lookout called out rocks where the chart showed open water. The navigator checked the chart, found it clear, and told the lookout he was mistaken.\n\nThe lookout called again, louder. The navigator, now annoyed, explained how good the chart had always been.\n\nThe rocks did not read the chart. A good navigator trusts his chart right up until the coastline disagrees with it. Then he believes the coastline, steers clear, and corrects the chart later.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-06",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Winning the argument and losing the person is a bad trade. Men make it every day.",
+      "body": "Needing to be right has a price, and other people pay most of it. At home it looks like an argument that drags on long after the point stopped mattering. At work it looks like a team that stops telling you bad news, because it isn't worth the fight.\n\nThe cheapest, most underrated sentence a man can say is \"I was wrong about that.\" Said plainly, without a long defence attached, it costs you a moment of pride and buys you a great deal of trust.",
+      "deeper": "Notice what happens when you say it. The other person relaxes. They become more willing to admit their own mistakes. Disagreements stop being contests and start being shared problems. Your children learn, by watching, that grown men can be wrong and survive it.\n\nThe opposite is quietly corrosive. When someone learns you never concede, they stop bringing you anything that might need conceding. You end up surrounded by people who agree with you, which feels pleasant and leaves you badly informed.\n\nThis is hard, and I won't pretend otherwise. Admitting a mistake in front of someone you've been arguing with is one of the more uncomfortable things you'll do. It gets easier with practice, and it's almost never as costly as it feels in the moment.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-07",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Changing your mind is a strength. Changing it every time someone pushes is not.",
+      "body": "There's a cheap imitation of open-mindedness: agreeing with whoever spoke last, giving way because someone is loud, confident or important, or dropping a view to avoid an awkward moment. That isn't updating. It's folding.\n\nThe test is simple: *what changed?* If you heard a new fact or a better argument, change your mind and say so. If all that changed is the pressure in the room, hold your ground politely. A man whose mind moves with evidence is trusted. A man whose mind moves with the mood is not.",
+      "deeper": "Before an important disagreement, it helps to ask yourself in private: *what would actually convince me here?* Name it, specifically. A number, an example, a result. Then, if it shows up, you've already agreed with yourself to move. And if it doesn't, you can stay put without feeling stubborn.\n\nIt also works the other way. If you can't think of anything at all that would change your mind, take that seriously. It may be a value you're rightly holding firm on. Or it may be a belief that has quietly hardened into identity, and that's worth a second look.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-08",
+      "pillar": "mentor",
+      "format": "challenge",
+      "hook": "This week, argue the other side of something you believe, and argue it well.",
+      "body": "Pick one opinion you hold strongly, one you'd happily defend over a drink.\n\n1. Write down the **best case for the opposite view**, the version its smartest supporter would recognise, not a silly cartoon of it.\n2. Ask yourself honestly: **does any part of it land?** If so, turn your dial down a notch.\n3. Find someone who sees it differently and, for five minutes, **only ask questions**. No rebuttals.\n4. Some time this week, in a real conversation, say \"That's a fair point, I hadn't thought of that\" and mean it.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "changing-your-mind-09",
+      "pillar": "mentor",
+      "format": "recap",
+      "hook": "Three things to take with you the next time you feel certain and slightly offended at the same time.",
+      "body": "1. **Certainty is a feeling, not proof.** Being wrong feels just like being right from the inside, so know where your beliefs came from.\n2. **Hold beliefs, don't become them.** Be loyal to getting it right, and turn the dial in small steps as the evidence moves.\n3. **Say \"I was wrong\" plainly.** It costs a moment of pride and buys trust. But move for evidence, not for pressure.",
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
