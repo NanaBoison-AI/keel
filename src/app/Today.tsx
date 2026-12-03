@@ -6,6 +6,8 @@ import { Dots } from "./Progress";
 import { db, addFeedback, markSeen, recentlySeenIds, toggleSave, undoLess } from "../lib/db";
 import { localDate, useLivePacks, useSettingsState } from "../lib/hooks";
 import { buildDailyStack } from "../lib/mix";
+import { applyBuilder, builderCardFor, isReleased } from "../lib/release";
+import { cardView } from "../lib/view";
 import { cardIndex, useAffinity, useSavedIds } from "../lib/session";
 
 export function DoneScreen({
@@ -49,49 +51,67 @@ export function Today() {
   const navigate = useNavigate();
   const date = localDate();
 
-  const [items, setItems] = useState<StackItem[] | null>(null);
+  // The day's stack as stored ids; the visible cards are derived from it.
+  const [row, setRow] = useState<{ cardIds: string[]; packIds: string[] } | null>(null);
   const [index, setIndex] = useState(0);
   const built = useRef(false);
   const [isBuilt, setIsBuilt] = useState(false);
   // Wait for the saved settings too, so the stack uses the reader's own weights and size.
   const ready = settingsLoaded && packs !== undefined && affinity !== undefined;
 
+  const lookup = useMemo(() => cardIndex(packs ?? []), [packs]);
+
+  // Today's Builder card (pinned on top of the normal stack), unless the track is switched off.
+  const builderRef = useMemo(() => {
+    if (!packs || !settings.builderTrack) return null;
+    const hit = builderCardFor(packs, date);
+    return hit ? { cardId: hit.card.id, packId: hit.pack.id } : null;
+  }, [packs, settings.builderTrack, date]);
+  const isBuilderCard = useCallback(
+    (_cardId: string, packId: string) =>
+      lookup.get(_cardId)?.pack.type === "build" || packId.startsWith("build-"),
+    [lookup],
+  );
+
+  /** Keep only cards that still exist and are released, so positions line up with what's shown. */
+  const resolve = useCallback(
+    (ids: string[], packIds: string[]) => {
+      const out = { cardIds: [] as string[], packIds: [] as string[] };
+      ids.forEach((id, i) => {
+        const hit = lookup.get(id);
+        if (!hit || hit.pack.id !== packIds[i] || !isReleased(hit.card, date)) return;
+        out.cardIds.push(id);
+        out.packIds.push(packIds[i]);
+      });
+      return out;
+    },
+    [lookup, date],
+  );
+
   useEffect(() => {
     if (!ready || built.current) return;
     (async () => {
-      const lookup = cardIndex(packs);
-      const toItems = (ids: string[], packIds: string[]): StackItem[] =>
-        ids.flatMap((id, i) => {
-          const hit = lookup.get(id);
-          if (!hit || hit.pack.id !== packIds[i]) return [];
-          return [
-            {
-              key: id,
-              view: {
-                card: hit.card,
-                pillar: hit.card.pillar,
-                packId: hit.pack.id,
-                packTitle: hit.pack.title,
-                fromDeck: hit.pack.type === "book" || hit.pack.type === "series",
-                origin: hit.pack.origin,
-              },
-            },
-          ];
-        });
-
       const existing = await db.daily.get(date);
       if (existing) {
-        const its = toItems(existing.cardIds, existing.packIds);
-        if (its.length > 0 || packs.length > 0) {
+        const kept = resolve(existing.cardIds, existing.packIds);
+        if (kept.cardIds.length > 0 || packs.length > 0) {
+          const state = applyBuilder(
+            { ...kept, position: Math.min(existing.position, kept.cardIds.length) },
+            builderRef,
+            isBuilderCard,
+          );
+          if (state.cardIds.join() !== existing.cardIds.join()) {
+            await db.daily.put({ date, ...state });
+          }
           built.current = true;
           setIsBuilt(true);
-          setItems(its);
-          setIndex(Math.min(existing.position, its.length));
+          setRow({ cardIds: state.cardIds, packIds: state.packIds });
+          setIndex(state.position);
           return;
         }
       }
       if (packs.length === 0) {
-        setItems([]);
+        setRow({ cardIds: [], packIds: [] });
         return; // wait for the first sync
       }
       const less = (await db.feedback.where("signal").equals("less").toArray()).map(
@@ -106,23 +126,67 @@ export function Today() {
         seen: await recentlySeenIds(),
         less,
       });
-      await db.daily.put({
-        date,
-        cardIds: stack.map((r) => r.cardId),
-        packIds: stack.map((r) => r.packId),
-        position: 0,
-      });
+      // The Builder card goes first, on top of the normal stack (12 + 1).
+      const state = applyBuilder(
+        { cardIds: stack.map((r) => r.cardId), packIds: stack.map((r) => r.packId), position: 0 },
+        builderRef,
+        isBuilderCard,
+      );
+      await db.daily.put({ date, ...state });
       built.current = true;
       setIsBuilt(true);
-      setItems(
-        toItems(
-          stack.map((r) => r.cardId),
-          stack.map((r) => r.packId),
-        ),
-      );
-      setIndex(0);
+      setRow({ cardIds: state.cardIds, packIds: state.packIds });
+      setIndex(state.position);
     })();
-  }, [ready, packs, date, settings.weights, settings.stackSize, affinity]);
+  }, [
+    ready,
+    packs,
+    date,
+    settings.weights,
+    settings.stackSize,
+    affinity,
+    builderRef,
+    isBuilderCard,
+    resolve,
+  ]);
+
+  // Late sync (the Builder pack arrives after the stack was built) or the track switched on/off:
+  // insert it at the reader's position, so it's the next card they see, or take it out.
+  useEffect(() => {
+    if (!isBuilt || !row) return;
+    const current = { ...row, position: index };
+    const next = applyBuilder(current, builderRef, isBuilderCard);
+    if (next === current) return;
+    let live = true;
+    void (async () => {
+      await db.daily.put({ date, ...next }); // store first; the stored row is the source of truth
+      if (!live) return;
+      setRow({ cardIds: next.cardIds, packIds: next.packIds });
+      setIndex(next.position);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [isBuilt, row, index, builderRef, isBuilderCard, date]);
+
+  const items: StackItem[] | null = useMemo(
+    () =>
+      row
+        ? row.cardIds.flatMap((id) => {
+            const hit = lookup.get(id);
+            if (!hit || !isReleased(hit.card, date)) return [];
+            return [
+              {
+                key: id,
+                view: cardView(hit.card, hit.pack, {
+                  fromDeck: hit.pack.type === "book" || hit.pack.type === "series",
+                }),
+              },
+            ];
+          })
+        : null,
+    [row, lookup, date],
+  );
 
   const total = items?.length ?? 0;
   const done = items !== null && isBuilt && index >= total;
@@ -133,8 +197,6 @@ export function Today() {
     void db.daily.update(date, { position: index });
     if (items[index]) void markSeen(items[index].key);
   }, [index, items, date]);
-
-  const lookup = useMemo(() => cardIndex(packs ?? []), [packs]);
 
   const onToggleSave = useCallback(
     (key: string) => {

@@ -152,3 +152,138 @@ it("Dots: one dot per card, and long decks use compact dots", async () => {
   expect(container.querySelector(".w-4")).not.toBeNull();
   expect(container.querySelector(".w-5")).toBeNull();
 });
+
+describe("Today: the Builder card", async () => {
+  const { Today } = await import("../src/app/Today");
+  const { ToastProvider } = await import("../src/components/Toast");
+  const { MemoryRouter } = await import("react-router");
+  const { localDate } = await import("../src/lib/hooks");
+  const { addDays, mondayOf } = await import("../src/lib/dates");
+  const today = localDate();
+  const monday = mondayOf(today);
+  const todayIndex = Math.round((Date.parse(today) - Date.parse(monday)) / 864e5);
+
+  const normal = {
+    schemaVersion: 1 as const,
+    id: "fam",
+    type: "standalone" as const,
+    title: "Fam",
+    pillar: "family" as const,
+    origin: "source" as const,
+    publicDomain: false,
+    summary: "s",
+    estMinutes: 3,
+    version: 1,
+    createdAt: "2026-01-01",
+    updatedAt: "2026-01-01",
+    cards: (["idea", "story", "fact", "challenge", "reflection"] as const).map((format, i) => ({
+      id: `fam-0${i + 1}`,
+      pillar: "family" as const,
+      format,
+      hook: `Normal hook number ${i + 1}`,
+      body: "A body that is comfortably long enough.",
+      mixable: true,
+      version: 1,
+    })),
+  };
+  const build = {
+    schemaVersion: 1 as const,
+    id: "build-2099-w01",
+    type: "build" as const,
+    title: "LLM APIs in practice",
+    pillar: "mentor" as const,
+    origin: "ai" as const,
+    publicDomain: false,
+    summary: "s",
+    estMinutes: 6,
+    version: 1,
+    createdAt: monday,
+    updatedAt: monday,
+    weekOf: monday,
+    topicId: "llm-apis-in-practice",
+    cards: Array.from({ length: 7 }, (_, i) => ({
+      id: `build-2099-w01-0${i + 1}`,
+      pillar: "mentor" as const,
+      format: "idea" as const,
+      hook: `Builder hook for day ${i + 1}`,
+      body: "A body that is comfortably long enough.",
+      mixable: false,
+      version: 1,
+      releaseOn: addDays(monday, i),
+      source: { url: `https://docs.example.com/${i}` },
+    })),
+  };
+  const builderHook = `Builder hook for day ${todayIndex + 1}`;
+  const renderToday = () =>
+    render(
+      <ToastProvider>
+        <MemoryRouter>
+          <Today />
+        </MemoryRouter>
+      </ToastProvider>,
+    );
+  const reset = async () => {
+    await db.delete();
+    await db.open();
+  };
+
+  it("is pinned as the first card, on top of the normal stack (stack + 1)", async () => {
+    await reset();
+    await db.packs.bulkPut([
+      { id: "fam", version: 1, json: normal },
+      { id: build.id, version: 1, json: build },
+    ]);
+    renderToday();
+    expect(await screen.findByText(builderHook)).toBeInTheDocument();
+    const stepper = screen.getByRole("progressbar");
+    expect(stepper).toHaveAttribute("aria-valuemax", "6"); // 5 normal cards + 1 Builder card
+    expect(stepper).toHaveAttribute("aria-valuenow", "1");
+    expect(
+      screen.getByText(/Builder · LLM APIs in practice · Day \d of 7 · Written by Claude/),
+    ).toBeInTheDocument();
+    const row = await db.daily.get(today);
+    expect(row?.cardIds[0]).toBe(build.cards[todayIndex].id);
+    // future days never appear
+    for (let i = todayIndex + 1; i < 7; i++)
+      expect(screen.queryByText(`Builder hook for day ${i + 1}`)).toBeNull();
+  });
+
+  it("late sync: inserted at the reader's position as the next card, never duplicated", async () => {
+    await reset();
+    await db.packs.put({ id: "fam", version: 1, json: normal });
+    await db.daily.put({
+      date: today,
+      cardIds: ["fam-01", "fam-02", "fam-03"],
+      packIds: ["fam", "fam", "fam"],
+      position: 2,
+    });
+    renderToday();
+    expect(await screen.findByText("Normal hook number 3")).toBeInTheDocument();
+
+    await db.packs.put({ id: build.id, version: 1, json: build }); // the build pack arrives
+    expect(await screen.findByText(builderHook)).toBeInTheDocument();
+    await waitFor(async () => {
+      const row = await db.daily.get(today);
+      expect(row?.cardIds).toEqual(["fam-01", "fam-02", build.cards[todayIndex].id, "fam-03"]);
+      expect(row?.position).toBe(2);
+    });
+    await db.packs.put({ id: build.id, version: 2, json: { ...build, version: 2 } }); // another sync
+    await new Promise((r) => setTimeout(r, 50));
+    const row = await db.daily.get(today);
+    expect(row?.cardIds.filter((id) => id === build.cards[todayIndex].id)).toHaveLength(1);
+  });
+
+  it("no pinned card when the Builder track is switched off", async () => {
+    await reset();
+    await db.packs.bulkPut([
+      { id: "fam", version: 1, json: normal },
+      { id: build.id, version: 1, json: build },
+    ]);
+    await db.settings.put({ key: "builderTrack", value: false });
+    renderToday();
+    await waitFor(() =>
+      expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "5"),
+    );
+    expect(screen.queryByText(builderHook)).toBeNull();
+  });
+});
