@@ -7,6 +7,9 @@ import { useAffinity } from "../lib/session";
 import { PillarChip } from "../components/PillarChip";
 import { Bar } from "./Progress";
 import type { Pack } from "../../schema/content";
+import { currentBuildPack } from "../lib/release";
+import { localDate } from "../lib/dates";
+import { ThisWeeksBuild } from "./ThisWeeksBuild";
 
 function DeckRow({
   pack,
@@ -61,7 +64,11 @@ export function Journey() {
   const byId = new Map(packs.map((p) => [p.id, p]));
   const inProgress = progress
     .filter(
-      (r) => !r.completedAt && byId.get(r.packId) && byId.get(r.packId)!.type !== "standalone",
+      (r) =>
+        !r.completedAt &&
+        byId.get(r.packId) &&
+        // Builder weeks have their own section above.
+        !["standalone", "build"].includes(byId.get(r.packId)!.type),
     )
     .sort((a, b) => (b.updatedAt ?? b.startedAt) - (a.updatedAt ?? a.startedAt));
   const current = inProgress[0];
@@ -85,8 +92,17 @@ export function Journey() {
     recentPillars,
   });
 
+  const today = localDate();
+  const buildWeek = settings.builderTrack ? currentBuildPack(packs, today) : null;
+
   return (
     <div className="screen">
+      {buildWeek && (
+        <>
+          <H>This week's build</H>
+          <ThisWeeksBuild pack={buildWeek} today={today} />
+        </>
+      )}
       <H>Continue</H>
       {currentPack && current ? (
         <DeckRow

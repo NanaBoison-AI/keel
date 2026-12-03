@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, expect, it } from "vitest";
 import { App } from "../src/app/App";
 import { db } from "../src/lib/db";
@@ -223,8 +223,9 @@ describe("Today: the Builder card", async () => {
       </ToastProvider>,
     );
   const reset = async () => {
-    await db.delete();
-    await db.open();
+    cleanup();
+    await new Promise((r) => setTimeout(r, 20)); // let the previous screen's async writes settle
+    await Promise.all(db.tables.map((t) => t.clear()));
   };
 
   it("is pinned as the first card, on top of the normal stack (stack + 1)", async () => {

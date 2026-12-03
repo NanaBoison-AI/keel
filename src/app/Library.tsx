@@ -7,7 +7,9 @@ import { db } from "../lib/db";
 import { useLivePacks } from "../lib/hooks";
 import { PillarChip } from "../components/PillarChip";
 import { Bar } from "./Progress";
-import type { PackType, PillarId } from "../../schema/content";
+import type { Pack, PackType, PillarId } from "../../schema/content";
+import { buildWeekLabel, hasReleasedCards, releasedCards } from "../lib/release";
+import { localDate } from "../lib/dates";
 
 const TYPES: { id: PackType | "all"; label: string }[] = [
   { id: "all", label: "All types" },
@@ -15,7 +17,13 @@ const TYPES: { id: PackType | "all"; label: string }[] = [
   { id: "series", label: "Series" },
   { id: "standalone", label: "Standalone" },
   { id: "briefing", label: "Briefings" },
+  { id: "build", label: "Build weeks" },
 ];
+
+const typeLabel = (p: Pack) =>
+  p.type === "build" ? "Build week" : p.origin === "ai" ? "Lesson" : p.type;
+const displayTitle = (p: Pack) =>
+  p.type === "build" ? `${buildWeekLabel(p)} · ${p.title}` : p.title;
 
 export function FilterChip({
   active,
@@ -49,8 +57,13 @@ export function Library() {
 
   if (!packs || !progress) return <div className="h-full" aria-busy="true" />;
   const prog = new Map(progress.map((r) => [r.packId, r]));
+  const today = localDate();
   const shown = packs.filter(
-    (p) => (pillar === "all" || p.pillar === pillar) && (type === "all" || p.type === type),
+    (p) =>
+      // Next week's Builder pack stays hidden until its Monday.
+      hasReleasedCards(p, today) &&
+      (pillar === "all" || p.pillar === pillar) &&
+      (type === "all" || p.type === type),
   );
 
   return (
@@ -92,14 +105,19 @@ export function Library() {
       <ul className="space-y-3">
         {shown.map((p) => {
           const r = prog.get(p.id);
-          const value = r ? (r.completedAt ? 1 : (r.cardIndex + 1) / p.cards.length) : 0;
+          const visible = releasedCards(p, today).length;
+          const value = r
+            ? r.completedAt
+              ? 1
+              : Math.min(r.cardIndex + 1, visible) / p.cards.length
+            : 0;
           return (
             <li key={p.id}>
               <Link to={`/deck/${p.id}`} className="card-surface block active:opacity-80">
                 <div className="flex flex-wrap items-center gap-2">
                   <PillarChip pillar={p.pillar} />
                   <span className="font-sans text-xs capitalize text-ink/70 dark:text-paper/70">
-                    {p.origin === "ai" ? "Lesson" : p.type}
+                    {typeLabel(p)}
                   </span>
                   {p.publicDomain && (
                     <span className="rounded-full border border-brass/50 px-2 py-0.5 font-sans text-[11px] text-sea dark:text-sea-light">
@@ -107,7 +125,9 @@ export function Library() {
                     </span>
                   )}
                 </div>
-                <h3 className="mt-2 font-display text-lg font-semibold leading-snug">{p.title}</h3>
+                <h3 className="mt-2 font-display text-lg font-semibold leading-snug">
+                  {displayTitle(p)}
+                </h3>
                 <p className="font-sans text-xs text-ink/70 dark:text-paper/70">
                   {[
                     p.origin === "ai" ? "Written by Claude" : p.author,
