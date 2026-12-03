@@ -25,8 +25,22 @@ export const CardFormat = z.enum([
   "reflection",
   "howto",
   "recap",
+  "project", // Builder track: the Saturday weekend project (build packs only)
 ]);
 export type CardFormat = z.infer<typeof CardFormat>;
+
+const Ymd = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+/** Builder weekend project brief (build packs only). */
+export const Project = z.object({
+  goal: z.string().max(400),
+  stack: z.array(z.string()).min(1).max(8),
+  steps: z.array(z.string().max(200)).min(3).max(10),
+  doneWhen: z.array(z.string().max(200)).min(1).max(6),
+  stretch: z.array(z.string().max(200)).max(4).optional(),
+  teardown: z.string().max(300).optional(),
+});
+export type Project = z.infer<typeof Project>;
 
 export const Card = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -39,13 +53,17 @@ export const Card = z.object({
   source: z.object({ ref: z.string().optional(), url: z.string().url().optional() }).optional(),
   mixable: z.boolean().default(true),
   version: z.number().int().min(1).default(1),
+  // Builder track (build packs only):
+  releaseOn: Ymd.optional(), // local date the card becomes visible
+  code: z.object({ language: z.string(), snippet: z.string().max(1500) }).optional(),
+  project: Project.optional(),
 });
 export type Card = z.infer<typeof Card>;
 
 export const Pack = z.object({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9-]+$/),
-  type: z.enum(["book", "briefing", "series", "standalone"]),
+  type: z.enum(["book", "briefing", "series", "standalone", "build"]),
   title: z.string(),
   author: z.string().optional(),
   year: z.number().int().optional(),
@@ -60,6 +78,8 @@ export const Pack = z.object({
   updatedAt: z.string(),
   expiresAt: z.string().optional(),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(),
+  weekOf: Ymd.optional(), // build packs: the Monday of the week
+  topicId: z.string().optional(), // build packs: id in builder-topics.json
   cards: z.array(Card).min(1),
 });
 export type Pack = z.infer<typeof Pack>;
@@ -90,11 +110,24 @@ export const CurriculumItem = z.object({
 export type CurriculumItem = z.infer<typeof CurriculumItem>;
 export const Curriculum = z.array(CurriculumItem);
 
+export const BuilderTopic = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  group: z.enum(["ai-foundations", "ai-systems", "ai-on-aws", "ai-at-work", "core-systems"]),
+  brief: z.string().max(300),
+  status: z.enum(["queued", "in_progress", "done", "skipped"]),
+  timely: z.boolean().default(false), // added by the task because of something new that week
+  note: z.string().optional(),
+});
+export type BuilderTopic = z.infer<typeof BuilderTopic>;
+export const BuilderTopics = z.array(BuilderTopic);
+
 export const PACK_FOLDERS: Record<PackType, string> = {
   book: "books",
   briefing: "briefings",
   series: "series",
   standalone: "standalone",
+  build: "builds",
 };
 
 export interface IndexEntry {
@@ -108,6 +141,8 @@ export interface IndexEntry {
   cardCount: number;
   estMinutes: number;
   expiresAt?: string;
+  weekOf?: string;
+  topicId?: string;
 }
 export interface ContentIndex {
   generatedAt: string;

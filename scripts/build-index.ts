@@ -26,6 +26,8 @@ for (const f of files) {
     cardCount: pack.cards.length,
     estMinutes: pack.estMinutes,
     expiresAt: pack.expiresAt,
+    weekOf: pack.weekOf,
+    topicId: pack.topicId,
   });
 }
 const index: ContentIndex = { generatedAt: new Date().toISOString(), packs };

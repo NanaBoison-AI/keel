@@ -1,4 +1,5 @@
 import type { Card, PillarId, Pack } from "../../schema/content";
+import { isBuildPack, isReleased } from "./release";
 
 export const PILLARS: PillarId[] = [
   "family",
@@ -151,7 +152,8 @@ export function buildDailyStack(input: MixInput): CardRef[] {
   const seen = new Set(input.seen ?? []);
   const less = new Set(input.less ?? []);
 
-  const live = packs.filter((p) => !isExpired(p, date));
+  // Builder weeks are pinned separately (one card a day), never mixed in.
+  const live = packs.filter((p) => !isExpired(p, date) && !isBuildPack(p));
   const briefings = live
     .filter((p) => p.type === "briefing")
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
@@ -162,7 +164,8 @@ export function buildDailyStack(input: MixInput): CardRef[] {
   for (const pack of live) {
     if (pack.type === "briefing" && pack !== latestBriefing) continue;
     for (const card of pack.cards) {
-      if (!card.mixable || seen.has(card.id) || less.has(card.id)) continue;
+      if (!card.mixable || !isReleased(card, date) || seen.has(card.id) || less.has(card.id))
+        continue;
       const cand = { ref: { cardId: card.id, packId: pack.id }, card };
       (pack.type === "briefing" ? briefingPool : pool).push(cand);
     }

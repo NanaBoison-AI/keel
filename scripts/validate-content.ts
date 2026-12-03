@@ -3,6 +3,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACK_FOLDERS } from "../schema/content";
 import {
+  validateBuilderTopics,
   validateCurriculum,
   validatePacks,
   validateQueue,
@@ -33,8 +34,25 @@ export function loadPacks(): { files: LoadedPack[]; problems: Problem[] } {
 
 function main() {
   const { files, problems } = loadPacks();
-  const result = validatePacks(files);
+
+  // Builder topics are needed to check each build pack's topicId.
+  const topicsPath = join(root, "builder-topics.json");
+  let topicsRaw: unknown;
+  let topicIds: Set<string> | undefined;
+  if (existsSync(topicsPath)) {
+    try {
+      topicsRaw = JSON.parse(readFileSync(topicsPath, "utf8"));
+      if (Array.isArray(topicsRaw)) {
+        topicIds = new Set(topicsRaw.map((t: { id?: unknown }) => String(t?.id)));
+      }
+    } catch (e) {
+      problems.push({ file: "builder-topics.json", rule: `invalid JSON: ${(e as Error).message}` });
+    }
+  }
+
+  const result = validatePacks(files, { topicIds });
   problems.push(...result.problems);
+  if (topicsRaw !== undefined) problems.push(...validateBuilderTopics(topicsRaw, result.packs));
 
   const queuePath = join(root, "queue.json");
   if (existsSync(queuePath)) {
