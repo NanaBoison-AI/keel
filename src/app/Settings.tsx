@@ -228,6 +228,12 @@ export function Settings() {
           checked={s.builderTrack}
           onChange={() => void setSetting("builderTrack", !s.builderTrack)}
         />
+        <Toggle
+          label="Earn track"
+          hint="Making side income with AI: one model over four weeks, a card a day with a ~2 h task, a weekend sprint and an honest go/no-go."
+          checked={s.earnTrack}
+          onChange={() => void setSetting("earnTrack", !s.earnTrack)}
+        />
       </Section>
 
       <Section title="Personalisation">

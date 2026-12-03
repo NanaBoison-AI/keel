@@ -8,7 +8,7 @@ import { useAllPacks, useLivePacks, useSettings } from "../lib/hooks";
 import { Dots } from "./Progress";
 import { suggestDecks } from "../lib/suggest";
 import { useAffinity, useSavedIds } from "../lib/session";
-import { buildWeekLabel, releasedCards } from "../lib/release";
+import { releasedCards, weeklyTitle } from "../lib/release";
 import { localDate } from "../lib/dates";
 import { cardView } from "../lib/view";
 
@@ -35,10 +35,12 @@ export function Deck() {
 
   // Initial position: resume where the reader left off (restart if the deck was completed).
   useEffect(() => {
-    if (!pack || init.current === pack.id) return;
+    // Re-initialise for a different deck, or a different ?card= link into the same deck.
+    const initKey = `${pack?.id}|${startCard ?? ""}`;
+    if (!pack || init.current === initKey) return;
     (async () => {
       const row = await db.progress.get(pack.id);
-      init.current = pack.id;
+      init.current = initKey;
       setFinished(false);
       const visible = releasedCards(pack);
       const linked = startCard ? visible.findIndex((c) => c.id === startCard) : -1;
@@ -196,7 +198,7 @@ export function Deck() {
         <div>
           <div className="px-5 pt-1 font-sans text-xs text-ink/70 dark:text-paper/70">
             <Link to="/journey" className="flex min-h-[32px] items-center truncate">
-              ← {pack.type === "build" ? `${buildWeekLabel(pack)} · ${pack.title}` : pack.title}
+              ← {pack.type === "build" ? weeklyTitle(pack) : pack.title}
             </Link>
           </div>
           <Dots total={cards.length} index={index} />

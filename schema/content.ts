@@ -42,6 +42,30 @@ export const Project = z.object({
 });
 export type Project = z.infer<typeof Project>;
 
+const EarnText = z.string().max(220);
+/** Earn track: the weekday task (~2 h). */
+export const Task = z.object({
+  minutes: z.number().int().min(15).max(150),
+  steps: z.array(z.string().max(200)).min(2).max(6),
+});
+export type Task = z.infer<typeof Task>;
+/** Earn track: the honesty box on stage 1, Monday. */
+export const Economics = z.object({
+  startupCost: EarnText,
+  timeToFirstSale: EarnText,
+  paymentRoute: EarnText,
+  commonFailure: EarnText,
+  suits: EarnText,
+  notFor: EarnText,
+});
+export type Economics = z.infer<typeof Economics>;
+/** Earn track: the go/no-go on stage 4, Sunday. */
+export const Decision = z.object({
+  goIf: z.array(z.string().max(200)).min(2).max(5),
+  stopIf: z.array(z.string().max(200)).min(2).max(5),
+});
+export type Decision = z.infer<typeof Decision>;
+
 export const Card = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   pillar: PillarId,
@@ -57,6 +81,10 @@ export const Card = z.object({
   releaseOn: Ymd.optional(), // local date the card becomes visible
   code: z.object({ language: z.string(), snippet: z.string().max(1500) }).optional(),
   project: Project.optional(),
+  // Earn track only:
+  task: Task.optional(),
+  economics: Economics.optional(),
+  decision: Decision.optional(),
 });
 export type Card = z.infer<typeof Card>;
 
@@ -79,7 +107,11 @@ export const Pack = z.object({
   expiresAt: z.string().optional(),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(),
   weekOf: Ymd.optional(), // build packs: the Monday of the week
-  topicId: z.string().optional(), // build packs: id in builder-topics.json
+  topicId: z.string().optional(), // builder weeks: id in builder-topics.json
+  // build packs: which Mentor track. Missing means "builder" (see trackOf in src/lib/release.ts).
+  track: z.enum(["builder", "earn"]).optional(),
+  modelId: z.string().optional(), // earn weeks: id in earn-models.json
+  stage: z.number().int().min(1).max(4).optional(), // earn weeks: week n of the model's 4
   cards: z.array(Card).min(1),
 });
 export type Pack = z.infer<typeof Pack>;
@@ -122,6 +154,17 @@ export const BuilderTopic = z.object({
 export type BuilderTopic = z.infer<typeof BuilderTopic>;
 export const BuilderTopics = z.array(BuilderTopic);
 
+export const EarnModel = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  brief: z.string().max(400),
+  status: z.enum(["queued", "in_progress", "done", "skipped"]),
+  timely: z.boolean().default(false),
+  note: z.string().optional(), // e.g. why skipped, or the reader's go/no-go result
+});
+export type EarnModel = z.infer<typeof EarnModel>;
+export const EarnModels = z.array(EarnModel);
+
 export const PACK_FOLDERS: Record<PackType, string> = {
   book: "books",
   briefing: "briefings",
@@ -143,6 +186,9 @@ export interface IndexEntry {
   expiresAt?: string;
   weekOf?: string;
   topicId?: string;
+  track?: "builder" | "earn";
+  modelId?: string;
+  stage?: number;
 }
 export interface ContentIndex {
   generatedAt: string;

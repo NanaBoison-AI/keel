@@ -28,6 +28,9 @@ for (const f of files) {
     expiresAt: pack.expiresAt,
     weekOf: pack.weekOf,
     topicId: pack.topicId,
+    track: pack.type === "build" ? (pack.track ?? "builder") : undefined,
+    modelId: pack.modelId,
+    stage: pack.stage,
   });
 }
 const index: ContentIndex = { generatedAt: new Date().toISOString(), packs };

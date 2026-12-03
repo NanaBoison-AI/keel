@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { PACK_FOLDERS } from "../schema/content";
 import {
   validateBuilderTopics,
+  validateEarnModels,
   validateCurriculum,
   validatePacks,
   validateQueue,
@@ -50,9 +51,25 @@ function main() {
     }
   }
 
-  const result = validatePacks(files, { topicIds });
+  // Earn models are needed to check each earn pack's modelId.
+  const modelsPath = join(root, "earn-models.json");
+  let modelsRaw: unknown;
+  let modelIds: Set<string> | undefined;
+  if (existsSync(modelsPath)) {
+    try {
+      modelsRaw = JSON.parse(readFileSync(modelsPath, "utf8"));
+      if (Array.isArray(modelsRaw)) {
+        modelIds = new Set(modelsRaw.map((m: { id?: unknown }) => String(m?.id)));
+      }
+    } catch (e) {
+      problems.push({ file: "earn-models.json", rule: `invalid JSON: ${(e as Error).message}` });
+    }
+  }
+
+  const result = validatePacks(files, { topicIds, modelIds });
   problems.push(...result.problems);
   if (topicsRaw !== undefined) problems.push(...validateBuilderTopics(topicsRaw, result.packs));
+  if (modelsRaw !== undefined) problems.push(...validateEarnModels(modelsRaw, result.packs));
 
   const queuePath = join(root, "queue.json");
   if (existsSync(queuePath)) {

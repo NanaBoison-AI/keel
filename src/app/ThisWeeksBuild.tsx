@@ -3,7 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import type { Pack } from "../../schema/content";
 import { db } from "../lib/db";
 import { dayName } from "../lib/dates";
-import { buildWeekLabel, isReleased } from "../lib/release";
+import { buildWeekLabel, isReleased, trackOf } from "../lib/release";
 import { PillarChip } from "../components/PillarChip";
 import { Bar } from "./Progress";
 
@@ -11,7 +11,16 @@ import { Bar } from "./Progress";
  * Journey's "This week's build": the week's topic, the days released so far (each opens its card),
  * locked days as "Unlocks Thu" with no content, and from Saturday the weekend project's progress.
  */
-export function ThisWeeksBuild({ pack, today }: { pack: Pack; today: string }) {
+export function ThisWeeksBuild({
+  pack,
+  today,
+  label = "This week's build",
+}: {
+  pack: Pack;
+  today: string;
+  label?: string;
+}) {
+  const earn = trackOf(pack) === "earn";
   const projectCard = pack.cards.find((c) => c.format === "project" && c.project);
   const checks = useLiveQuery(
     () => (projectCard ? db.projectChecks.get(projectCard.id) : undefined),
@@ -22,11 +31,11 @@ export function ThisWeeksBuild({ pack, today }: { pack: Pack; today: string }) {
   const doneSteps = checks?.checkedSteps.filter((i) => i < steps).length ?? 0;
 
   return (
-    <section className="card-surface" aria-label="This week's build">
+    <section className="card-surface" aria-label={label}>
       <div className="flex items-center justify-between gap-3">
         <PillarChip pillar="mentor" />
         <span className="font-sans text-xs text-ink/70 dark:text-paper/70">
-          {buildWeekLabel(pack)} · Written by Claude
+          {earn ? `Week ${pack.stage ?? 1} of 4` : buildWeekLabel(pack)} · Written by Claude
         </span>
       </div>
       <h3 className="mt-2 font-display text-lg font-semibold leading-snug">{pack.title}</h3>
@@ -71,7 +80,7 @@ export function ThisWeeksBuild({ pack, today }: { pack: Pack; today: string }) {
           className="mt-3 block rounded-xl bg-sea/10 p-3 font-sans text-sm active:opacity-80 dark:bg-sea-light/10"
         >
           <div className="flex justify-between">
-            <span className="font-semibold">Weekend project</span>
+            <span className="font-semibold">{earn ? "Weekend sprint" : "Weekend project"}</span>
             <span className="tabular-nums text-ink/70 dark:text-paper/70">
               {doneSteps} of {steps} steps
             </span>
