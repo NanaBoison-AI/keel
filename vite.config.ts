@@ -32,6 +32,8 @@ function devContent(): Plugin {
               cardCount: p.cards.length,
               estMinutes: p.estMinutes,
               expiresAt: p.expiresAt,
+              weekOf: p.weekOf,
+              topicId: p.topicId,
             };
           });
           const index: ContentIndex = { generatedAt: new Date().toISOString(), packs };

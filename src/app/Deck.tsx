@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useLiveQuery } from "dexie-react-hooks";
 import { CardStack, type StackItem } from "../components/CardStack";
 import { useToast } from "../components/Toast";
@@ -8,6 +8,9 @@ import { useAllPacks, useLivePacks, useSettings } from "../lib/hooks";
 import { Dots } from "./Progress";
 import { suggestDecks } from "../lib/suggest";
 import { useAffinity, useSavedIds } from "../lib/session";
+import { buildWeekLabel, releasedCards } from "../lib/release";
+import { localDate } from "../lib/dates";
+import { cardView } from "../lib/view";
 
 export function Deck() {
   const { packId = "" } = useParams();
@@ -18,7 +21,12 @@ export function Deck() {
   const saved = useSavedIds();
   const toast = useToast();
   const navigate = useNavigate();
+  const [search] = useSearchParams();
+  const startCard = search.get("card");
+  const today = localDate();
   const pack = allPacks?.find((p) => p.id === packId);
+  // Only released cards are ever shown (Builder weeks unlock one card a day).
+  const cards = useMemo(() => (pack ? releasedCards(pack, today) : []), [pack, today]);
   const progressRows = useLiveQuery(() => db.progress.toArray(), []);
 
   const [index, setIndex] = useState<number | null>(null);
@@ -32,31 +40,29 @@ export function Deck() {
       const row = await db.progress.get(pack.id);
       init.current = pack.id;
       setFinished(false);
-      setIndex(row && !row.completedAt ? Math.min(row.cardIndex, pack.cards.length - 1) : 0);
+      const visible = releasedCards(pack);
+      const linked = startCard ? visible.findIndex((c) => c.id === startCard) : -1;
+      setIndex(
+        linked >= 0
+          ? linked
+          : row && !row.completedAt
+            ? Math.max(0, Math.min(row.cardIndex, visible.length - 1))
+            : 0,
+      );
     })();
-  }, [pack]);
+  }, [pack, startCard]);
 
   useEffect(() => {
     if (!pack || index === null || finished) return;
+    if (!cards[index]) return;
+    // Progress counts against the whole pack, so a Builder week isn't "complete" mid-week.
     void saveProgress(pack.id, index, pack.cards.length);
-    void markSeen(pack.cards[index].id);
-  }, [pack, index, finished]);
+    void markSeen(cards[index].id);
+  }, [pack, cards, index, finished]);
 
   const items: StackItem[] = useMemo(
-    () =>
-      pack
-        ? pack.cards.map((c) => ({
-            key: c.id,
-            view: {
-              card: c,
-              pillar: c.pillar,
-              packId: pack.id,
-              packTitle: pack.title,
-              origin: pack.origin,
-            },
-          }))
-        : [],
-    [pack],
+    () => (pack ? cards.map((c) => ({ key: c.id, view: cardView(c, pack) })) : []),
+    [pack, cards],
   );
 
   const onToggleSave = useCallback(
@@ -75,8 +81,8 @@ export function Deck() {
   );
   const onLess = useCallback(
     (key: string) => {
-      const at = pack?.cards.findIndex((c) => c.id === key) ?? -1;
-      const card = pack?.cards[at];
+      const at = cards.findIndex((c) => c.id === key);
+      const card = cards[at];
       if (!card) return;
       void addFeedback(key, card.pillar, "less");
       toast.show("We'll show less like this", {
@@ -89,7 +95,7 @@ export function Deck() {
         },
       });
     },
-    [pack, toast],
+    [cards, toast],
   );
 
   const nextDeck = useMemo(() => {
@@ -112,7 +118,8 @@ export function Deck() {
   }, [livePacks, progressRows, pack, affinity, settings.weights]);
 
   if (allPacks === undefined) return <div className="h-full" aria-busy="true" />;
-  if (!pack) {
+  // A pack with nothing released yet (next week's Builder pack) is treated as unavailable.
+  if (!pack || cards.length === 0) {
     return (
       <div className="screen text-center">
         <p className="mt-16 font-reading text-lg">That deck isn't available.</p>
@@ -162,7 +169,7 @@ export function Deck() {
             className="btn btn-secondary"
             onClick={() => {
               setFinished(false);
-              setIndex(pack.cards.length - 1);
+              setIndex(cards.length - 1);
             }}
           >
             Back to the last card
@@ -178,7 +185,7 @@ export function Deck() {
       index={index}
       onIndexChange={setIndex}
       onFinish={() => {
-        void saveProgress(pack.id, pack.cards.length - 1, pack.cards.length);
+        void saveProgress(pack.id, cards.length - 1, pack.cards.length);
         setFinished(true);
       }}
       isSaved={(k) => saved.has(k)}
@@ -189,10 +196,10 @@ export function Deck() {
         <div>
           <div className="px-5 pt-1 font-sans text-xs text-ink/70 dark:text-paper/70">
             <Link to="/journey" className="flex min-h-[32px] items-center truncate">
-              ← {pack.title}
+              ← {pack.type === "build" ? `${buildWeekLabel(pack)} · ${pack.title}` : pack.title}
             </Link>
           </div>
-          <Dots total={pack.cards.length} index={index} />
+          <Dots total={cards.length} index={index} />
         </div>
       }
     />

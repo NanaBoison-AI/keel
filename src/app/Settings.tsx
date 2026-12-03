@@ -8,6 +8,46 @@ import { downloadFile, exportBackup, importBackup, parseBackup } from "../lib/ba
 import { useToast } from "../components/Toast";
 import { wakeLockSupported } from "../lib/wakelock";
 
+function Toggle({
+  label,
+  hint,
+  checked,
+  disabled = false,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <div className="mt-4 flex items-center justify-between gap-4">
+      <div>
+        <div className="font-sans text-sm">{label}</div>
+        {hint && <div className="font-sans text-xs text-ink/70 dark:text-paper/70">{hint}</div>}
+      </div>
+      <button
+        role="switch"
+        aria-checked={checked}
+        aria-label={label}
+        disabled={disabled}
+        onClick={onChange}
+        className={`relative h-8 w-14 shrink-0 rounded-full transition-colors disabled:opacity-40 ${
+          checked ? "bg-sea dark:bg-brass" : "bg-ink/25 dark:bg-paper/30"
+        }`}
+      >
+        <span
+          aria-hidden
+          className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${
+            checked ? "translate-x-6" : ""
+          }`}
+        />
+      </button>
+    </div>
+  );
+}
+
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="mb-8">
     <h2 className="mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-ink/70 dark:text-paper/70">
@@ -168,35 +208,26 @@ export function Settings() {
             </button>
           ))}
         </div>
-        <div className="mt-4 flex items-center justify-between gap-4">
-          <div>
-            <div className="font-sans text-sm">Keep screen on while reading</div>
-            <div className="font-sans text-xs text-ink/70 dark:text-paper/70">
-              {wakeLockSupported()
-                ? "Lets go after 10 minutes without a touch."
-                : "Not supported by this browser."}
-            </div>
-          </div>
-          <button
-            role="switch"
-            aria-checked={s.keepScreenOn && wakeLockSupported()}
-            aria-label="Keep screen on while reading"
-            disabled={!wakeLockSupported()}
-            onClick={() => void setSetting("keepScreenOn", !s.keepScreenOn)}
-            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors disabled:opacity-40 ${
-              s.keepScreenOn && wakeLockSupported()
-                ? "bg-sea dark:bg-brass"
-                : "bg-ink/25 dark:bg-paper/30"
-            }`}
-          >
-            <span
-              aria-hidden
-              className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${
-                s.keepScreenOn && wakeLockSupported() ? "translate-x-6" : ""
-              }`}
-            />
-          </button>
-        </div>
+        <Toggle
+          label="Keep screen on while reading"
+          hint={
+            wakeLockSupported()
+              ? "Lets go after 10 minutes without a touch."
+              : "Not supported by this browser."
+          }
+          checked={s.keepScreenOn && wakeLockSupported()}
+          disabled={!wakeLockSupported()}
+          onChange={() => void setSetting("keepScreenOn", !s.keepScreenOn)}
+        />
+      </Section>
+
+      <Section title="Mentor">
+        <Toggle
+          label="Builder track"
+          hint="A tech topic each week, one card a day, pinned at the top of Today, plus a weekend project. Past weeks stay in the Library."
+          checked={s.builderTrack}
+          onChange={() => void setSetting("builderTrack", !s.builderTrack)}
+        />
       </Section>
 
       <Section title="Personalisation">

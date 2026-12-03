@@ -4,11 +4,8 @@ import type { Pack } from "../../schema/content";
 import { db, resolveSettings, type Settings } from "./db";
 import { isExpired } from "./mix";
 
-export function localDate(d = new Date()): string {
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${m}-${day}`;
-}
+import { localDate } from "./dates";
+export { localDate };
 
 /** undefined while loading. */
 export function useAllPacks(): Pack[] | undefined {

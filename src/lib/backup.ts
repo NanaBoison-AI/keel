@@ -47,6 +47,10 @@ export const BackupSchema = z.object({
     }),
   ),
   settings: z.array(z.object({ key: z.string(), value: z.unknown() })),
+  // Added with the Builder track; older backups don't have it.
+  projectChecks: z
+    .array(z.object({ cardId: z.string(), checkedSteps: z.array(z.number().int().min(0)) }))
+    .default([]),
 });
 export type Backup = z.infer<typeof BackupSchema>;
 

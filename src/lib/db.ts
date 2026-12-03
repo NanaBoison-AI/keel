@@ -51,6 +51,12 @@ export interface SettingRow {
   value: unknown;
 }
 
+/** Builder weekend project: which checklist steps (by index) are ticked. */
+export interface ProjectCheckRow {
+  cardId: string;
+  checkedSteps: number[];
+}
+
 export class KeelDB extends Dexie {
   packs!: Table<PackRow, string>;
   progress!: Table<ProgressRow, string>;
@@ -59,6 +65,7 @@ export class KeelDB extends Dexie {
   feedback!: Table<FeedbackRow, number>;
   daily!: Table<DailyRow, string>;
   settings!: Table<SettingRow, string>;
+  projectChecks!: Table<ProjectCheckRow, string>;
 
   constructor(name = "keel") {
     super(name);
@@ -71,6 +78,8 @@ export class KeelDB extends Dexie {
       daily: "date",
       settings: "key",
     });
+    // v2: Builder weekend-project checklists. Existing tables and data are kept as they are.
+    this.version(2).stores({ projectChecks: "cardId" });
   }
 }
 
@@ -85,6 +94,8 @@ export interface Settings {
   lastSync: number;
   /** Keep the screen on while reading (Screen Wake Lock). */
   keepScreenOn: boolean;
+  /** Mentor Builder track: pinned daily card on Today and the Journey section. */
+  builderTrack: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -94,6 +105,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
   lastSync: 0,
   keepScreenOn: true,
+  builderTrack: true,
 };
 
 /** Merge stored rows over the defaults, migrating weights saved before the newest pillar existed. */
@@ -212,4 +224,16 @@ export const PERSONAL_TABLES = [
   "feedback",
   "daily",
   "settings",
+  "projectChecks",
 ] as const;
+
+/** Tick or untick one step of a Builder project checklist. */
+export async function toggleProjectStep(cardId: string, step: number, d = db): Promise<number[]> {
+  const row = await d.projectChecks.get(cardId);
+  const set = new Set(row?.checkedSteps ?? []);
+  if (set.has(step)) set.delete(step);
+  else set.add(step);
+  const checkedSteps = [...set].sort((a, b) => a - b);
+  await d.projectChecks.put({ cardId, checkedSteps });
+  return checkedSteps;
+}

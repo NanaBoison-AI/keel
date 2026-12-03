@@ -1,0 +1,194 @@
+[
+  {
+    "id": "llm-apis-in-practice",
+    "title": "LLM APIs in practice",
+    "group": "ai-foundations",
+    "brief": "Tokens, context windows, temperature, streaming, latency and cost; calling a model API properly from a backend service",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "structured-outputs",
+    "title": "Getting reliable JSON from LLMs",
+    "group": "ai-foundations",
+    "brief": "Structured outputs / JSON schema, validation, retries; treating the model as an unreliable API",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "tool-calling",
+    "title": "Tool calling: letting models use your APIs",
+    "group": "ai-foundations",
+    "brief": "Function/tool calling flow, designing tools, auth and safety boundaries",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "embeddings",
+    "title": "Embeddings explained for engineers",
+    "group": "ai-foundations",
+    "brief": "What embeddings are, similarity search, choosing dimensions, cost; practical uses beyond chat",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "rag-postgres",
+    "title": "RAG with Postgres and pgvector",
+    "group": "ai-systems",
+    "brief": "Chunking, indexing, retrieval, re-ranking; building RAG on a database you already run",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "evals",
+    "title": "Testing AI features: evals",
+    "group": "ai-systems",
+    "brief": "Why unit tests aren't enough; building eval sets, LLM-as-judge, regression tracking in CI",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "ai-coding-agents",
+    "title": "Working effectively with coding agents",
+    "group": "ai-at-work",
+    "brief": "Delegating to agents, context files, review discipline, where they fail; staying the engineer in charge",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "prompt-injection",
+    "title": "Prompt injection and AI security",
+    "group": "ai-systems",
+    "brief": "Threat model for LLM apps, injection via data, least privilege for tools, guardrails",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "bedrock-basics",
+    "title": "AI on AWS with Bedrock",
+    "group": "ai-on-aws",
+    "brief": "Model access, invoking models, IAM, VPC endpoints, cost controls; when Bedrock vs direct APIs",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "mcp-servers",
+    "title": "MCP: connecting AI to your systems",
+    "group": "ai-systems",
+    "brief": "Model Context Protocol concepts, building a server exposing a database/API safely",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "llm-observability",
+    "title": "Observability for LLM apps",
+    "group": "ai-systems",
+    "brief": "Tracing prompts/responses, token and latency metrics, OpenTelemetry for AI calls, PII in logs",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "caching-cost-control",
+    "title": "Cutting LLM cost and latency",
+    "group": "ai-systems",
+    "brief": "Prompt caching, response caching, model routing, batching, budgets and alerts",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "serverless-ai-pipelines",
+    "title": "Serverless AI pipelines on AWS",
+    "group": "ai-on-aws",
+    "brief": "Lambda + SQS + Step Functions for document processing with LLMs; retries, idempotency, rate limits",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "ai-in-cicd",
+    "title": "AI in CI/CD",
+    "group": "ai-at-work",
+    "brief": "AI code review in pull requests, generated tests, changelog and release notes; guardrails",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "agent-architecture",
+    "title": "Agent architectures that hold up in production",
+    "group": "ai-systems",
+    "brief": "Loops, planning, memory, human-in-the-loop, failure handling; when an agent is the wrong design",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "ai-for-ops",
+    "title": "AI for incident response and log analysis",
+    "group": "ai-at-work",
+    "brief": "Summarizing incidents, querying logs in natural language, runbook assistants; trust and verification",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "text-to-sql",
+    "title": "Natural language to SQL, safely",
+    "group": "ai-systems",
+    "brief": "Schema context, read-only roles, query validation, evals; giving teams self-serve data access",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "fine-tuning-vs-rag",
+    "title": "Fine-tuning vs RAG vs prompting",
+    "group": "ai-foundations",
+    "brief": "Decision framework, data needs, cost, maintenance; most teams don't need fine-tuning",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "opentelemetry",
+    "title": "OpenTelemetry end to end",
+    "group": "core-systems",
+    "brief": "Traces, metrics, logs; instrumenting an API and following a request across services",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "event-driven",
+    "title": "Event-driven architecture in practice",
+    "group": "core-systems",
+    "brief": "Events vs commands, outbox pattern, idempotency, EventBridge/SNS/SQS trade-offs",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "iac-terraform-modern",
+    "title": "Infrastructure as code, done well",
+    "group": "core-systems",
+    "brief": "Module design, state, drift, policy as code, AI-assisted IaC with review",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "db-scaling",
+    "title": "Scaling a database before it hurts",
+    "group": "core-systems",
+    "brief": "Indexing, connection pooling, read replicas, partitioning, when to reach for caching",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "platform-engineering",
+    "title": "Platform engineering and golden paths",
+    "group": "core-systems",
+    "brief": "Internal developer platforms, paved roads, self-service infra, measuring developer experience",
+    "status": "queued",
+    "timely": false
+  },
+  {
+    "id": "api-design-for-ai",
+    "title": "Designing APIs that AI agents can use",
+    "group": "ai-at-work",
+    "brief": "Clear schemas, good errors, idempotency, pagination, docs for machine consumers",
+    "status": "queued",
+    "timely": false
+  }
+]
