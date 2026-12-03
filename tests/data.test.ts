@@ -190,3 +190,62 @@ describe("settings migration", () => {
     expect(resolveSettings([]).weights.mentor).toBe(10);
   });
 });
+
+describe("Builder project checklists", () => {
+  it("toggles steps and keeps them sorted", async () => {
+    const { toggleProjectStep } = await import("../src/lib/db");
+    expect(await toggleProjectStep("build-2026-w49-06", 2, d)).toEqual([2]);
+    expect(await toggleProjectStep("build-2026-w49-06", 0, d)).toEqual([0, 2]);
+    expect(await toggleProjectStep("build-2026-w49-06", 2, d)).toEqual([0]);
+  });
+  it("are included in backup and restored", async () => {
+    await d.projectChecks.put({ cardId: "build-2026-w49-06", checkedSteps: [0, 1, 3] });
+    const { json } = await exportBackup(d);
+    expect(JSON.parse(json).projectChecks).toEqual([
+      { cardId: "build-2026-w49-06", checkedSteps: [0, 1, 3] },
+    ]);
+    const d2 = new KeelDB(`test-${Math.random()}`);
+    await importBackup(json, d2);
+    expect(await d2.projectChecks.get("build-2026-w49-06")).toEqual({
+      cardId: "build-2026-w49-06",
+      checkedSteps: [0, 1, 3],
+    });
+  });
+  it("older backups without projectChecks still restore (and clear any checks)", async () => {
+    await d.projectChecks.put({ cardId: "x", checkedSteps: [1] });
+    const { json } = await exportBackup(d);
+    const old = JSON.parse(json);
+    delete old.projectChecks;
+    const d2 = new KeelDB(`test-${Math.random()}`);
+    await d2.projectChecks.put({ cardId: "y", checkedSteps: [2] });
+    await importBackup(JSON.stringify(old), d2);
+    expect(await d2.projectChecks.count()).toBe(0);
+    expect(await d2.saves.count()).toBe(await d.saves.count());
+  });
+  it("upgrading a v1 database keeps existing data and adds the new table", async () => {
+    const Dexie = (await import("dexie")).default;
+    const name = `upgrade-${Math.random()}`;
+    const v1 = new Dexie(name);
+    v1.version(1).stores({
+      packs: "id, version",
+      progress: "packId",
+      seen: "cardId, seenAt",
+      saves: "cardId, packId, savedAt",
+      feedback: "++id, cardId, pillar, signal, at",
+      daily: "date",
+      settings: "key",
+    });
+    await v1.open();
+    await v1.table("seen").put({ cardId: "old-card", seenAt: 1 });
+    v1.close();
+    const v2 = new KeelDB(name);
+    await v2.open();
+    expect(v2.verno).toBe(2);
+    expect(await v2.seen.get("old-card")).toEqual({ cardId: "old-card", seenAt: 1 });
+    await v2.projectChecks.put({ cardId: "p", checkedSteps: [0] });
+    expect(await v2.projectChecks.count()).toBe(1);
+  });
+  it("the Builder track setting defaults to on", async () => {
+    expect((await getAllSettings(d)).builderTrack).toBe(true);
+  });
+});
