@@ -9,9 +9,283 @@
   "publicDomain": false,
   "summary": "The classic parenting toolkit: simple phrases that help kids handle feelings, cooperate without nagging and grow more independent.",
   "estMinutes": 12,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-16",
-  "updatedAt": "2026-11-16",
+  "updatedAt": "2026-12-03",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 12,
+        "kicker": "Adele Faber & Elaine Mazlish",
+        "title": "How to Talk So Kids Will Listen",
+        "subtitle": "Plain, specific phrases for the moments with kids that usually go wrong.",
+        "cardRef": "how-to-talk-so-kids-will-listen-01"
+      },
+      {
+        "id": "lecture",
+        "type": "statement",
+        "duration": 10,
+        "text": "You already know what to say to your kids. The trouble is it comes out as a lecture, and they stop hearing you.",
+        "emphasis": "it comes out as a lecture",
+        "cardRef": "how-to-talk-so-kids-will-listen-01"
+      },
+      {
+        "id": "brush-offs",
+        "type": "list",
+        "duration": 16,
+        "title": "How adults brush off a child's feelings",
+        "items": [
+          "Denying them: 'You're not tired'",
+          "Arguing with them",
+          "Giving instant advice",
+          "Asking a string of questions",
+          "Turning it into a lesson"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-02"
+      },
+      {
+        "id": "feelings-drive",
+        "type": "statement",
+        "duration": 8,
+        "text": "How children feel drives how they behave. The fastest way to change the feeling is to take it seriously.",
+        "emphasis": "take it seriously",
+        "cardRef": "how-to-talk-so-kids-will-listen-02"
+      },
+      {
+        "id": "four-ways",
+        "type": "flow",
+        "duration": 13,
+        "title": "Helping a child with feelings",
+        "steps": [
+          "Listen with full attention",
+          "Acknowledge: 'Oh... I see'",
+          "Name the feeling",
+          "Give the wish in fantasy"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-03"
+      },
+      {
+        "id": "no-fixing",
+        "type": "statement",
+        "duration": 8,
+        "text": "None of these fixes the problem. A child who feels understood often finds their own way to the solution.",
+        "emphasis": "feels understood",
+        "cardRef": "how-to-talk-so-kids-will-listen-03"
+      },
+      {
+        "id": "cereal",
+        "type": "compare",
+        "duration": 16,
+        "title": "No more of his favorite cereal",
+        "left": {
+          "label": "Explaining",
+          "points": [
+            "Why the box is empty",
+            "Rarely helps"
+          ]
+        },
+        "right": {
+          "label": "Joining the wish",
+          "points": [
+            "'I wish I could make a giant box appear'",
+            "The no stays a no, minus the fight"
+          ]
+        },
+        "cardRef": "how-to-talk-so-kids-will-listen-04"
+      },
+      {
+        "id": "feelings-actions",
+        "type": "compare",
+        "duration": 14,
+        "title": "Every feeling is allowed. Not every action is.",
+        "left": {
+          "label": "Feelings",
+          "points": [
+            "Accepted",
+            "'You're so angry you want to hit her'"
+          ]
+        },
+        "right": {
+          "label": "Actions",
+          "points": [
+            "Limited",
+            "'I won't let you hit. Tell her with words.'"
+          ]
+        },
+        "cardRef": "how-to-talk-so-kids-will-listen-05"
+      },
+      {
+        "id": "cooperation",
+        "type": "compare",
+        "duration": 15,
+        "title": "Getting cooperation",
+        "left": {
+          "label": "The usual ways",
+          "points": [
+            "Blaming, threats, orders",
+            "Lectures, sarcasm, comparisons",
+            "Produce resentment"
+          ]
+        },
+        "right": {
+          "label": "Instead",
+          "points": [
+            "Describe: 'There's a wet towel on the bed'",
+            "Give information: 'Wet towels make the blanket damp'"
+          ]
+        },
+        "cardRef": "how-to-talk-so-kids-will-listen-06"
+      },
+      {
+        "id": "three-more",
+        "type": "list",
+        "duration": 13,
+        "title": "Three more tools",
+        "items": [
+          "Say it with a word: 'Towel.'",
+          "Describe your feelings: 'I don't like being tugged at'",
+          "Write a short, light note"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-07"
+      },
+      {
+        "id": "not-a-saint",
+        "type": "statement",
+        "duration": 9,
+        "text": "No tool works every time, and a tired parent will still snap. The aim is to reach for these more often.",
+        "emphasis": "more often",
+        "cardRef": "how-to-talk-so-kids-will-listen-07"
+      },
+      {
+        "id": "punishment",
+        "type": "flow",
+        "duration": 15,
+        "title": "Why punishment is a poor teacher",
+        "steps": [
+          "The child is punished",
+          "He thinks about how unfair you are",
+          "Sometimes about getting even",
+          "Not about what to do instead"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-08"
+      },
+      {
+        "id": "alternatives",
+        "type": "list",
+        "duration": 18,
+        "title": "Firm, without making the child out to be bad",
+        "items": [
+          "Point out a way to be helpful",
+          "Disapprove strongly, without attacking character",
+          "State expectations; show how to make amends",
+          "Give a choice",
+          "If it continues, take action"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-09"
+      },
+      {
+        "id": "solve-together",
+        "type": "flow",
+        "duration": 17,
+        "title": "For problems that keep coming back",
+        "steps": [
+          "Talk about his feelings and needs",
+          "Then yours",
+          "Brainstorm; write every idea down",
+          "Cross off what either can't live with",
+          "Agree how you'll follow through"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-10"
+      },
+      {
+        "id": "autonomy",
+        "type": "list",
+        "duration": 19,
+        "title": "Let him manage on his own",
+        "items": [
+          "Let him make choices, even small ones",
+          "Respect the struggle: 'Jars can be hard to open'",
+          "Don't rush to answer his questions",
+          "Point to sources outside the home",
+          "Don't take away hope"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-11"
+      },
+      {
+        "id": "praise",
+        "type": "compare",
+        "duration": 14,
+        "title": "Praise that tells him something",
+        "left": {
+          "label": "Evaluative",
+          "points": [
+            "'Great job!'",
+            "Tells him almost nothing"
+          ]
+        },
+        "right": {
+          "label": "Descriptive",
+          "points": [
+            "Describe what you see",
+            "Describe what you feel",
+            "Sum it up in a word"
+          ]
+        },
+        "cardRef": "how-to-talk-so-kids-will-listen-12"
+      },
+      {
+        "id": "labels",
+        "type": "statement",
+        "duration": 7,
+        "text": "Call a child 'the clumsy one' often enough and he'll start living up to it.",
+        "emphasis": "living up to it",
+        "cardRef": "how-to-talk-so-kids-will-listen-13"
+      },
+      {
+        "id": "new-picture",
+        "type": "list",
+        "duration": 16,
+        "title": "Show him a new picture of himself",
+        "items": [
+          "Situations where he can act differently",
+          "Let him overhear something positive",
+          "Model the behavior you want",
+          "Remind him of times he did better"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-13"
+      },
+      {
+        "id": "one-word",
+        "type": "action",
+        "duration": 10,
+        "title": "Try this week",
+        "text": "Pick one recurring nag. Instead of the speech, say one word in a neutral voice: 'Shoes.' Then wait and see what happens.",
+        "cardRef": "how-to-talk-so-kids-will-listen-14"
+      },
+      {
+        "id": "your-labels",
+        "type": "action",
+        "duration": 10,
+        "title": "Ask your partner",
+        "text": "What label did you each get as a kid? Then the harder question: what labels might we be giving our own kids?",
+        "cardRef": "how-to-talk-so-kids-will-listen-15"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 14,
+        "items": [
+          "Feelings first: listen, acknowledge, name it; limit actions, not feelings",
+          "Describe, don't attack, and swap punishment for firm alternatives",
+          "Build them up for real: choices, descriptive praise, no labels"
+        ],
+        "cardRef": "how-to-talk-so-kids-will-listen-16"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "how-to-talk-so-kids-will-listen-01",

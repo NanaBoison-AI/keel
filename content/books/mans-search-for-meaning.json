@@ -10,9 +10,324 @@
   "publicDomain": false,
   "summary": "A psychiatrist who survived Auschwitz on what kept people going, and why a reason to live matters more than comfort.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-18",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-03",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 11,
+        "kicker": "Viktor Frankl",
+        "title": "Man's Search for Meaning",
+        "subtitle": "A psychiatrist who survived the camps on why a reason to live matters more than comfort.",
+        "cardRef": "mans-search-for-meaning-01"
+      },
+      {
+        "id": "the-why",
+        "type": "statement",
+        "duration": 7,
+        "text": "If you knew why you were enduring something, how much more could you bear?",
+        "emphasis": "why",
+        "cardRef": "mans-search-for-meaning-01"
+      },
+      {
+        "id": "the-book",
+        "type": "timeline",
+        "duration": 14,
+        "title": "A short book, written fast",
+        "events": [
+          {
+            "when": "1946",
+            "what": "First published in Vienna, soon after the war"
+          },
+          {
+            "when": "1959",
+            "what": "American edition, later retitled Man's Search for Meaning"
+          },
+          {
+            "when": "1984",
+            "what": "A postscript is added"
+          }
+        ],
+        "cardRef": "mans-search-for-meaning-02"
+      },
+      {
+        "id": "three-phases",
+        "type": "flow",
+        "duration": 12,
+        "title": "Three phases in a prisoner's mind",
+        "steps": [
+          "Shock: the delusion of reprieve",
+          "Apathy: a protective numbness",
+          "Liberation: learning to feel again"
+        ],
+        "cardRef": "mans-search-for-meaning-03"
+      },
+      {
+        "id": "manuscript",
+        "type": "statement",
+        "duration": 10,
+        "text": "He arrived with his life's work hidden in his coat. Within hours it was gone, with his clothes, his hair and his name.",
+        "emphasis": "his life's work",
+        "cardRef": "mans-search-for-meaning-03"
+      },
+      {
+        "id": "numbness",
+        "type": "flow",
+        "duration": 11,
+        "title": "The second phase: apathy",
+        "steps": [
+          "First beatings: men flinched",
+          "Weeks later: no reaction at all",
+          "Numbness as a protective shell"
+        ],
+        "cardRef": "mans-search-for-meaning-04"
+      },
+      {
+        "id": "his-wife",
+        "type": "statement",
+        "duration": 9,
+        "text": "On a freezing march, he pictured his wife's face. He didn't know if she was alive. It didn't change what he felt.",
+        "emphasis": "It didn't change what he felt",
+        "cardRef": "mans-search-for-meaning-05"
+      },
+      {
+        "id": "inner-life",
+        "type": "list",
+        "duration": 15,
+        "title": "What put distance between a man and the camp",
+        "items": [
+          "Exhausted men called outside to watch a sunset",
+          "One invented funny story a day about life after liberation",
+          "Memory, love, imagination"
+        ],
+        "cardRef": "mans-search-for-meaning-06"
+      },
+      {
+        "id": "last-bread",
+        "type": "compare",
+        "duration": 13,
+        "title": "The camp could take everything except one thing",
+        "left": {
+          "label": "Taken",
+          "points": [
+            "Clothes, hair, name",
+            "Food, comfort, safety"
+          ]
+        },
+        "right": {
+          "label": "Kept",
+          "points": [
+            "His inner stance towards it",
+            "Some still shared their bread"
+          ]
+        },
+        "cardRef": "mans-search-for-meaning-07"
+      },
+      {
+        "id": "christmas",
+        "type": "timeline",
+        "duration": 15,
+        "title": "Christmas 1944",
+        "events": [
+          {
+            "when": "Before Christmas",
+            "what": "Many believed they'd be home by Christmas"
+          },
+          {
+            "when": "Christmas–New Year",
+            "what": "The death rate jumped beyond anything seen before"
+          },
+          {
+            "when": "The doctor's verdict",
+            "what": "Not work, food or weather. Lost hope."
+          }
+        ],
+        "cardRef": "mans-search-for-meaning-08"
+      },
+      {
+        "id": "hope-kinds",
+        "type": "compare",
+        "duration": 10,
+        "left": {
+          "label": "Hope tied to a date",
+          "points": [
+            "Fragile"
+          ]
+        },
+        "right": {
+          "label": "Hope tied to a purpose",
+          "points": [
+            "Holds up better"
+          ]
+        },
+        "cardRef": "mans-search-for-meaning-08"
+      },
+      {
+        "id": "life-expects",
+        "type": "list",
+        "duration": 13,
+        "title": "Two men had nothing left to expect from life. But life expected:",
+        "items": [
+          "A child he adored, waiting in another country",
+          "A series of books only he could finish"
+        ],
+        "cardRef": "mans-search-for-meaning-09"
+      },
+      {
+        "id": "why-how",
+        "type": "statement",
+        "duration": 6,
+        "text": "With a why, people can bear almost any how.",
+        "emphasis": "a why",
+        "cardRef": "mans-search-for-meaning-09"
+      },
+      {
+        "id": "two-kinds",
+        "type": "compare",
+        "duration": 15,
+        "title": "Only two kinds of people, on both sides of the wire",
+        "left": {
+          "label": "The decent",
+          "points": [
+            "A Capo who protected Frankl",
+            "A commander who paid for medicine"
+          ]
+        },
+        "right": {
+          "label": "The indecent",
+          "points": [
+            "Some Capos harsher than the guards"
+          ]
+        },
+        "cardRef": "mans-search-for-meaning-10"
+      },
+      {
+        "id": "freedom",
+        "type": "statement",
+        "duration": 8,
+        "text": "Freedom didn't feel like freedom at first. Walking through meadows, he had to learn to feel glad again.",
+        "emphasis": "learn to feel glad again",
+        "cardRef": "mans-search-for-meaning-11"
+      },
+      {
+        "id": "will-to-meaning",
+        "type": "list",
+        "duration": 9,
+        "title": "What drives us?",
+        "items": [
+          "Freud: pleasure",
+          "Adler: power",
+          "Frankl: the will to meaning"
+        ],
+        "cardRef": "mans-search-for-meaning-12"
+      },
+      {
+        "id": "vacuum",
+        "type": "statement",
+        "duration": 8,
+        "text": "Frustrate that drive and you get an existential vacuum: boredom, emptiness, the low mood of a Sunday.",
+        "emphasis": "existential vacuum",
+        "cardRef": "mans-search-for-meaning-12"
+      },
+      {
+        "id": "life-asks",
+        "type": "statement",
+        "duration": 8,
+        "text": "Stop asking what the meaning of life is. Life is asking you, and you answer by taking responsibility.",
+        "emphasis": "Life is asking you",
+        "cardRef": "mans-search-for-meaning-13"
+      },
+      {
+        "id": "three-routes",
+        "type": "list",
+        "duration": 13,
+        "title": "Three routes to meaning",
+        "items": [
+          "Creating a work or doing a deed",
+          "Experiencing something, or loving someone",
+          "Your attitude to suffering that can't be avoided"
+        ],
+        "cardRef": "mans-search-for-meaning-13"
+      },
+      {
+        "id": "grief",
+        "type": "flow",
+        "duration": 15,
+        "title": "A grieving doctor, one question",
+        "steps": [
+          "What if you had died first?",
+          "She would have suffered so much",
+          "You spared her that",
+          "The loss stayed. The pain had meaning."
+        ],
+        "cardRef": "mans-search-for-meaning-14"
+      },
+      {
+        "id": "hyperintention",
+        "type": "cycle",
+        "duration": 12,
+        "title": "Hyperintention",
+        "steps": [
+          "Chase sleep, happiness or calm",
+          "It slips further away",
+          "The fear grows",
+          "You chase harder"
+        ],
+        "cardRef": "mans-search-for-meaning-15"
+      },
+      {
+        "id": "paradox",
+        "type": "statement",
+        "duration": 10,
+        "text": "Afraid of sweating in public? Set out to show people just how much you can sweat. Wishing for it takes the fear's power.",
+        "emphasis": "Wishing for it",
+        "cardRef": "mans-search-for-meaning-15"
+      },
+      {
+        "id": "tragic-optimism",
+        "type": "list",
+        "duration": 12,
+        "title": "Tragic optimism: the tragic triad, turned",
+        "items": [
+          "Pain: a chance for courage",
+          "Guilt: a push to change",
+          "Death: a reason to act now"
+        ],
+        "cardRef": "mans-search-for-meaning-16"
+      },
+      {
+        "id": "storehouse",
+        "type": "statement",
+        "duration": 8,
+        "text": "The past isn't lost. It's a storehouse: what you've done, loved and endured can't be undone.",
+        "emphasis": "a storehouse",
+        "cardRef": "mans-search-for-meaning-16"
+      },
+      {
+        "id": "second-time",
+        "type": "action",
+        "duration": 10,
+        "title": "Try this week",
+        "text": "Before one real choice, imagine you've already lived today once and got it wrong. Do what the second-time you would do.",
+        "cardRef": "mans-search-for-meaning-17"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 15,
+        "items": [
+          "Your response is yours: the last freedom nobody can take",
+          "Meaning beats pleasure: ask what life is asking of you",
+          "The past is safe. Live today as if for the second time"
+        ],
+        "cardRef": "mans-search-for-meaning-18"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "mans-search-for-meaning-01",

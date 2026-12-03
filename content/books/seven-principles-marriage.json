@@ -9,9 +9,266 @@
   "publicDomain": false,
   "summary": "Decades of research on real couples, distilled into seven habits that keep a marriage friendly, resilient and close.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-14",
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-12-03",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 12,
+        "kicker": "John Gottman & Nan Silver",
+        "title": "The Seven Principles for Making Marriage Work",
+        "subtitle": "What decades of watching real couples revealed about the ones who last.",
+        "cardRef": "seven-principles-marriage-01"
+      },
+      {
+        "id": "slow-drift",
+        "type": "statement",
+        "duration": 8,
+        "text": "Most marriages don't end in a blowup. They end in a slow drift nobody notices until it's late.",
+        "emphasis": "a slow drift",
+        "cardRef": "seven-principles-marriage-01"
+      },
+      {
+        "id": "friends-not-fighters",
+        "type": "compare",
+        "duration": 12,
+        "title": "The couples who last",
+        "left": {
+          "label": "Not this",
+          "points": [
+            "Better at fighting"
+          ]
+        },
+        "right": {
+          "label": "But this",
+          "points": [
+            "Better friends",
+            "And friendship is a skill you can build"
+          ]
+        },
+        "cardRef": "seven-principles-marriage-01"
+      },
+      {
+        "id": "love-lab",
+        "type": "number",
+        "duration": 10,
+        "value": "91 percent",
+        "label": "accuracy Gottman reports in predicting which couples would divorce",
+        "context": "From watching couples discuss a real disagreement in his Seattle 'Love Lab'.",
+        "cardRef": "seven-principles-marriage-02"
+      },
+      {
+        "id": "benefit-of-doubt",
+        "type": "statement",
+        "duration": 8,
+        "text": "Deep friendship means that when things get tense, each partner gives the other the benefit of the doubt.",
+        "emphasis": "the benefit of the doubt",
+        "cardRef": "seven-principles-marriage-02"
+      },
+      {
+        "id": "active-listening",
+        "type": "compare",
+        "duration": 15,
+        "title": "The common advice vs. what happy couples do",
+        "left": {
+          "label": "Active listening",
+          "points": [
+            "Repeat the complaint back",
+            "Stay calm while you feel attacked",
+            "Happy couples mostly didn't"
+          ]
+        },
+        "right": {
+          "label": "Strong friendship",
+          "points": [
+            "Keeps fights from turning ugly"
+          ]
+        },
+        "cardRef": "seven-principles-marriage-03"
+      },
+      {
+        "id": "first-three-minutes",
+        "type": "number",
+        "duration": 11,
+        "value": "96 percent",
+        "label": "how often the first three minutes predicted how a discussion ended",
+        "context": "Open with criticism or sarcasm, a 'harsh startup', and it tends to stay negative.",
+        "cardRef": "seven-principles-marriage-04"
+      },
+      {
+        "id": "four-horsemen",
+        "type": "list",
+        "duration": 13,
+        "title": "The Four Horsemen",
+        "items": [
+          "Criticism: attacking who your partner is",
+          "Contempt: sarcasm, mockery, eye-rolling",
+          "Defensiveness: deflecting blame back",
+          "Stonewalling: shutting down, tuning out"
+        ],
+        "cardRef": "seven-principles-marriage-05"
+      },
+      {
+        "id": "complain-dont-attack",
+        "type": "statement",
+        "duration": 8,
+        "text": "Contempt is the most corrosive. The fix isn't never complaining: complain about a behavior, not the person.",
+        "emphasis": "not the person",
+        "cardRef": "seven-principles-marriage-05"
+      },
+      {
+        "id": "flooding",
+        "type": "flow",
+        "duration": 15,
+        "title": "Why he goes silent: flooding",
+        "steps": [
+          "Heart races, adrenaline surges",
+          "You can't really hear or think",
+          "You shut down to keep the peace",
+          "To her, you've left the room"
+        ],
+        "cardRef": "seven-principles-marriage-06"
+      },
+      {
+        "id": "repairs",
+        "type": "list",
+        "duration": 12,
+        "title": "The small save: repair attempts",
+        "items": [
+          "A joke",
+          "A touch",
+          "'Okay, I'm getting upset'",
+          "'Let's take a breath'"
+        ],
+        "cardRef": "seven-principles-marriage-07"
+      },
+      {
+        "id": "make-and-accept",
+        "type": "statement",
+        "duration": 6,
+        "text": "Happy couples make repair attempts often and, crucially, accept them.",
+        "emphasis": "accept them",
+        "cardRef": "seven-principles-marriage-07"
+      },
+      {
+        "id": "p1-love-maps",
+        "type": "list",
+        "duration": 13,
+        "title": "Principle 1: Enhance your love maps",
+        "items": [
+          "Her friends and rivals",
+          "What's stressing her at work",
+          "Her hopes",
+          "The small things she likes"
+        ],
+        "cardRef": "seven-principles-marriage-08"
+      },
+      {
+        "id": "p2-fondness",
+        "type": "statement",
+        "duration": 8,
+        "text": "Principle 2: nurture fondness and admiration, the antidote to contempt. Start by remembering how you met.",
+        "emphasis": "the antidote to contempt",
+        "cardRef": "seven-principles-marriage-09"
+      },
+      {
+        "id": "p3-bids",
+        "type": "list",
+        "duration": 14,
+        "title": "Principle 3: Answer the small bids",
+        "items": [
+          "Turn toward: respond",
+          "Turn away: ignore",
+          "Turn against: snap",
+          "Each one is a deposit or a withdrawal"
+        ],
+        "cardRef": "seven-principles-marriage-10"
+      },
+      {
+        "id": "p4-influence",
+        "type": "number",
+        "duration": 10,
+        "value": "81 percent",
+        "label": "chance a marriage self-destructs when a husband won't share power",
+        "context": "From a study of 130 newlywed couples. Principle 4: let your partner influence you.",
+        "cardRef": "seven-principles-marriage-11"
+      },
+      {
+        "id": "perpetual",
+        "type": "number",
+        "duration": 10,
+        "value": "69 percent",
+        "label": "of marital disagreements are perpetual, by Gottman's count",
+        "context": "Happy couples don't eliminate them. They talk about them with humor and affection.",
+        "cardRef": "seven-principles-marriage-12"
+      },
+      {
+        "id": "p5-five-steps",
+        "type": "flow",
+        "duration": 14,
+        "title": "Principle 5: Solve your solvable problems",
+        "steps": [
+          "Soften your startup",
+          "Make and receive repairs",
+          "Soothe yourselves",
+          "Compromise",
+          "Tolerate each other's faults"
+        ],
+        "cardRef": "seven-principles-marriage-13"
+      },
+      {
+        "id": "p6-gridlock",
+        "type": "statement",
+        "duration": 7,
+        "text": "Principle 6: overcome gridlock. The same fight, again and again, usually hides an unspoken dream.",
+        "emphasis": "an unspoken dream",
+        "cardRef": "seven-principles-marriage-14"
+      },
+      {
+        "id": "p7-meaning",
+        "type": "list",
+        "duration": 11,
+        "title": "Principle 7: Create shared meaning",
+        "items": [
+          "Rituals of connection",
+          "Shared views of your roles",
+          "Shared goals and symbols"
+        ],
+        "cardRef": "seven-principles-marriage-15"
+      },
+      {
+        "id": "try-bids",
+        "type": "action",
+        "duration": 10,
+        "title": "Try this today",
+        "text": "Catch every small bid she makes. Look up, put the phone face down, ask a follow-up. Tonight, count how many you caught.",
+        "cardRef": "seven-principles-marriage-16"
+      },
+      {
+        "id": "ask-dream",
+        "type": "action",
+        "duration": 10,
+        "title": "Ask your partner",
+        "text": "Pick the argument you keep having. At a calm moment ask: what matters most to you here? Then just listen. Then swap.",
+        "cardRef": "seven-principles-marriage-17"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 14,
+        "items": [
+          "Friendship is the foundation: love maps, fondness, turning toward bids",
+          "Watch how you fight: start softly, avoid the Horsemen, repair",
+          "Most conflict is perpetual: understand the dream underneath"
+        ],
+        "cardRef": "seven-principles-marriage-18"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "seven-principles-marriage-01",
