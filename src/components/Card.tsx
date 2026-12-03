@@ -1,12 +1,25 @@
 import { Link } from "react-router";
 import type { Card as CardT, PillarId } from "../../schema/content";
 import { CodeBlock } from "./CodeBlock";
+import { DecisionLists, EconomicsBox, TaskChecklist } from "./EarnBoxes";
 import { Markdown } from "./Markdown";
 import { ProjectChecklist } from "./ProjectChecklist";
 import { PillarChip } from "./PillarChip";
 
 export interface CardView {
-  card: Pick<CardT, "hook" | "body" | "deeper" | "quote" | "source" | "code" | "project"> & {
+  card: Pick<
+    CardT,
+    | "hook"
+    | "body"
+    | "deeper"
+    | "quote"
+    | "source"
+    | "code"
+    | "project"
+    | "task"
+    | "economics"
+    | "decision"
+  > & {
     format?: string;
   };
   cardId?: string;
@@ -17,8 +30,14 @@ export interface CardView {
   fromDeck?: boolean;
   /** "ai" = written by Claude (Mentor pillar). */
   origin?: "source" | "ai";
-  /** Builder track card: topic and day of the week (1–7). */
-  builder?: { topic: string; day: number; sourceUrl?: string };
+  /** Mentor weekly card (Builder or Earn): what to show in the footer. */
+  weekly?: {
+    track: "builder" | "earn";
+    title: string; // Builder: topic; Earn: model
+    day: number; // 1–7
+    stage?: number; // Earn: week n of 4
+    sourceUrl?: string;
+  };
 }
 
 interface Props {
@@ -28,7 +47,7 @@ interface Props {
 }
 
 export function CardFace({ view, expanded, onToggleExpand }: Props) {
-  const { card, cardId, pillar, packId, packTitle, fromDeck, origin, builder } = view;
+  const { card, cardId, pillar, packId, packTitle, fromDeck, origin, weekly } = view;
   return (
     <article className="flex h-full min-h-0 flex-col" data-testid="card">
       <div
@@ -53,7 +72,16 @@ export function CardFace({ view, expanded, onToggleExpand }: Props) {
             </blockquote>
           )}
           {card.code && <CodeBlock language={card.code.language} snippet={card.code.snippet} />}
-          {card.project && cardId && <ProjectChecklist cardId={cardId} project={card.project} />}
+          {card.economics && <EconomicsBox economics={card.economics} />}
+          {card.task && cardId && <TaskChecklist cardId={cardId} task={card.task} />}
+          {card.project && cardId && (
+            <ProjectChecklist
+              cardId={cardId}
+              project={card.project}
+              variant={weekly?.track === "earn" ? "earn" : "builder"}
+            />
+          )}
+          {card.decision && cardId && <DecisionLists cardId={cardId} decision={card.decision} />}
           {card.deeper && (
             <div className="mt-5">
               {expanded && (
@@ -82,18 +110,20 @@ export function CardFace({ view, expanded, onToggleExpand }: Props) {
       <footer className="select-none px-5 pb-4 pt-1">
         <div className="mx-auto flex max-w-[38em] flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-ink/70 dark:text-paper/70">
           <PillarChip pillar={pillar} />
-          {builder ? (
+          {weekly ? (
             <>
               <Link
                 to={`/deck/${packId}`}
                 data-nogesture
                 className="min-h-[32px] py-1.5 underline-offset-2 hover:underline"
               >
-                Builder · {builder.topic} · Day {builder.day} of 7 · Written by Claude
+                {weekly.track === "earn"
+                  ? `Earn · ${weekly.title} · Week ${weekly.stage ?? 1} of 4 · Day ${weekly.day} of 7 · Written by Claude`
+                  : `Builder · ${weekly.title} · Day ${weekly.day} of 7 · Written by Claude`}
               </Link>
-              {builder.sourceUrl && (
+              {weekly.sourceUrl && (
                 <a
-                  href={builder.sourceUrl}
+                  href={weekly.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-nogesture

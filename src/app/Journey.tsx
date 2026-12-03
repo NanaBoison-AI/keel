@@ -7,7 +7,7 @@ import { useAffinity } from "../lib/session";
 import { PillarChip } from "../components/PillarChip";
 import { Bar } from "./Progress";
 import type { Pack } from "../../schema/content";
-import { currentBuildPack } from "../lib/release";
+import { currentWeekPack } from "../lib/release";
 import { localDate } from "../lib/dates";
 import { ThisWeeksBuild } from "./ThisWeeksBuild";
 
@@ -93,7 +93,8 @@ export function Journey() {
   });
 
   const today = localDate();
-  const buildWeek = settings.builderTrack ? currentBuildPack(packs, today) : null;
+  const buildWeek = settings.builderTrack ? currentWeekPack(packs, "builder", today) : null;
+  const earnWeek = settings.earnTrack ? currentWeekPack(packs, "earn", today) : null;
 
   return (
     <div className="screen">
@@ -101,6 +102,12 @@ export function Journey() {
         <>
           <H>This week's build</H>
           <ThisWeeksBuild pack={buildWeek} today={today} />
+        </>
+      )}
+      {earnWeek && (
+        <>
+          <H>This week's earn</H>
+          <ThisWeeksBuild pack={earnWeek} today={today} label="This week's earn" />
         </>
       )}
       <H>Continue</H>

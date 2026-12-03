@@ -8,22 +8,60 @@ import { useLivePacks } from "../lib/hooks";
 import { PillarChip } from "../components/PillarChip";
 import { Bar } from "./Progress";
 import type { Pack, PackType, PillarId } from "../../schema/content";
-import { buildWeekLabel, hasReleasedCards, releasedCards } from "../lib/release";
+import { hasReleasedCards, releasedCards, trackOf, weeklyTitle } from "../lib/release";
 import { localDate } from "../lib/dates";
 
-const TYPES: { id: PackType | "all"; label: string }[] = [
+/** Library type filter: pack types, with Mentor's weekly packs split by track. */
+type TypeFilter = Exclude<PackType, "build"> | "all" | "build" | "earn";
+
+const TYPES: { id: TypeFilter; label: string }[] = [
   { id: "all", label: "All types" },
   { id: "book", label: "Books" },
   { id: "series", label: "Series" },
   { id: "standalone", label: "Standalone" },
   { id: "briefing", label: "Briefings" },
   { id: "build", label: "Build weeks" },
+  { id: "earn", label: "Earn" },
 ];
 
+const isEarn = (p: Pack) => p.type === "build" && trackOf(p) === "earn";
+const matchesType = (p: Pack, t: TypeFilter) =>
+  t === "all" ||
+  (t === "earn" ? isEarn(p) : t === "build" ? p.type === "build" && !isEarn(p) : p.type === t);
+
 const typeLabel = (p: Pack) =>
-  p.type === "build" ? "Build week" : p.origin === "ai" ? "Lesson" : p.type;
-const displayTitle = (p: Pack) =>
-  p.type === "build" ? `${buildWeekLabel(p)} · ${p.title}` : p.title;
+  p.type === "build"
+    ? isEarn(p)
+      ? "Earn week"
+      : "Build week"
+    : p.origin === "ai"
+      ? "Lesson"
+      : p.type;
+const displayTitle = (p: Pack) => (p.type === "build" ? weeklyTitle(p) : p.title);
+
+/**
+ * Earn weeks are listed together, grouped by model (models in the order they started) and in
+ * stage order within a model. They take the place of the first Earn week in the list.
+ */
+export function groupEarnWeeks(list: Pack[]): Pack[] {
+  const earn = list.filter(isEarn);
+  if (earn.length < 2) return list;
+  const started = new Map<string, string>();
+  for (const p of earn) {
+    const k = p.modelId ?? "";
+    const w = p.weekOf ?? "";
+    if (!started.has(k) || w < started.get(k)!) started.set(k, w);
+  }
+  const sorted = [...earn].sort(
+    (a, b) =>
+      (started.get(a.modelId ?? "") ?? "").localeCompare(started.get(b.modelId ?? "") ?? "") ||
+      (a.modelId ?? "").localeCompare(b.modelId ?? "") ||
+      (a.stage ?? 0) - (b.stage ?? 0),
+  );
+  const first = list.findIndex(isEarn);
+  const rest = list.filter((p) => !isEarn(p));
+  return [...rest.slice(0, first), ...sorted, ...rest.slice(first)];
+}
 
 export function FilterChip({
   active,
@@ -53,17 +91,19 @@ export function Library() {
   const packs = useLivePacks();
   const progress = useLiveQuery(() => db.progress.toArray(), []);
   const [pillar, setPillar] = useState<PillarId | "all">("all");
-  const [type, setType] = useState<PackType | "all">("all");
+  const [type, setType] = useState<TypeFilter>("all");
 
   if (!packs || !progress) return <div className="h-full" aria-busy="true" />;
   const prog = new Map(progress.map((r) => [r.packId, r]));
   const today = localDate();
-  const shown = packs.filter(
-    (p) =>
-      // Next week's Builder pack stays hidden until its Monday.
-      hasReleasedCards(p, today) &&
-      (pillar === "all" || p.pillar === pillar) &&
-      (type === "all" || p.type === type),
+  const shown = groupEarnWeeks(
+    packs.filter(
+      (p) =>
+        // Next week's Builder/Earn pack stays hidden until its Monday.
+        hasReleasedCards(p, today) &&
+        (pillar === "all" || p.pillar === pillar) &&
+        matchesType(p, type),
+    ),
   );
 
   return (
