@@ -96,6 +96,8 @@ export interface Settings {
   keepScreenOn: boolean;
   /** Mentor Builder track: pinned daily card on Today and the Journey section. */
   builderTrack: boolean;
+  /** Mentor Earn track: pinned daily card on Today and the Journey section. */
+  earnTrack: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -106,6 +108,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lastSync: 0,
   keepScreenOn: true,
   builderTrack: true,
+  earnTrack: true,
 };
 
 /** Merge stored rows over the defaults, migrating weights saved before the newest pillar existed. */

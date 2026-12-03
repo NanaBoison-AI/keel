@@ -186,3 +186,105 @@ describe("applyBuilder (pinning today's Builder card)", () => {
     expect(applyBuilder(fresh, null, isB)).toBe(fresh);
   });
 });
+
+import {
+  applyPinned,
+  currentWeekPack,
+  pinnedCardsFor,
+  trackOf,
+  weeklyTitle,
+} from "../src/lib/release";
+
+describe("Earn track: pinning alongside Builder", () => {
+  const earnPack = (weekOf = MONDAY, id = "earn-2026-w49", stage = 2): Pack => ({
+    ...buildPack(weekOf, id),
+    track: "earn",
+    title: "AI automation for small businesses",
+    topicId: undefined,
+    modelId: "ai-automation-smes",
+    stage,
+  });
+  const b = buildPack();
+  const e = earnPack();
+
+  it("tracks: missing track means Builder", () => {
+    expect(trackOf(b)).toBe("builder");
+    expect(trackOf(e)).toBe("earn");
+  });
+  it("today's pins come in track order: Builder, then Earn", () => {
+    const pins = pinnedCardsFor([e, b], "2026-12-03");
+    expect(pins.map((p) => `${p.track}:${p.card.id}`)).toEqual([
+      "builder:build-2026-w49-04",
+      "earn:earn-2026-w49-04",
+    ]);
+    expect(pinnedCardsFor([e, b], "2026-12-03", ["earn"]).map((p) => p.track)).toEqual(["earn"]);
+  });
+  it("Builder lookups never pick up an Earn week, and vice versa", () => {
+    expect(builderCardFor([e], "2026-12-03")).toBeNull();
+    expect(currentBuildPack([e], "2026-12-03")).toBeNull();
+    expect(currentWeekPack([b, e], "earn", "2026-12-03")?.id).toBe("earn-2026-w49");
+  });
+  it("weekly titles", () => {
+    expect(weeklyTitle(b)).toBe("Week 49 · LLM APIs in practice");
+    expect(weeklyTitle(e)).toBe("AI automation for small businesses · Week 2 of 4");
+  });
+
+  const isPinned = (_: string, packId: string) =>
+    packId.startsWith("build-") || packId.startsWith("earn-");
+  const bRef = { cardId: "build-2026-w49-04", packId: "build-2026-w49" };
+  const eRef = { cardId: "earn-2026-w49-04", packId: "earn-2026-w49" };
+  const fresh = { cardIds: ["a", "b", "c"], packIds: ["p", "p", "p"], position: 0 };
+
+  it("a fresh stack gets Builder then Earn first, as extras (12 + 2)", () => {
+    expect(applyPinned(fresh, [bRef, eRef], isPinned).cardIds).toEqual([
+      bRef.cardId,
+      eRef.cardId,
+      "a",
+      "b",
+      "c",
+    ]);
+  });
+  it("late sync per track: Earn arriving later goes at the reader's position", () => {
+    const withB = applyPinned(fresh, [bRef], isPinned); // Builder pinned in the morning
+    const later = applyPinned({ ...withB, position: 3 }, [bRef, eRef], isPinned);
+    expect(later.cardIds).toEqual([bRef.cardId, "a", "b", eRef.cardId, "c"]);
+    expect(later.position).toBe(3);
+  });
+  it("both arriving late are inserted together, in order", () => {
+    const s = applyPinned({ ...fresh, position: 2 }, [bRef, eRef], isPinned);
+    expect(s.cardIds).toEqual(["a", "b", bRef.cardId, eRef.cardId, "c"]);
+    expect(s.position).toBe(2);
+  });
+  it("never duplicates; unchanged state is returned as-is", () => {
+    const once = applyPinned(fresh, [bRef, eRef], isPinned);
+    const again = { ...once, position: 4 };
+    expect(applyPinned(again, [bRef, eRef], isPinned)).toBe(again);
+  });
+  it("switching only Earn off removes only the Earn card, keeping the reader's place", () => {
+    const both = {
+      cardIds: [bRef.cardId, eRef.cardId, "a", "b"],
+      packIds: [bRef.packId, eRef.packId, "p", "p"],
+      position: 3,
+    };
+    const s = applyPinned(both, [bRef], isPinned);
+    expect(s.cardIds).toEqual([bRef.cardId, "a", "b"]);
+    expect(s.position).toBe(2); // still on "b"
+  });
+  it("mix and release hiding cover Earn weeks too", () => {
+    const mixed = { ...e, cards: e.cards.map((c) => ({ ...c, mixable: true })) };
+    const s = buildDailyStack({
+      date: "2026-12-03",
+      packs: [bookPack("family"), mixed],
+      weights: { ...DEFAULT_WEIGHTS, mentor: 100 },
+      size: 12,
+    });
+    expect(s.some((r) => r.packId === e.id)).toBe(false);
+    expect(releasedCards(e, "2026-12-03").map((c) => c.id.slice(-2))).toEqual([
+      "01",
+      "02",
+      "03",
+      "04",
+    ]);
+    expect(hasReleasedCards(earnPack("2026-12-07", "earn-2026-w50"), "2026-12-05")).toBe(false);
+  });
+});

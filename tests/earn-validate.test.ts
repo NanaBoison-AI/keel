@@ -193,7 +193,9 @@ describe("earn weeks (Earn track)", () => {
       stage: undefined,
       topicId: "llm-apis-in-practice",
       cards: (earnPack(1).cards as AnyObj[]).map((c, i) => {
-        const { task: _t, economics: _e, ...rest } = c;
+        const rest = { ...c };
+        delete rest.task;
+        delete rest.economics;
         return {
           ...rest,
           id: `build-2026-w50-0${i + 1}`,

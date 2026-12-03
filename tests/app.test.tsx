@@ -288,3 +288,139 @@ describe("Today: the Builder card", async () => {
     expect(screen.queryByText(builderHook)).toBeNull();
   });
 });
+
+describe("Today: Builder and Earn cards together", async () => {
+  const { Today } = await import("../src/app/Today");
+  const { ToastProvider } = await import("../src/components/Toast");
+  const { MemoryRouter } = await import("react-router");
+  const { localDate } = await import("../src/lib/hooks");
+  const { addDays, mondayOf } = await import("../src/lib/dates");
+  const today = localDate();
+  const monday = mondayOf(today);
+  const idx = Math.round((Date.parse(today) - Date.parse(monday)) / 864e5);
+
+  const normal = {
+    schemaVersion: 1 as const,
+    id: "fam",
+    type: "standalone" as const,
+    title: "Fam",
+    pillar: "family" as const,
+    origin: "source" as const,
+    publicDomain: false,
+    summary: "s",
+    estMinutes: 3,
+    version: 1,
+    createdAt: "2026-01-01",
+    updatedAt: "2026-01-01",
+    cards: (["idea", "story", "fact", "challenge", "reflection"] as const).map((format, i) => ({
+      id: `fam-0${i + 1}`,
+      pillar: "family" as const,
+      format,
+      hook: `Plain hook number ${i + 1}`,
+      body: "A body that is comfortably long enough.",
+      mixable: true,
+      version: 1,
+    })),
+  };
+  const weekly = (id: string, track: "builder" | "earn", title: string) => ({
+    schemaVersion: 1 as const,
+    id,
+    type: "build" as const,
+    track,
+    title,
+    pillar: "mentor" as const,
+    origin: "ai" as const,
+    publicDomain: false,
+    summary: "s",
+    estMinutes: 6,
+    version: 1,
+    createdAt: monday,
+    updatedAt: monday,
+    weekOf: monday,
+    ...(track === "earn"
+      ? { modelId: "ai-automation-smes", stage: 2 }
+      : { topicId: "llm-apis-in-practice" }),
+    cards: Array.from({ length: 7 }, (_, i) => ({
+      id: `${id}-0${i + 1}`,
+      pillar: "mentor" as const,
+      format: "idea" as const,
+      hook: `${title} day ${i + 1}`,
+      body: "A body that is comfortably long enough.",
+      mixable: false,
+      version: 1,
+      releaseOn: addDays(monday, i),
+    })),
+  });
+  const build = weekly("build-2099-w02", "builder", "Builder topic");
+  const earn = weekly("earn-2099-w02", "earn", "Earn model");
+  const renderToday = () =>
+    render(
+      <ToastProvider>
+        <MemoryRouter>
+          <Today />
+        </MemoryRouter>
+      </ToastProvider>,
+    );
+  const reset = async () => {
+    cleanup();
+    await new Promise((r) => setTimeout(r, 20));
+    await Promise.all(db.tables.map((t) => t.clear()));
+  };
+
+  it("pins Builder first, then Earn, on top of the normal stack (stack + 2)", async () => {
+    await reset();
+    await db.packs.bulkPut([
+      { id: "fam", version: 1, json: normal },
+      { id: earn.id, version: 1, json: earn },
+      { id: build.id, version: 1, json: build },
+    ]);
+    renderToday();
+    expect(await screen.findByText(`Builder topic day ${idx + 1}`)).toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "7");
+    const row = await db.daily.get(today);
+    expect(row?.cardIds.slice(0, 2)).toEqual([build.cards[idx].id, earn.cards[idx].id]);
+  });
+
+  it("an Earn pack arriving late goes in at the reader's position", async () => {
+    await reset();
+    await db.packs.bulkPut([
+      { id: "fam", version: 1, json: normal },
+      { id: build.id, version: 1, json: build },
+    ]);
+    await db.daily.put({
+      date: today,
+      cardIds: [build.cards[idx].id, "fam-01", "fam-02", "fam-03"],
+      packIds: [build.id, "fam", "fam", "fam"],
+      position: 2,
+    });
+    renderToday();
+    expect(await screen.findByText("Plain hook number 2")).toBeInTheDocument();
+    await db.packs.put({ id: earn.id, version: 1, json: earn });
+    expect(await screen.findByText(`Earn model day ${idx + 1}`)).toBeInTheDocument();
+    await waitFor(async () =>
+      expect((await db.daily.get(today))?.cardIds).toEqual([
+        build.cards[idx].id,
+        "fam-01",
+        earn.cards[idx].id,
+        "fam-02",
+        "fam-03",
+      ]),
+    );
+  });
+
+  it("switching only the Earn track off leaves the Builder card", async () => {
+    await reset();
+    await db.packs.bulkPut([
+      { id: "fam", version: 1, json: normal },
+      { id: build.id, version: 1, json: build },
+      { id: earn.id, version: 1, json: earn },
+    ]);
+    await db.settings.put({ key: "earnTrack", value: false });
+    renderToday();
+    expect(await screen.findByText(`Builder topic day ${idx + 1}`)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "6"),
+    );
+    expect((await db.daily.get(today))?.cardIds).not.toContain(earn.cards[idx].id);
+  });
+});

@@ -6,7 +6,7 @@ import { Dots } from "./Progress";
 import { db, addFeedback, markSeen, recentlySeenIds, toggleSave, undoLess } from "../lib/db";
 import { localDate, useLivePacks, useSettingsState } from "../lib/hooks";
 import { buildDailyStack } from "../lib/mix";
-import { applyBuilder, builderCardFor, isReleased } from "../lib/release";
+import { applyPinned, isReleased, pinnedCardsFor, TRACKS } from "../lib/release";
 import { cardView } from "../lib/view";
 import { cardIndex, useAffinity, useSavedIds } from "../lib/session";
 
@@ -62,14 +62,20 @@ export function Today() {
   const lookup = useMemo(() => cardIndex(packs ?? []), [packs]);
 
   // Today's Builder card (pinned on top of the normal stack), unless the track is switched off.
-  const builderRef = useMemo(() => {
-    if (!packs || !settings.builderTrack) return null;
-    const hit = builderCardFor(packs, date);
-    return hit ? { cardId: hit.card.id, packId: hit.pack.id } : null;
-  }, [packs, settings.builderTrack, date]);
-  const isBuilderCard = useCallback(
-    (_cardId: string, packId: string) =>
-      lookup.get(_cardId)?.pack.type === "build" || packId.startsWith("build-"),
+  // Today's pinned cards (Builder, then Earn), on top of the normal stack, for the tracks that are on.
+  const pins = useMemo(() => {
+    if (!packs) return [];
+    const tracks = TRACKS.filter((t) =>
+      t === "builder" ? settings.builderTrack : settings.earnTrack,
+    );
+    return pinnedCardsFor(packs, date, tracks).map((p) => ({
+      cardId: p.card.id,
+      packId: p.pack.id,
+    }));
+  }, [packs, settings.builderTrack, settings.earnTrack, date]);
+  const isPinnedCard = useCallback(
+    (cardId: string, packId: string) =>
+      lookup.get(cardId)?.pack.type === "build" || /^(build|earn)-/.test(packId),
     [lookup],
   );
 
@@ -95,10 +101,10 @@ export function Today() {
       if (existing) {
         const kept = resolve(existing.cardIds, existing.packIds);
         if (kept.cardIds.length > 0 || packs.length > 0) {
-          const state = applyBuilder(
+          const state = applyPinned(
             { ...kept, position: Math.min(existing.position, kept.cardIds.length) },
-            builderRef,
-            isBuilderCard,
+            pins,
+            isPinnedCard,
           );
           if (state.cardIds.join() !== existing.cardIds.join()) {
             await db.daily.put({ date, ...state });
@@ -126,11 +132,11 @@ export function Today() {
         seen: await recentlySeenIds(),
         less,
       });
-      // The Builder card goes first, on top of the normal stack (12 + 1).
-      const state = applyBuilder(
+      // Pinned track cards go first, on top of the normal stack (12 + 1 per track).
+      const state = applyPinned(
         { cardIds: stack.map((r) => r.cardId), packIds: stack.map((r) => r.packId), position: 0 },
-        builderRef,
-        isBuilderCard,
+        pins,
+        isPinnedCard,
       );
       await db.daily.put({ date, ...state });
       built.current = true;
@@ -145,17 +151,17 @@ export function Today() {
     settings.weights,
     settings.stackSize,
     affinity,
-    builderRef,
-    isBuilderCard,
+    pins,
+    isPinnedCard,
     resolve,
   ]);
 
-  // Late sync (the Builder pack arrives after the stack was built) or the track switched on/off:
+  // Late sync (a track's pack arrives after the stack was built) or a track switched on/off:
   // insert it at the reader's position, so it's the next card they see, or take it out.
   useEffect(() => {
     if (!isBuilt || !row) return;
     const current = { ...row, position: index };
-    const next = applyBuilder(current, builderRef, isBuilderCard);
+    const next = applyPinned(current, pins, isPinnedCard);
     if (next === current) return;
     let live = true;
     void (async () => {
@@ -167,7 +173,7 @@ export function Today() {
     return () => {
       live = false;
     };
-  }, [isBuilt, row, index, builderRef, isBuilderCard, date]);
+  }, [isBuilt, row, index, pins, isPinnedCard, date]);
 
   const items: StackItem[] | null = useMemo(
     () =>
