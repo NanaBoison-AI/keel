@@ -10,9 +10,301 @@
   "translation": "Richard Mott Gummere (1917–25)",
   "summary": "A Roman statesman's letters to a friend on time, fear, friendship and keeping your head.",
   "estMinutes": 12,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-04",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 9,
+        "kicker": "Seneca",
+        "title": "Letters from a Stoic",
+        "subtitle": "Nero's former adviser writes to a friend about how to live.",
+        "cardRef": "letters-from-a-stoic-01"
+      },
+      {
+        "id": "topics",
+        "type": "list",
+        "duration": 10,
+        "title": "Letters to his friend Lucilius, about",
+        "items": [
+          "Time and friends",
+          "Fear and money",
+          "Noise and other people"
+        ],
+        "cardRef": "letters-from-a-stoic-01"
+      },
+      {
+        "id": "wallet-hours",
+        "type": "compare",
+        "duration": 10,
+        "left": {
+          "label": "Your wallet",
+          "points": [
+            "Guarded carefully"
+          ]
+        },
+        "right": {
+          "label": "Your hours",
+          "points": [
+            "Handed to anyone who asks",
+            "Can never be paid back"
+          ]
+        },
+        "cardRef": "letters-from-a-stoic-02"
+      },
+      {
+        "id": "time-quote",
+        "type": "quote",
+        "duration": 7,
+        "text": "Nothing, Lucilius, is ours, except time.",
+        "attribution": "Seneca, Moral Letters to Lucilius 1.3 (trans. Richard Mott Gummere)",
+        "cardRef": "letters-from-a-stoic-02"
+      },
+      {
+        "id": "account",
+        "type": "statement",
+        "duration": 7,
+        "text": "You don't need to fix your days yet. Just see clearly where they go.",
+        "emphasis": "see clearly",
+        "cardRef": "letters-from-a-stoic-02"
+      },
+      {
+        "id": "reading",
+        "type": "compare",
+        "duration": 14,
+        "title": "How to read",
+        "left": {
+          "label": "Restless reading",
+          "points": [
+            "One author after another",
+            "A traveller who makes no friends",
+            "A plant moved too often to grow"
+          ]
+        },
+        "right": {
+          "label": "Reading well",
+          "points": [
+            "Stay with a few good minds",
+            "Take one idea a day to chew on"
+          ]
+        },
+        "cardRef": "letters-from-a-stoic-03"
+      },
+      {
+        "id": "everywhere",
+        "type": "quote",
+        "duration": 5,
+        "text": "Everywhere means nowhere.",
+        "attribution": "Seneca, Moral Letters to Lucilius 2.2 (trans. Richard Mott Gummere)",
+        "cardRef": "letters-from-a-stoic-03"
+      },
+      {
+        "id": "poor",
+        "type": "quote",
+        "duration": 9,
+        "text": "It is not the man who has too little, but the man who craves more, that is poor.",
+        "attribution": "Seneca, Moral Letters to Lucilius 2.6 (trans. Richard Mott Gummere)",
+        "cardRef": "letters-from-a-stoic-04"
+      },
+      {
+        "id": "friendship",
+        "type": "flow",
+        "duration": 12,
+        "title": "Seneca's order for friendship",
+        "steps": [
+          "Judge first, take your time",
+          "Watch how he behaves",
+          "Decide he is a friend",
+          "Then trust him fully"
+        ],
+        "cardRef": "letters-from-a-stoic-05"
+      },
+      {
+        "id": "half-trust",
+        "type": "statement",
+        "duration": 8,
+        "text": "Most of us trust quickly and judge later. Half-trust is the worst of both worlds.",
+        "emphasis": "Half-trust",
+        "cardRef": "letters-from-a-stoic-05"
+      },
+      {
+        "id": "crowd",
+        "type": "quote",
+        "duration": 11,
+        "text": "I come home more greedy, more ambitious, more voluptuous, and even more cruel and inhuman, because I have been among human beings.",
+        "attribution": "Seneca, Moral Letters to Lucilius 7.3 (trans. Richard Mott Gummere)",
+        "cardRef": "letters-from-a-stoic-06"
+      },
+      {
+        "id": "company",
+        "type": "statement",
+        "duration": 7,
+        "text": "Spend time with people who make you better, and people you can make better.",
+        "emphasis": "make you better",
+        "cardRef": "letters-from-a-stoic-06"
+      },
+      {
+        "id": "fear-quote",
+        "type": "quote",
+        "duration": 11,
+        "text": "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.",
+        "attribution": "Seneca, Moral Letters to Lucilius 13 (trans. Richard Mott Gummere)",
+        "cardRef": "letters-from-a-stoic-07"
+      },
+      {
+        "id": "fear-check",
+        "type": "flow",
+        "duration": 10,
+        "title": "Before you grieve a disaster, ask",
+        "steps": [
+          "Has it actually happened?",
+          "Will it surely happen?",
+          "If not, don't suffer before the time comes"
+        ],
+        "cardRef": "letters-from-a-stoic-07"
+      },
+      {
+        "id": "not-for-show",
+        "type": "statement",
+        "duration": 7,
+        "text": "Philosophy isn't for show. The test is whether your behaviour has changed.",
+        "emphasis": "your behaviour has changed",
+        "cardRef": "letters-from-a-stoic-08"
+      },
+      {
+        "id": "rehearse",
+        "type": "flow",
+        "duration": 12,
+        "title": "Rehearse having nothing",
+        "steps": [
+          "Set aside a few days",
+          "Plainest food, roughest clothes",
+          "Learn the feared thing is survivable",
+          "The fear loosens its grip"
+        ],
+        "cardRef": "letters-from-a-stoic-09"
+      },
+      {
+        "id": "travel",
+        "type": "compare",
+        "duration": 10,
+        "title": "Travel didn't cure his gloom",
+        "left": {
+          "label": "Change the scenery",
+          "points": [
+            "You take yourself along"
+          ]
+        },
+        "right": {
+          "label": "Change the mind",
+          "points": [
+            "What actually needs changing"
+          ]
+        },
+        "cardRef": "letters-from-a-stoic-10"
+      },
+      {
+        "id": "ladder",
+        "type": "statement",
+        "duration": 8,
+        "text": "Treat those below you as you'd want to be treated by those above you.",
+        "emphasis": "those below you",
+        "cardRef": "letters-from-a-stoic-11"
+      },
+      {
+        "id": "measure",
+        "type": "list",
+        "duration": 9,
+        "title": "The honest measure of your character",
+        "items": [
+          "How you speak to waiters",
+          "To junior colleagues",
+          "To your kids"
+        ],
+        "cardRef": "letters-from-a-stoic-11"
+      },
+      {
+        "id": "baths",
+        "type": "list",
+        "duration": 10,
+        "title": "The racket from the baths below",
+        "items": [
+          "Grunting men exercising",
+          "Slaps from a masseur",
+          "Shouting, and sellers calling their wares"
+        ],
+        "cardRef": "letters-from-a-stoic-12"
+      },
+      {
+        "id": "settled",
+        "type": "statement",
+        "duration": 7,
+        "text": "Outside noise isn't the real enemy. A settled mind can think anywhere.",
+        "emphasis": "A settled mind",
+        "cardRef": "letters-from-a-stoic-12"
+      },
+      {
+        "id": "life",
+        "type": "timeline",
+        "duration": 14,
+        "title": "The man behind the letters",
+        "events": [
+          {
+            "when": "At Nero's court",
+            "what": "Tutor and adviser; one of Rome's wealthiest men"
+          },
+          {
+            "when": "Final years",
+            "what": "Withdraws and writes to Lucilius"
+          },
+          {
+            "when": "65 AD",
+            "what": "Ordered to take his own life, and does"
+          }
+        ],
+        "cardRef": "letters-from-a-stoic-13"
+      },
+      {
+        "id": "weight",
+        "type": "statement",
+        "duration": 7,
+        "text": "He wrote calmly about time and fear, things he would soon have to face.",
+        "emphasis": "soon have to face",
+        "cardRef": "letters-from-a-stoic-13"
+      },
+      {
+        "id": "poverty-test",
+        "type": "action",
+        "duration": 11,
+        "title": "Try the poverty test",
+        "text": "One day: plainest food, no treats, old clothes, nothing spent that isn't needed. Then ask: was this the condition I feared?",
+        "cardRef": "letters-from-a-stoic-14"
+      },
+      {
+        "id": "who",
+        "type": "action",
+        "duration": 10,
+        "title": "Look at your company",
+        "text": "After time with each person, group or feed, do you come home calmer and kinder, or more anxious and irritable?",
+        "cardRef": "letters-from-a-stoic-15"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 15,
+        "items": [
+          "Your time is the only thing truly yours. Don't wait for tomorrow",
+          "Most fear is rehearsal. Ask if it has happened; practise the worst",
+          "You become your company. Choose slowly, trust fully, treat all well"
+        ],
+        "cardRef": "letters-from-a-stoic-16"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "letters-from-a-stoic-01",

@@ -10,9 +10,323 @@
   "publicDomain": false,
   "summary": "Why doing well with money is about behaviour, not brains: luck, enough, savings, room for error and the price of returns.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-04",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 9,
+        "kicker": "Morgan Housel",
+        "title": "The Psychology of Money",
+        "subtitle": "Why doing well with money is about behaviour, not maths.",
+        "cardRef": "psychology-of-money-01"
+      },
+      {
+        "id": "behaviour",
+        "type": "statement",
+        "duration": 7,
+        "text": "Being good with money has little to do with being good at maths. It's about behaviour.",
+        "emphasis": "behaviour",
+        "cardRef": "psychology-of-money-01"
+      },
+      {
+        "id": "read-fuscone",
+        "type": "compare",
+        "duration": 15,
+        "title": "A janitor and a finance executive",
+        "left": {
+          "label": "Ronald Read",
+          "points": [
+            "Gas station worker, then janitor",
+            "Saved what he could",
+            "Held good stocks for a very long time"
+          ]
+        },
+        "right": {
+          "label": "Richard Fuscone",
+          "points": [
+            "Ex-Merrill Lynch, Harvard MBA",
+            "Borrowed heavily for a lavish life",
+            "Bankrupt in the 2008 crisis"
+          ]
+        },
+        "cardRef": "psychology-of-money-02"
+      },
+      {
+        "id": "read-estate",
+        "type": "number",
+        "duration": 9,
+        "value": "$8 million",
+        "label": "More than this: Ronald Read's estate when he died in 2014",
+        "context": "Most of it went to a local hospital and library.",
+        "cardRef": "psychology-of-money-02"
+      },
+      {
+        "id": "untrained",
+        "type": "statement",
+        "duration": 8,
+        "text": "In money, someone with no training can beat a professional. Patience and restraint often decide it.",
+        "emphasis": "Patience and restraint",
+        "cardRef": "psychology-of-money-02"
+      },
+      {
+        "id": "slice",
+        "type": "statement",
+        "duration": 9,
+        "text": "Your money habits come from the slice of history you lived through. It just feels like how the world works.",
+        "emphasis": "slice of history",
+        "cardRef": "psychology-of-money-03"
+      },
+      {
+        "id": "gates-evans",
+        "type": "compare",
+        "duration": 13,
+        "title": "Similar start, similar promise",
+        "left": {
+          "label": "Bill Gates",
+          "points": [
+            "A rare school computer terminal",
+            "That luck shaped what followed"
+          ]
+        },
+        "right": {
+          "label": "Kent Evans",
+          "points": [
+            "Same access, just as brilliant",
+            "Died before finishing school"
+          ]
+        },
+        "cardRef": "psychology-of-money-04"
+      },
+      {
+        "id": "twins",
+        "type": "statement",
+        "duration": 8,
+        "text": "Luck and risk are twins. Judge decisions by their reasoning, not only by how they turned out.",
+        "emphasis": "Luck and risk are twins",
+        "cardRef": "psychology-of-money-04"
+      },
+      {
+        "id": "goalposts",
+        "type": "cycle",
+        "duration": 11,
+        "title": "Goalposts that keep moving",
+        "steps": [
+          "Income rises",
+          "Expectations rise",
+          "Still not enough",
+          "Chase more"
+        ],
+        "cardRef": "psychology-of-money-05"
+      },
+      {
+        "id": "never-risk",
+        "type": "list",
+        "duration": 10,
+        "title": "Never worth risking for money you don't need",
+        "items": [
+          "Your reputation",
+          "Your freedom",
+          "Your family",
+          "Your happiness"
+        ],
+        "cardRef": "psychology-of-money-05"
+      },
+      {
+        "id": "tails",
+        "type": "list",
+        "duration": 13,
+        "title": "The power of tails",
+        "items": [
+          "A handful of companies drive most market returns",
+          "A few hits pay for many misses",
+          "Staying calm in a crash can matter most"
+        ],
+        "cardRef": "psychology-of-money-06"
+      },
+      {
+        "id": "time",
+        "type": "statement",
+        "duration": 8,
+        "text": "The most valuable thing money can buy is control over your time.",
+        "emphasis": "control over your time",
+        "cardRef": "psychology-of-money-07"
+      },
+      {
+        "id": "cushion",
+        "type": "list",
+        "duration": 12,
+        "title": "What a savings cushion lets you do",
+        "items": [
+          "Leave a bad job",
+          "Wait for the right opportunity",
+          "Take a sick child to the doctor without panic"
+        ],
+        "cardRef": "psychology-of-money-07"
+      },
+      {
+        "id": "rich-wealthy",
+        "type": "compare",
+        "duration": 12,
+        "title": "Rich is seen. Wealth is hidden.",
+        "left": {
+          "label": "Rich",
+          "points": [
+            "Spending a lot now",
+            "The car, the house, the holidays"
+          ]
+        },
+        "right": {
+          "label": "Wealthy",
+          "points": [
+            "Assets you haven't spent",
+            "Options, quietly waiting"
+          ]
+        },
+        "cardRef": "psychology-of-money-08"
+      },
+      {
+        "id": "savings-rate",
+        "type": "flow",
+        "duration": 12,
+        "title": "Where wealth really comes from",
+        "steps": [
+          "You can't control market returns",
+          "You can control how much you save",
+          "Don't let ego spend every raise",
+          "Savings cover life's surprises"
+        ],
+        "cardRef": "psychology-of-money-09"
+      },
+      {
+        "id": "reasonable",
+        "type": "compare",
+        "duration": 12,
+        "left": {
+          "label": "Coldly rational",
+          "points": [
+            "Optimal on paper",
+            "Lose sleep, bail out at the worst time"
+          ]
+        },
+        "right": {
+          "label": "Reasonable",
+          "points": [
+            "A plan you like",
+            "Keeps you in the game for decades"
+          ]
+        },
+        "cardRef": "psychology-of-money-10"
+      },
+      {
+        "id": "room-for-error",
+        "type": "list",
+        "duration": 10,
+        "title": "A margin of safety",
+        "items": [
+          "Spare savings",
+          "Modest debt",
+          "Realistic assumptions"
+        ],
+        "cardRef": "psychology-of-money-11"
+      },
+      {
+        "id": "long-run",
+        "type": "statement",
+        "duration": 8,
+        "text": "Be optimistic about the long run, and careful about what could knock you out first.",
+        "emphasis": "knock you out first",
+        "cardRef": "psychology-of-money-11"
+      },
+      {
+        "id": "stranger",
+        "type": "statement",
+        "duration": 9,
+        "text": "The person living with your plan in twenty years is a stranger. Changing your mind is normal, not failure.",
+        "emphasis": "a stranger",
+        "cardRef": "psychology-of-money-12"
+      },
+      {
+        "id": "fee-fine",
+        "type": "compare",
+        "duration": 12,
+        "title": "Market crashes",
+        "left": {
+          "label": "A fine",
+          "points": [
+            "A punishment for doing wrong",
+            "Dodge it and miss the gains too"
+          ]
+        },
+        "right": {
+          "label": "A fee",
+          "points": [
+            "The price of admission",
+            "Paid for long-term gains"
+          ]
+        },
+        "cardRef": "psychology-of-money-13"
+      },
+      {
+        "id": "your-game",
+        "type": "compare",
+        "duration": 10,
+        "title": "Same stock, same price, different game",
+        "left": {
+          "label": "Day trader",
+          "points": [
+            "Selling next week"
+          ]
+        },
+        "right": {
+          "label": "Retirement saver",
+          "points": [
+            "Saving for decades"
+          ]
+        },
+        "cardRef": "psychology-of-money-14"
+      },
+      {
+        "id": "optimism",
+        "type": "statement",
+        "duration": 8,
+        "text": "Doom sounds clever. But despite setbacks, things tend to improve over time.",
+        "emphasis": "tend to improve",
+        "cardRef": "psychology-of-money-15"
+      },
+      {
+        "id": "enough",
+        "type": "action",
+        "duration": 12,
+        "title": "Write down your enough",
+        "text": "Ten minutes on paper: what cushion lets you sleep, what money should give you, which spending is for other people's eyes.",
+        "cardRef": "psychology-of-money-16"
+      },
+      {
+        "id": "partner",
+        "type": "action",
+        "duration": 10,
+        "title": "Ask your partner",
+        "text": "What did money feel like in the house you grew up in? Listen without correcting, then share your own answer.",
+        "cardRef": "psychology-of-money-17"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 15,
+        "items": [
+          "Behaviour beats brilliance: save, be patient, avoid ruin",
+          "Know your enough. Money's best use is control over your time",
+          "Leave room for error, and stick to a plan you can live with"
+        ],
+        "cardRef": "psychology-of-money-18"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "psychology-of-money-01",

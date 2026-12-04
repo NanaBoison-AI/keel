@@ -10,9 +10,355 @@
   "publicDomain": false,
   "summary": "Your mind's two speeds, the shortcuts that trip them up, and simple habits for catching your own errors.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-04",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 9,
+        "kicker": "Daniel Kahneman",
+        "title": "Thinking, Fast and Slow",
+        "subtitle": "A Nobel-winning psychologist on the predictable ways judgment fails.",
+        "cardRef": "thinking-fast-and-slow-01"
+      },
+      {
+        "id": "shortcuts",
+        "type": "statement",
+        "duration": 9,
+        "text": "You can't switch your mind's shortcuts off. You can learn where they lead you wrong, and slow down there.",
+        "emphasis": "slow down there",
+        "cardRef": "thinking-fast-and-slow-01"
+      },
+      {
+        "id": "two-systems",
+        "type": "compare",
+        "duration": 15,
+        "title": "Two characters in your head",
+        "left": {
+          "label": "System 1",
+          "points": [
+            "Fast and automatic",
+            "Reads faces, finishes 2 + 2",
+            "Drives an empty road"
+          ]
+        },
+        "right": {
+          "label": "System 2",
+          "points": [
+            "Slow and effortful",
+            "Does long multiplication, checks arguments",
+            "Mostly signs off on System 1"
+          ]
+        },
+        "cardRef": "thinking-fast-and-slow-02"
+      },
+      {
+        "id": "bat-ball",
+        "type": "statement",
+        "duration": 10,
+        "text": "A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?",
+        "emphasis": "How much is the ball?",
+        "cardRef": "thinking-fast-and-slow-03"
+      },
+      {
+        "id": "bat-answer",
+        "type": "compare",
+        "duration": 10,
+        "left": {
+          "label": "The answer that jumps out",
+          "points": [
+            "10 cents",
+            "Then the total is $1.20"
+          ]
+        },
+        "right": {
+          "label": "The right answer",
+          "points": [
+            "5 cents"
+          ]
+        },
+        "cardRef": "thinking-fast-and-slow-03"
+      },
+      {
+        "id": "lazy",
+        "type": "statement",
+        "duration": 9,
+        "text": "Over half of students at Harvard, MIT and Princeton got it wrong. They could have checked. They didn't feel the need.",
+        "emphasis": "didn't feel the need",
+        "cardRef": "thinking-fast-and-slow-03"
+      },
+      {
+        "id": "ease",
+        "type": "cycle",
+        "duration": 11,
+        "title": "Cognitive ease",
+        "steps": [
+          "Heard it many times",
+          "It feels familiar",
+          "Familiar feels true",
+          "Believed, even if false"
+        ],
+        "cardRef": "thinking-fast-and-slow-04"
+      },
+      {
+        "id": "substitution",
+        "type": "compare",
+        "duration": 14,
+        "title": "Substitution: the hard question gets swapped",
+        "left": {
+          "label": "The question asked",
+          "points": [
+            "How happy am I with my life?",
+            "Is this candidate good for the job?"
+          ]
+        },
+        "right": {
+          "label": "The question answered",
+          "points": [
+            "What's my mood right now?",
+            "Do I like them?"
+          ]
+        },
+        "cardRef": "thinking-fast-and-slow-05"
+      },
+      {
+        "id": "kidney",
+        "type": "flow",
+        "duration": 13,
+        "title": "Lowest and highest kidney cancer rates: both mostly rural",
+        "steps": [
+          "Rural counties",
+          "Small populations",
+          "Small samples",
+          "Extreme results, high and low, by chance"
+        ],
+        "cardRef": "thinking-fast-and-slow-06"
+      },
+      {
+        "id": "sample",
+        "type": "statement",
+        "duration": 8,
+        "text": "Before drawing a lesson from a handful of cases, ask how big the sample really is.",
+        "emphasis": "how big the sample",
+        "cardRef": "thinking-fast-and-slow-06"
+      },
+      {
+        "id": "anchor",
+        "type": "flow",
+        "duration": 14,
+        "title": "Anchoring",
+        "steps": [
+          "A wheel stops on 10 or 65",
+          "Guess the share of African nations in the UN",
+          "Saw the higher number? Higher estimates",
+          "The number was meaningless. It pulled anyway."
+        ],
+        "cardRef": "thinking-fast-and-slow-07"
+      },
+      {
+        "id": "availability",
+        "type": "compare",
+        "duration": 12,
+        "title": "How common is it? How easily it comes to mind",
+        "left": {
+          "label": "Vivid and recent",
+          "points": [
+            "A plane crash on the news",
+            "Feels more frequent than it is"
+          ]
+        },
+        "right": {
+          "label": "Quiet and common",
+          "points": [
+            "Everyday risks",
+            "Feel small"
+          ]
+        },
+        "cardRef": "thinking-fast-and-slow-08"
+      },
+      {
+        "id": "housework",
+        "type": "number",
+        "duration": 10,
+        "value": "100%",
+        "label": "Spouses' own shares of the housework tend to add up to more than this",
+        "context": "Your own efforts come to mind more easily than your partner's.",
+        "cardRef": "thinking-fast-and-slow-08"
+      },
+      {
+        "id": "linda",
+        "type": "compare",
+        "duration": 13,
+        "title": "Linda: which is more likely?",
+        "left": {
+          "label": "Bank teller",
+          "points": [
+            "The broader option",
+            "Must be at least as likely"
+          ]
+        },
+        "right": {
+          "label": "Feminist bank teller",
+          "points": [
+            "Fits our picture of Linda",
+            "What most people pick"
+          ]
+        },
+        "cardRef": "thinking-fast-and-slow-09"
+      },
+      {
+        "id": "detail",
+        "type": "statement",
+        "duration": 8,
+        "text": "Plausible detail makes a story feel more likely, even as it becomes less probable.",
+        "emphasis": "less probable",
+        "cardRef": "thinking-fast-and-slow-09"
+      },
+      {
+        "id": "regression",
+        "type": "flow",
+        "duration": 15,
+        "title": "The flight instructor's mistake",
+        "steps": [
+          "Great manoeuvre, then praise",
+          "Next attempt: worse",
+          "Poor manoeuvre, then shouting",
+          "Next attempt: better",
+          "Really: luck drifting back to average"
+        ],
+        "cardRef": "thinking-fast-and-slow-10"
+      },
+      {
+        "id": "hindsight",
+        "type": "statement",
+        "duration": 10,
+        "text": "Afterwards you're sure you saw it coming. Confidence reflects how coherent a story feels, not how likely it is.",
+        "emphasis": "how coherent a story feels",
+        "cardRef": "thinking-fast-and-slow-11"
+      },
+      {
+        "id": "intuition",
+        "type": "list",
+        "duration": 13,
+        "title": "Trust a gut feeling when",
+        "items": [
+          "The environment is regular enough to predict",
+          "There was long practice with quick, clear feedback",
+          "A chess master qualifies. A stock forecaster usually doesn't."
+        ],
+        "cardRef": "thinking-fast-and-slow-12"
+      },
+      {
+        "id": "planning",
+        "type": "chart",
+        "duration": 10,
+        "kind": "bar",
+        "title": "Kahneman's team: writing the curriculum",
+        "unit": "years",
+        "points": [
+          {
+            "label": "Estimate",
+            "value": 2
+          },
+          {
+            "label": "Actual",
+            "value": 8
+          }
+        ],
+        "sourceNote": "Kahneman's own curriculum project, as told in the book (actual: roughly eight years)",
+        "cardRef": "thinking-fast-and-slow-13"
+      },
+      {
+        "id": "outside-view",
+        "type": "statement",
+        "duration": 8,
+        "text": "The cure is the outside view: look at how similar projects actually went, then adjust.",
+        "emphasis": "the outside view",
+        "cardRef": "thinking-fast-and-slow-13"
+      },
+      {
+        "id": "loss",
+        "type": "number",
+        "duration": 10,
+        "value": "roughly twice",
+        "label": "How much more losses weigh than equal gains",
+        "context": "So most people refuse a coin flip: lose $100 on tails, win $150 on heads.",
+        "cardRef": "thinking-fast-and-slow-14"
+      },
+      {
+        "id": "framing",
+        "type": "compare",
+        "duration": 12,
+        "title": "Same fact, different words",
+        "left": {
+          "label": "90% survival",
+          "points": [
+            "Feels like a gain",
+            "Far more doctors favoured surgery"
+          ]
+        },
+        "right": {
+          "label": "10% mortality",
+          "points": [
+            "Feels like a loss",
+            "Far fewer did"
+          ]
+        },
+        "cardRef": "thinking-fast-and-slow-15"
+      },
+      {
+        "id": "peak-end",
+        "type": "list",
+        "duration": 10,
+        "title": "The peak-end rule: what you remember of pain",
+        "items": [
+          "The worst moment",
+          "How it ended",
+          "Not how long it lasted"
+        ],
+        "cardRef": "thinking-fast-and-slow-16"
+      },
+      {
+        "id": "two-selves",
+        "type": "statement",
+        "duration": 7,
+        "text": "The self keeping score isn't the one doing the living.",
+        "emphasis": "keeping score",
+        "cardRef": "thinking-fast-and-slow-16"
+      },
+      {
+        "id": "premortem",
+        "type": "action",
+        "duration": 11,
+        "title": "Run a premortem",
+        "text": "It's a year from now and the decision was a disaster. Write three reasons it failed, then fix the easiest one.",
+        "cardRef": "thinking-fast-and-slow-17"
+      },
+      {
+        "id": "check",
+        "type": "statement",
+        "duration": 7,
+        "text": "Which of your firm beliefs have you actually checked, and which just feel familiar?",
+        "emphasis": "just feel familiar",
+        "cardRef": "thinking-fast-and-slow-18"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 15,
+        "items": [
+          "Fast thinking is usually right, and wrong in predictable ways",
+          "Look outside the story: sample size, base rates, similar cases",
+          "Losses and frames move you. Flip the frame; run a premortem"
+        ],
+        "cardRef": "thinking-fast-and-slow-19"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "thinking-fast-and-slow-01",
