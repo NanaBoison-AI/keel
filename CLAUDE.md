@@ -452,8 +452,9 @@ Not shipped to the app.
 6. **Watch** (`/watch/:packId`, `src/app/Watch.tsx`) — the animated ~5-minute retelling of a
    book, briefing or Life lesson (§9e), played from the pack's `watch` script.
    - **Entry points:** a **"Watch · 5 min"** button (play icon; minutes from the Watch's total
-     duration) on Library rows, in the Deck header, and on Journey's Continue item and "This week"
-     briefing. Packs without a `watch` show no button.
+     duration) on Library rows and on Journey's Continue item and "This week" briefing; inside a
+     deck, a play button beside the bookmark (see Card interaction). Packs without a `watch` show
+     neither.
    - **Player:** full screen (no header or tab bar), safe areas honoured, screen kept on (wake
      lock) while playing. A segmented progress bar at the top (one segment per scene, filling over
      its `duration`). Tap the right half = next scene, left half = previous; press and hold =
