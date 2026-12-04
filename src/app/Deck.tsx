@@ -12,6 +12,7 @@ import { useAffinity, useSavedIds } from "../lib/session";
 import { releasedCards, weeklyTitle } from "../lib/release";
 import { localDate } from "../lib/dates";
 import { cardView } from "../lib/view";
+import { playableWatch } from "../lib/watch";
 
 export function Deck() {
   const { packId = "" } = useParams();
@@ -195,6 +196,7 @@ export function Deck() {
       onToggleSave={onToggleSave}
       onExpand={onExpand}
       onLess={onLess}
+      onWatch={playableWatch(pack) ? () => navigate(`/watch/${pack.id}`) : undefined}
       header={
         <div>
           <div className="flex items-center gap-3 px-5 pt-1 font-sans text-xs text-ink/70 dark:text-paper/70">
