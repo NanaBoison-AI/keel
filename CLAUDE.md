@@ -495,6 +495,8 @@ short drag springs back. Cards never fade in or out (that read as a blink); with
 
 - Today's controls are three round buttons in the bottom third: thumbs-down, open book, bookmark.
   Decks have thumbs-down and bookmark (the open-book button would point at the deck you are in).
+  A deck whose pack has a Watch also gets a **play** button beside the bookmark (thumbs-down,
+  play, bookmark) that opens the Watch.
 - Every gesture must have an accessible alternative: a visible control, or (swipes) keyboard
   arrows and screen-reader-only buttons.
 - Card footer shows: pillar chip, pack title (tappable → opens deck), and `source.ref`.

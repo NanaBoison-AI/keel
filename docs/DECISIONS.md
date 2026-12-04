@@ -54,3 +54,4 @@ Short log of non-obvious decisions.
 - **Recap saves** go to the Notebook as a snapshot with id `<packId>-watch-recap` (it can't collide with card ids, which end in a number); "Save the recap" toggles it like the bookmark.
 - **Library and Journey rows** are now a card with a stretched link (the title's link covers the card) so a separate Watch button can sit inside without nesting links.
 - **Seed:** `meditations.json` got a 22-scene, 297 s Watch (11 scene types) retelling its 17 cards, with quotes only from the Long translation already in the cards; pack `version` 2.
+- **Play button in decks:** a book, briefing or Life lesson with a Watch shows a play button in the deck's card controls, between thumbs-down and the bookmark (where Today has its open-book button). It opens the Watch; the "Watch · N min" chip in the deck header stays as the labelled entry point.

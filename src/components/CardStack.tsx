@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useDrag } from "@use-gesture/react";
 import { CardFace, type CardView } from "./Card";
-import { Bookmark, OpenBook, ThumbDown } from "./icons";
+import { Bookmark, OpenBook, Play, ThumbDown } from "./icons";
 import { useReducedMotion, useSettingsState } from "../lib/hooks";
 import { useKeepAwake } from "../lib/wakelock";
 import { swipeDirection } from "../lib/swipe";
@@ -25,6 +25,8 @@ interface Props {
   onLess: (key: string) => void;
   /** Shows the open-book button (Today): opens the deck the card comes from. */
   onOpenBook?: (key: string) => void;
+  /** Shows the play button beside the bookmark (decks with a Watch): opens the Watch. */
+  onWatch?: () => void;
   /** Wrapper content shown above the card (progress dots, counters). */
   header?: React.ReactNode;
 }
@@ -39,6 +41,7 @@ export function CardStack({
   onExpand,
   onLess,
   onOpenBook,
+  onWatch,
   header,
 }: Props) {
   const { settings, loaded } = useSettingsState();
@@ -210,6 +213,11 @@ export function CardStack({
         {onOpenBook && (
           <button className="ctl ctl-lg" onClick={openBook} aria-label="Open the book">
             <OpenBook width={28} height={28} />
+          </button>
+        )}
+        {onWatch && (
+          <button className="ctl ctl-lg" onClick={onWatch} aria-label="Watch">
+            <Play width={26} height={26} />
           </button>
         )}
         <button

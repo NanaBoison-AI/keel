@@ -328,3 +328,78 @@ describe("Watch entry points", () => {
     expect(screen.getByRole("link", { name: "Demo" })).toHaveAttribute("href", "/deck/p");
   });
 });
+
+describe("deck play button", () => {
+  const book = (id: string, watch: boolean): Pack =>
+    ({
+      schemaVersion: 1,
+      id,
+      type: "book",
+      origin: "source",
+      title: `Book ${id}`,
+      author: "A",
+      year: 2000,
+      pillar: "mind",
+      publicDomain: false,
+      summary: "s",
+      estMinutes: 5,
+      version: 1,
+      createdAt: "2026-01-01",
+      updatedAt: "2026-01-01",
+      watch: watch ? { version: 1, scenes: Array(20).fill({ duration: 15 }) } : undefined,
+      cards: [1, 2].map((n) => ({
+        id: `${id}-0${n}`,
+        pillar: "mind",
+        format: "idea",
+        hook: `Hook ${id} ${n} here`,
+        body: "A body long enough to show",
+        mixable: true,
+        version: 1,
+      })),
+    }) as unknown as Pack;
+
+  async function openDeck(id: string) {
+    const { db } = await import("../src/lib/db");
+    const { Deck } = await import("../src/app/Deck");
+    const { ToastProvider } = await import("../src/components/Toast");
+    const { Routes, Route } = await import("react-router");
+    await db.packs.clear();
+    await db.progress.clear();
+    await db.packs.bulkPut([
+      { id: "w", version: 1, json: book("w", true) },
+      { id: "n", version: 1, json: book("n", false) },
+    ]);
+    render(
+      <ToastProvider>
+        <MemoryRouter initialEntries={[`/deck/${id}`]}>
+          <Routes>
+            <Route path="/deck/:packId" element={<Deck />} />
+            <Route path="/watch/:packId" element={<p>Watch screen for the pack</p>} />
+          </Routes>
+        </MemoryRouter>
+      </ToastProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("toolbar", { name: "Card controls" })).toBeInTheDocument(),
+    );
+  }
+
+  it("sits beside the bookmark and opens the Watch", async () => {
+    await openDeck("w");
+    const buttons = screen
+      .getAllByRole("button")
+      .filter((b) => b.closest("[role=toolbar]") && !b.className.includes("sr-only"));
+    expect(buttons.map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Less like this",
+      "Watch",
+      "Save to Notebook",
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Watch" }));
+    expect(await screen.findByText("Watch screen for the pack")).toBeInTheDocument();
+  });
+
+  it("is not shown when the pack has no Watch", async () => {
+    await openDeck("n");
+    expect(screen.queryByRole("button", { name: "Watch" })).toBeNull();
+  });
+});
