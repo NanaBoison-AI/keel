@@ -10,11 +10,11 @@
   "publicDomain": false,
   "summary": "A psychiatrist who survived Auschwitz on what kept people going, and why a reason to live matters more than comfort.",
   "estMinutes": 14,
-  "version": 2,
+  "version": 3,
   "createdAt": "2026-11-18",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "watch": {
-    "version": 1,
+    "version": 2,
     "scenes": [
       {
         "id": "title",
@@ -115,7 +115,7 @@
           "label": "Taken",
           "points": [
             "Clothes, hair, name",
-            "Food, comfort, safety"
+            "His life's work"
           ]
         },
         "right": {
@@ -283,7 +283,7 @@
         "id": "paradox",
         "type": "statement",
         "duration": 10,
-        "text": "Afraid of sweating in public? Set out to show people just how much you can sweat. Wishing for it takes the fear's power.",
+        "text": "Afraid of sweating in public? Set out to show people just how much you can sweat. Wishing for it takes the fear's power away.",
         "emphasis": "Wishing for it",
         "cardRef": "mans-search-for-meaning-15"
       },

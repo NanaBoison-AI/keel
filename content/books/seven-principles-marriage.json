@@ -9,11 +9,11 @@
   "publicDomain": false,
   "summary": "Decades of research on real couples, distilled into seven habits that keep a marriage friendly, resilient and close.",
   "estMinutes": 14,
-  "version": 2,
+  "version": 3,
   "createdAt": "2026-11-14",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "watch": {
-    "version": 1,
+    "version": 2,
     "scenes": [
       {
         "id": "title",
@@ -28,8 +28,8 @@
         "id": "slow-drift",
         "type": "statement",
         "duration": 8,
-        "text": "Most marriages don't end in a blowup. They end in a slow drift nobody notices until it's late.",
-        "emphasis": "a slow drift",
+        "text": "The real danger isn't the big fight. It's the drift you don't see coming.",
+        "emphasis": "the drift",
         "cardRef": "seven-principles-marriage-01"
       },
       {
