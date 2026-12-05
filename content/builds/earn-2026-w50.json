@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "earn-2026-w50",
+  "type": "build",
+  "title": "AI automation for small businesses",
+  "pillar": "mentor",
+  "origin": "ai",
+  "publicDomain": false,
+  "summary": "Week 1 of 4: find the boring, repeated paperwork a small business would pay to lose, check how you'd get paid, and test it with five real owners.",
+  "estMinutes": 5,
+  "version": 1,
+  "createdAt": "2026-12-05",
+  "updatedAt": "2026-12-05",
+  "weekOf": "2026-12-07",
+  "track": "earn",
+  "modelId": "ai-automation-smes",
+  "stage": 1,
+  "sources": [
+    {
+      "title": "Paystack: Transactions pricing",
+      "url": "https://support.paystack.com/en/articles/2130306"
+    },
+    {
+      "title": "Paystack: Getting your money",
+      "url": "https://support.paystack.com/en/articles/2125314"
+    },
+    {
+      "title": "Paystack: Compliance requirements for Ghana",
+      "url": "https://support.paystack.com/en/articles/2123842"
+    },
+    {
+      "title": "Paystack: Transfers",
+      "url": "https://support.paystack.com/en/articles/2132866"
+    },
+    {
+      "title": "Payoneer: Local bank withdrawal",
+      "url": "https://www.payoneer.com/products/local-bank-withdrawal/"
+    }
+  ],
+  "cards": [
+    {
+      "id": "earn-2026-w50-01",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Somewhere near you, a business owner retypes the same invoices into a spreadsheet every Friday night. That hour is your market.",
+      "body": "For the next four weeks we test one model: **small automations for small businesses**. Pulling numbers out of invoices and receipts, sorting a busy inbox, matching Mobile Money payments to orders, producing the weekly report someone currently builds by hand.\n\nAI makes these jobs much cheaper to build than they were a few years ago. But be clear about what you're selling. The owner doesn't buy AI. He buys back his Friday night, with numbers he can trust.\n\nThis week is not about building anything. It's about finding out whether people near you have this pain, whether they'd pay to remove it, and whether you can actually collect the money.",
+      "deeper": "Why this model first? Because it plays to what you already are. You know databases, APIs and how to make systems run without supervision. Most small businesses have none of that in-house, and most automation freelancers don't have your depth on data.\n\nWhy local first? Because you can sit across the table from a Ghanaian business owner this week, and because getting paid locally is the route I could verify (Wednesday's card). International clients can come later, once the payment side is proven.\n\nThe honest part: this is a service business. Each client is won by trust, each setup needs care, and something will break at some point and you'll have to fix it. AI speeds up the building. It doesn't find the customer, and it doesn't stand behind the numbers. You do.\n\nRead the honesty box below before you commit your evenings to this.",
+      "source": {
+        "ref": "Paystack Ghana transaction fees",
+        "url": "https://support.paystack.com/en/articles/2130306"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-07",
+      "economics": {
+        "startupCost": "Mostly your time: laptop, data, and pay-as-you-go AI usage kept small while testing. Paystack takes 1.95% per local payment in Ghana (as of Dec 2026). No courses or paid tools needed.",
+        "timeToFirstSale": "Uncertain. Small businesses buy slowly and on trust, so expect weeks to months. This month aims at a first paid pilot, and that is not guaranteed.",
+        "paymentRoute": "Local clients: Paystack (card, MoMo, bank transfer), paid out in cedis to your MoMo or bank account. International clients: no route verified this month.",
+        "commonFailure": "Building an automation nobody asked for and then trying to sell it. Close second: underpricing, then drowning in unpaid custom fixes.",
+        "suits": "A developer who enjoys talking to owners, can map a messy process, and will take responsibility for the accuracy of boring data like invoices and payments.",
+        "notFor": "Anyone after passive income or hoping to avoid sales conversations. Every client is won face to face, and every setup needs ongoing support."
+      },
+      "task": {
+        "minutes": 120,
+        "steps": [
+          "List 20 small businesses you can reach through people you actually know: shops, clinics, schools, logistics, family firms.",
+          "For each, note one repetitive paperwork or reporting job you suspect they do by hand.",
+          "Mark the 8 where you could get a warm introduction or already know the owner.",
+          "Write one sentence per business: what would change for them if that job took 5 minutes instead of 2 hours."
+        ]
+      }
+    },
+    {
+      "id": "earn-2026-w50-02",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Owners don't pay for automation. They pay for a problem that costs them money or sleep every single week.",
+      "body": "Before you picture any workflow, learn to spot a payable problem. It has three marks:\n\n- **It repeats.** Weekly or daily, not once a year.\n- **It costs something visible.** Staff hours, late payments, errors that annoy customers.\n- **Someone owns it.** A specific person hates doing it and has the power to change it.\n\nIf one mark is missing, the deal is weak. A painful annual task gets fixed by hand. A cheap daily nuisance never gets budget. A problem nobody owns never gets a decision.",
+      "deeper": "The usual candidates in small firms look like this: supplier invoices typed into a spreadsheet or accounting tool; Mobile Money and bank payments matched against orders by eye; an inbox where enquiries, complaints and orders all arrive mixed together; a weekly sales or stock summary someone assembles from three places.\n\nNotice that every one of these is a data problem first and an AI problem second. Extraction from messy documents is where AI earns its place. Moving, checking and storing the data is plain engineering, which is your home ground.\n\nA warning I'd give anyone in this space: the more money a workflow touches, the higher the bar for accuracy. An inbox sorter that is occasionally wrong is annoying. A payment matcher that is occasionally wrong costs the owner real money and costs you the client. That doesn't rule those jobs out. It means you plan for human review from day one.",
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-08",
+      "task": {
+        "minutes": 100,
+        "steps": [
+          "From Monday's list, pick the 3 problems that look most like the three marks: repeats, visible cost, clear owner.",
+          "For one of them, sketch the current process step by step on paper: where data arrives, who touches it, where it ends up.",
+          "Estimate the hours per week it takes and what goes wrong when it's late or wrong. Write 'guess' next to anything you don't know yet.",
+          "Turn each guess into a question you'll ask an owner this weekend."
+        ]
+      }
+    },
+    {
+      "id": "earn-2026-w50-03",
+      "pillar": "mentor",
+      "format": "fact",
+      "hook": "A client who can't pay you easily is not a client. Check the money route before you pitch anyone.",
+      "body": "For local clients I verified **Paystack** this week on its official help pages:\n\n- In Ghana it lists **1.95%** per local transaction (cards, mobile money, bank transfer).\n- Payouts go out in **GHS, the next working day** (T+1).\n- You can start as a **Starter Business**: government ID, a Tax Identification Number, and a personal bank or MoMo account in the same name.\n- Starters have a **lifetime collection limit of GHS 30,000**. To lift it, you upgrade to a Registered Business.\n\nFor international clients I could not verify a Ghana route this run, so don't promise one yet.",
+      "deeper": "Details worth knowing, all from Paystack's pages as of December 2026:\n\n**Starter vs registered.** A registered sole proprietorship needs a Certificate of Registration from the Registrar General's Department. A registered business is paid into a corporate bank or corporate MoMo account in the business's name. Paystack's Transfers feature (sending money out from your balance) is only for registered businesses.\n\n**International cards.** Paystack's Ghana pricing also lists international transactions at 1.95%, but your payout still arrives in cedis. If a foreign client wants to pay by card, test a small real payment before relying on it.\n\n**Payoneer.** It is the route many freelancers name, but none of the official Payoneer pages I fetched this week named Ghana, and its local-withdrawal page says the service isn't offered in countries missing from its list. Check the country list yourself during signup before you count on it. I'll recheck international routes in a later month.\n\n**Tax.** Getting a TIN is part of Paystack signup anyway. What you owe and whether you need to register further is a question for the Ghana Revenue Authority, not me.",
+      "source": {
+        "ref": "Paystack Help: Getting your money (Ghana payouts, starter limit)",
+        "url": "https://support.paystack.com/en/articles/2125314"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-09",
+      "task": {
+        "minutes": 90,
+        "steps": [
+          "Read Paystack's Ghana compliance page yourself and list what you already have: ID, TIN, a bank or MoMo account in your own name.",
+          "If you lack a TIN, find out how to get one from the Ghana Revenue Authority and start the process.",
+          "Create a Paystack account and work through the Starter Business activation as far as you can.",
+          "Write down your answer to: 'How do I pay you?' in one line, so you can say it confidently on Saturday."
+        ]
+      }
+    },
+    {
+      "id": "earn-2026-w50-04",
+      "pillar": "mentor",
+      "format": "howto",
+      "hook": "Ask an owner 'Would you pay for this?' and he'll say yes to be polite. Ask what last Friday looked like and you'll learn the truth.",
+      "body": "This weekend you talk to owners. Prepare the conversation today so it produces facts, not compliments.\n\n1. **Ask about the past, not the future.** \"Walk me through the last time you did your invoices.\"\n2. **Ask what it costs now.** Who does it, how long, what goes wrong.\n3. **Ask what they've tried.** Spreadsheets, an assistant, software they abandoned. Past spending is the best signal of future spending.\n4. **Ask who decides** and how they usually pay suppliers.\n5. **Don't pitch until the end**, and then only one sentence.",
+      "deeper": "Why this works: people are kind, and kind people overstate how much they'd buy something. Questions about real recent events are harder to be polite about. If the owner can't remember the last time the problem hurt, it doesn't hurt enough.\n\nSignals that matter, strongest first: he has already paid someone or something to fix it; he gets visibly irritated describing it; he asks you what it would cost; he offers to show you the actual files. Signals that don't matter much: \"great idea\", \"you should build that\", \"my friend would love this\".\n\nThe one-sentence pitch at the end can be as simple as: \"I build small automations that take jobs like this off your hands. If I came back with a fixed price for yours, would you look at it?\" A yes to that is a real next step. Write down his exact words afterwards, not your interpretation.\n\nFinally, ask for one introduction: \"Who else do you know who has this problem?\" That is how you get your next conversation without cold messaging strangers.",
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-10",
+      "task": {
+        "minutes": 120,
+        "steps": [
+          "Write your conversation script: 8–10 questions following the five rules, plus the one-sentence pitch.",
+          "Write a short, personal request for 20 minutes of someone's time. No templates blasted to lists: one message per person you know or were introduced to.",
+          "Send it to the 8 warm contacts from Monday and aim to book at least 5 conversations for Saturday or Sunday.",
+          "Set up a simple sheet to log each conversation: business, problem, hours, current fix, who decides, his exact words."
+        ]
+      }
+    },
+    {
+      "id": "earn-2026-w50-05",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "The fastest way to lose a small business client is not a bug. It's a wrong number nobody caught.",
+      "body": "Know the risks before your first conversation, because owners will ask.\n\n- **Accuracy.** AI extraction misreads things: a smudged total, a date in the wrong format. Anything touching money needs a human check or an exception queue.\n- **Their data.** Invoices and customer lists are sensitive. Only use what they explicitly allow, and know where an AI provider sends and stores it.\n- **Scope creep.** \"While you're here, can it also...\" turns a fixed job into endless unpaid work.\n- **Free pilots.** A free pilot teaches the client that your work is worth nothing.",
+      "deeper": "How I'd handle each:\n\n**Accuracy.** Design for review. The automation drafts, a person approves anything over a set amount or anything it's unsure about. Say this plainly in your pitch. It builds more trust than claiming perfection.\n\n**Data.** Before touching any real document, agree in writing what you'll access, where it's processed and how long you keep it. Read the terms of any AI service you use to see whether they keep or train on submitted data. If the business has legal obligations around customer data, that's something they and you should check with a qualified person; don't guess.\n\n**Scope.** Every job gets a short written scope: input, output, what's not included. New requests become new quotes.\n\n**Pilots.** If you want a low-risk start, make it small and paid, not free. Even a modest fee tells you whether the problem is real.\n\nAnd a hard line: no fake reviews or invented case studies to look established. Your first clients will be people who trust you, and that's enough.",
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-11",
+      "task": {
+        "minutes": 75,
+        "steps": [
+          "Write a half-page 'How I handle your data' note: what you access, where it goes, how long you keep it, how you delete it.",
+          "Write your three red lines, e.g. no unreviewed payments, no data you weren't given permission to use, no work without a written scope.",
+          "Prepare honest answers to: 'What if it makes a mistake?' and 'Who else sees my documents?'"
+        ]
+      }
+    },
+    {
+      "id": "earn-2026-w50-06",
+      "pillar": "mentor",
+      "format": "project",
+      "hook": "This weekend you trade ten hours of guessing for five real conversations. That's the only validation that counts.",
+      "body": "Your sprint: talk to at least five business owners about how their paperwork actually works, and leave each conversation with facts in your sheet.\n\nNo building. No logo, no website. If you finish early, map the most common problem you heard in detail, because that is what you'll build an offer around next week.",
+      "deeper": "Ten hours, roughly: five conversations of 20–40 minutes each plus travel, an hour or two of writing up, and two hours of analysis on Sunday. If fewer than five owners say yes, use the spare time to ask everyone you did speak to for one introduction.\n\nWhat a good weekend looks like is not five yeses. It is clarity. \"Three of five owners do the same painful payment reconciliation and one already pays a part-time person to do it\" is a great result. \"Nobody could remember the last time it hurt\" is also a great result, because it saves you three weeks.",
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-12",
+      "project": {
+        "goal": "Run at least 5 real conversations with small business owners about a repeated paperwork or reporting job, and decide which single problem (if any) is worth building an offer around next week.",
+        "stack": [
+          "Your conversation script",
+          "A spreadsheet log",
+          "Phone or in person",
+          "Paystack account (starter)"
+        ],
+        "steps": [
+          "Confirm times with everyone booked on Thursday; ask each to have an example document handy if they're comfortable sharing.",
+          "Hold each conversation using your script. Listen far more than you talk; pitch only in the last minute.",
+          "Log each one within an hour: problem, hours per week, current fix, who decides, exact words, next step.",
+          "At the end of each conversation, ask for one introduction to someone with the same problem.",
+          "On Sunday, group what you heard: which problem came up most, who already spends money on it.",
+          "Pick one problem to build an offer for in week 2, or write down honestly why none qualified."
+        ],
+        "doneWhen": [
+          "At least 5 conversations logged with real answers, not opinions.",
+          "One problem chosen with a named owner type and an hours-per-week estimate from what you heard.",
+          "At least one owner agreed to look at a fixed-price proposal, or you wrote down why none would."
+        ],
+        "stretch": [
+          "Get one example document (with permission and sensitive details removed) to design against next week.",
+          "Finish Paystack Starter activation so you can take a payment the day someone says yes."
+        ]
+      }
+    },
+    {
+      "id": "earn-2026-w50-07",
+      "pillar": "mentor",
+      "format": "recap",
+      "hook": "One week in. You should know more about your buyers' Fridays than about any AI tool.",
+      "body": "**Remember:**\n1. Sell the outcome (hours back, numbers they trust), never the AI.\n2. A payable problem repeats, costs something visible and has an owner.\n3. Locally, Paystack gets you paid in cedis; international routes are unverified until you check them yourself.\n\n**Self-check:**\n1. Which problem came up most this weekend, and who already pays to deal with it?\n2. What did owners say, in their own words, about trusting an automation with money?\n3. What is your one-line answer to \"How do I pay you?\"\n\n**Next week:** build the offer: scope, price and a demo for the one problem you chose.",
+      "deeper": "How to judge your answers:\n\n1. If you can name a problem and at least two owners who described the same pain in concrete terms, you're ready for week 2. If you can't, spend a few evenings next week on more conversations before building anything. That's not failure; it's the model working.\n\n2. Their trust concerns are your design spec. Write them down as requirements: review steps, who sees what, what happens when it's unsure.\n\n3. If your answer was vague, finish the Paystack Starter activation and test a small payment to yourself. Remember the GHS 30,000 lifetime limit for starter businesses; if this works, registering the business is part of a later week, and a question to raise with the Ghana Revenue Authority too.\n\nIn week 2 we turn the problem into something you can sell: a fixed scope, a price based on the value and effort, the AI workflow behind it, and the quality checks that let you stand behind the result.",
+      "source": {
+        "ref": "Paystack Help: Getting your money (starter limit)",
+        "url": "https://support.paystack.com/en/articles/2125314"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-13"
+    }
+  ]
+}
