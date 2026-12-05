@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "id": "nonviolent-communication",
+  "type": "book",
+  "title": "Nonviolent Communication",
+  "author": "Marshall Rosenberg",
+  "year": 1999,
+  "pillar": "family",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "A four-step way of speaking and listening that turns blame into honest requests, so hard conversations end in connection instead of a fight.",
+  "estMinutes": 14,
+  "version": 1,
+  "createdAt": "2026-12-04",
+  "updatedAt": "2026-12-04",
+  "cards": [
+    {
+      "id": "nonviolent-communication-01",
+      "pillar": "family",
+      "format": "hook",
+      "hook": "You can be completely right in an argument and still lose the person you're arguing with.",
+      "body": "Marshall Rosenberg was a psychologist who grew up on the streets of Detroit and spent his career mediating conflicts, from families and schools to war-torn regions. His question was simple: why do some words open people up while others make them defend, attack or shut down? *Nonviolent Communication* is his answer: a way of saying what is alive in you, and hearing what is alive in others, without blame. It sounds soft. In practice it takes nerve.",
+      "source": {
+        "ref": "Ch. 1: Giving From the Heart"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-02",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Every hard conversation can be broken into four parts. Most of us skip three of them.",
+      "body": "Rosenberg's model has four components:\n\n1. **Observation**: what actually happened, the way a camera would record it.\n2. **Feeling**: how you feel about it.\n3. **Need**: what you value or need that is connected to that feeling.\n4. **Request**: a concrete action you'd like the other person to take.\n\nMost of us jump straight to a verdict ('you're so inconsiderate') and leave the rest out. The model works in both directions: you use it to express yourself honestly, and to listen for the observation, feeling, need and request behind what someone else says.",
+      "deeper": "Rosenberg is clear that the four steps are not a script. You can follow the formula word for word and still be cold, or use none of the words and still be doing it. What matters is where your attention goes: to what each person is feeling and needing, rather than to who is right and who is to blame.",
+      "source": {
+        "ref": "Ch. 1: Giving From the Heart"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-03",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "'You're lazy.' 'He's selfish.' 'She's just like her mother.' Each one feels like the truth. Each one ends the conversation.",
+      "body": "Rosenberg calls these habits life-alienating communication. The big ones: **moralistic judgments**, which label people as wrong or bad; **comparisons**, which measure someone against someone else; and **denial of responsibility**, where we say we *had* to do something because of the rules, the boss or the other person. He also flags turning wishes into **demands** and talking about who **deserves** reward or punishment. They're so normal we don't notice them, yet each one pulls attention away from what we actually need.",
+      "deeper": "Denial of responsibility is the sneaky one. 'I had to', 'company policy', 'you made me' all sound like explanations. Rosenberg's point is that they hide a choice. Saying 'I chose to, because I wanted…' feels uncomfortable at first, and that discomfort is the point: it hands you back the power you'd given away.",
+      "source": {
+        "ref": "Ch. 2: Communication That Blocks Compassion"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-04",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "'You're always late' starts a fight. 'You arrived after nine three times this week' starts a conversation.",
+      "body": "The first step is to say what you saw or heard without mixing in your evaluation of it. Rosenberg isn't asking you to have no opinions. He's asking you to keep the facts and the verdict separate, because when people hear criticism they stop listening to the rest. Watch for words like *always*, *never* and *constantly*, and labels like *lazy* or *rude*. A plain, specific observation gives the other person nothing to argue with.",
+      "deeper": "Rosenberg cites the Indian philosopher J. Krishnamurti, who remarked that observing without evaluating is the highest form of human intelligence. Rosenberg admits he first dismissed the idea as nonsense, then found it was one of the hardest things he'd tried. Once you start listening for it, you notice how rarely anyone, including you, describes what happened without a judgment folded inside.",
+      "source": {
+        "ref": "Ch. 3: Observing Without Evaluating"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-05",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "'I feel like you don't care' isn't a feeling. It's an accusation dressed up as one.",
+      "body": "The second step is naming how you feel, and Rosenberg shows how often we get it wrong. When 'I feel' is followed by *that*, *like* or *as if*, what comes next is usually a thought, not a feeling. Words such as *ignored*, *misunderstood* or *manipulated* also sneak in a story about what someone else did to you. Real feelings sound different: *worried*, *lonely*, *frustrated*, *relieved*. They describe you, not them, which is exactly why they're easier to hear.",
+      "deeper": "Rosenberg argues that many of us grew up with a thin vocabulary for feelings. 'Good', 'bad' and 'fine' carry the load. The book includes lists of feeling words to widen that range. It can feel awkward at first, but saying 'I'm anxious about money this month' invites help, where 'I feel like you spend without thinking' invites a defence.",
+      "source": {
+        "ref": "Ch. 4: Identifying and Expressing Feelings"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-06",
+      "pillar": "family",
+      "format": "quote",
+      "hook": "Nobody else can make you angry. That sounds like a slogan until you test it.",
+      "body": "This is the heart of taking responsibility for your feelings. What another person does sets things off, but your feeling comes from what you need and how you read the moment. The same late arrival can leave you furious on the day you needed support, and barely bothered on a day you needed some quiet. Saying 'I feel hurt because I need…' instead of 'you hurt me' takes the blame out without taking the honesty out.",
+      "quote": {
+        "text": "the behavior of others may be a stimulus for our feelings, but not the cause.",
+        "attribution": "Marshall Rosenberg, Nonviolent Communication, Ch. 10"
+      },
+      "source": {
+        "ref": "Ch. 5: Taking Responsibility for Our Feelings"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-07",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "When someone says something harsh to you, you get four choices. Most of us only use the first two.",
+      "body": "Rosenberg lays out four ways to receive a negative message:\n\n1. **Blame yourself**: take it as a verdict on you, and feel guilt or shame.\n2. **Blame them**: find fault right back, and feel angry.\n3. **Sense your own feelings and needs**: notice what's going on in you.\n4. **Sense their feelings and needs**: hear what's going on in them.\n\nThe first two are reflexes. The last two take practice, and they are where the conversation can actually turn.",
+      "deeper": "Say your wife says, 'You never listen to me.' Option one: 'I'm a terrible husband.' Option two: 'That's rich, coming from you.' Option three: 'I'm hurt, because I want her to see how hard I'm trying.' Option four: 'Is she feeling lonely, and needing to be heard?' Options three and four don't mean agreeing. They mean looking underneath the words before you reply.",
+      "source": {
+        "ref": "Ch. 5: Taking Responsibility for Our Feelings"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-08",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Behind almost every criticism is a need that nobody said out loud.",
+      "body": "Rosenberg argues that judging others is a roundabout, alienated way of expressing our own unmet needs. 'You never take me anywhere' may really mean 'I need more fun and closeness with you.' The problem is that the criticism hides the need, and the other person defends against the attack instead of meeting the need. Say the need directly and you give the people who care about you a real chance to help.",
+      "deeper": "Needs, in Rosenberg's sense, are universal things all people share: rest, safety, respect, connection, meaning, fairness, play. They are not the same as strategies, the specific ways of meeting a need. 'I need you home by six' is a strategy. The need under it might be support with the kids, or time together. Strategies clash all the time; needs rarely do, which is why talking at the level of needs makes room for solutions both people can live with.",
+      "source": {
+        "ref": "Ch. 5: Taking Responsibility for Our Feelings"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-09",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Telling someone what you don't want leaves them guessing. Telling them what you do want gives them a way to win.",
+      "body": "The fourth step is a request, and Rosenberg is specific about what makes a good one. Use **positive action language**: ask for what you want, not what you want them to stop. Make it **concrete**: 'I'd like you to tell me when you'll be late' beats 'I want you to be more responsible.' And be clear about it, because a vague request leaves the other person to guess, and a wrong guess feels like a failure to both of you.",
+      "deeper": "Rosenberg also suggests asking for a reflection when the stakes are high: 'Would you tell me what you heard me say?' It isn't a test. It's a way to catch the misunderstanding before it turns into a second argument, and to show the other person you care whether you got through.",
+      "source": {
+        "ref": "Ch. 6: Requesting That Which Would Enrich Life"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-10",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "You don't find out whether you made a request or a demand until the other person says no.",
+      "body": "A request and a demand can use exactly the same words. The difference shows up afterwards. If a 'no' leads to sulking, guilt or punishment, it was a demand all along, and people learn to hear your requests as demands. Rosenberg's alternative is to treat a 'no' as information: something is stopping the other person from saying yes, and it's worth finding out what. People are far more willing to give when they know they're free not to.",
+      "deeper": "This doesn't mean giving up on what you need. It means staying in the conversation until there's a way forward that works for both people, instead of winning by pressure. Rosenberg is blunt about why: compliance you get through fear or guilt costs you goodwill later.",
+      "source": {
+        "ref": "Ch. 6: Requesting That Which Would Enrich Life"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-11",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "When someone you love is upset, the urge to fix it is strong. It's usually the wrong first move.",
+      "body": "Rosenberg describes empathy as full presence with what another person is going through, and he lists the habits that crowd it out: advising, consoling, one-upping with your own story, correcting, explaining. The book's shorthand for the alternative is: don't just do something, stand there. Listen for what they're feeling and needing, and check your guess out loud: 'Are you frustrated because you wanted more say in this?' Advice can come later, if they want it.",
+      "deeper": "Rosenberg's chapter on the power of empathy makes a practical case for it: people who feel heard tend to soften, and become far more able to hear you in turn. It also helps you stay steady when someone's angry at you, because you're listening for the need under the anger instead of the attack on the surface.",
+      "source": {
+        "ref": "Chs. 7–8: Receiving Empathically; The Power of Empathy"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-12",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "The harshest critic most men will ever meet is the voice in their own head.",
+      "body": "Rosenberg turns the same tools inward. When you call yourself an idiot for a mistake, he suggests asking which of your needs that action failed to meet, and how you feel about it. That leads to real regret, which is useful, instead of shame, which mostly makes people defensive. He also suggests listening for what need you were trying to meet when you made the choice. Change that comes from self-understanding lasts longer than change driven by self-contempt.",
+      "deeper": "One exercise in this chapter: write down the things you do because you feel you *have to*, then rewrite each one as 'I choose to… because I want…' Some turn out to serve something you value. Others turn out to be things you don't actually want to keep doing, which is useful to know too.",
+      "source": {
+        "ref": "Ch. 9: Connecting Compassionately With Ourselves"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-13",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Anger isn't the problem. It's an alarm, and Rosenberg says to read it rather than fire it.",
+      "body": "Rosenberg doesn't ask you to swallow anger. He argues it comes from judgments about what others should do, and that underneath those judgments sit needs that aren't being met. His four steps:\n\n1. **Stop. Breathe.** Don't act on it yet.\n2. **Identify your judgmental thoughts.**\n3. **Connect with your needs** under those thoughts.\n4. **Express your feelings and unmet needs.**\n\nHe adds that between steps 3 and 4 you may choose to empathize with the other person first.",
+      "deeper": "Rosenberg grew up in Detroit, where, he writes, it took very little to set off his rage, so this wasn't theory for him. His aim is to express anger *fully*: all of what's going on, not just the hot surface. Saying what you need gives the other person something they can do, where an outburst only gives them something to defend against.",
+      "source": {
+        "ref": "Ch. 10: Expressing Anger Fully"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-14",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Grabbing a child before she runs into the road is force. It's also love. Rosenberg draws the line elsewhere.",
+      "body": "Nonviolent communication isn't pacifism about every situation. Rosenberg accepts that sometimes there's no time or chance to talk and force is needed. What matters is the intention. **Protective** force aims to prevent harm, and stops there. **Punitive** force aims to make someone suffer for what they did. Rosenberg argues punishment rarely gets us what we really want: someone who changes because they see why it matters, not because they're afraid.",
+      "source": {
+        "ref": "Ch. 12: The Protective Use of Force"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-15",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "'Good job' is a compliment. It's also a judgment, and it tells the other person very little.",
+      "body": "Rosenberg ends the book with appreciation. Praise like 'you're great' is still a judgment, just a positive one, and it can feel like a pat on the head. His alternative uses the same parts as the rest of the book: the **specific action** that made your life better, the **need** it met, and the **feeling** it gave you. 'When you sorted the car out without being asked, I felt relieved. I really needed one less thing this week.' That lands, and they know exactly what to do again.",
+      "source": {
+        "ref": "Ch. 14: Expressing Appreciation in Nonviolent Communication"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-16",
+      "pillar": "family",
+      "format": "challenge",
+      "hook": "Pick one thing that's been bugging you at home. Say it today in four parts, not one.",
+      "body": "Before you speak, write it out:\n\n1. **When I see/hear…** (a camera-fact, no *always* or *never*)\n2. **I feel…** (a real feeling, not 'like you…')\n3. **because I need/value…**\n4. **Would you be willing to…?** (one concrete, doable action)\n\nThen say it in your own words, calmly. If the answer is no, don't push back. Ask what's in the way.",
+      "deeper": "Start small. A sock on the floor is better practice than the biggest fight of your marriage. The first few times it will feel stiff, and that's normal; Rosenberg is clear the words matter less than the intention behind them.",
+      "source": {
+        "ref": "Chs. 3–6"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-17",
+      "pillar": "family",
+      "format": "conversation",
+      "hook": "Ask your partner a question most couples never ask, then just listen.",
+      "body": "Try: **'Is there something I do, or don't do, that you'd like to change? Tell me what you'd want instead, and why it matters to you.'**\n\nWhile they answer, don't defend or explain. Listen for the feeling and the need under their words, and say back what you heard: 'So you'd feel more supported if…, is that right?' You can decide what to do about it later. Today the job is just to understand.",
+      "source": {
+        "ref": "Chs. 6–8"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "nonviolent-communication-18",
+      "pillar": "family",
+      "format": "recap",
+      "hook": "Three things to remember from Nonviolent Communication.",
+      "body": "1. **Four parts, not one verdict.** Say what you observed, how you feel, what you need, and what you'd like, instead of a label or a blame.\n2. **Others are the trigger, not the cause.** Your feelings point to your own needs. Look for the need under every criticism, theirs and yours.\n3. **Listen before you fix.** Empathy first, and a real request, one where 'no' is allowed.",
+      "source": {
+        "ref": "Chs. 1–14"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ],
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 10,
+        "kicker": "Marshall Rosenberg",
+        "title": "Nonviolent Communication",
+        "subtitle": "Saying what's alive in you, and hearing what's alive in others, without blame.",
+        "cardRef": "nonviolent-communication-01"
+      },
+      {
+        "id": "right-but-lose",
+        "type": "statement",
+        "duration": 8,
+        "text": "You can be completely right in an argument and still lose the person you're arguing with.",
+        "emphasis": "still lose the person",
+        "cardRef": "nonviolent-communication-01"
+      },
+      {
+        "id": "four-parts",
+        "type": "flow",
+        "duration": 14,
+        "title": "Four parts of any hard conversation",
+        "steps": [
+          "Observation: what a camera would record",
+          "Feeling: how you feel about it",
+          "Need: what you value underneath",
+          "Request: one concrete action"
+        ],
+        "cardRef": "nonviolent-communication-02"
+      },
+      {
+        "id": "not-a-script",
+        "type": "statement",
+        "duration": 8,
+        "text": "It's not a script. What matters is where your attention goes: to feelings and needs, not who's to blame.",
+        "emphasis": "not who's to blame",
+        "cardRef": "nonviolent-communication-02"
+      },
+      {
+        "id": "blockers",
+        "type": "list",
+        "duration": 15,
+        "title": "Habits that block compassion",
+        "items": [
+          "Moralistic judgments: 'You're lazy'",
+          "Comparisons with someone else",
+          "Denying responsibility: 'I had to'",
+          "Turning wishes into demands"
+        ],
+        "cardRef": "nonviolent-communication-03"
+      },
+      {
+        "id": "observe",
+        "type": "compare",
+        "duration": 14,
+        "title": "Observing without evaluating",
+        "left": {
+          "label": "Verdict",
+          "points": [
+            "'You're always late'",
+            "Starts a fight"
+          ]
+        },
+        "right": {
+          "label": "Observation",
+          "points": [
+            "'After nine three times this week'",
+            "Starts a conversation"
+          ]
+        },
+        "cardRef": "nonviolent-communication-04"
+      },
+      {
+        "id": "feelings",
+        "type": "compare",
+        "duration": 15,
+        "title": "Feeling or thought?",
+        "left": {
+          "label": "Not feelings",
+          "points": [
+            "'I feel like you don't care'",
+            "Ignored, misunderstood, manipulated"
+          ]
+        },
+        "right": {
+          "label": "Feelings",
+          "points": [
+            "Worried, lonely",
+            "Frustrated, relieved"
+          ]
+        },
+        "cardRef": "nonviolent-communication-05"
+      },
+      {
+        "id": "describe-you",
+        "type": "statement",
+        "duration": 7,
+        "text": "Real feelings describe you, not them. That's why they're easier to hear.",
+        "emphasis": "describe you, not them",
+        "cardRef": "nonviolent-communication-05"
+      },
+      {
+        "id": "stimulus",
+        "type": "quote",
+        "duration": 9,
+        "text": "the behavior of others may be a stimulus for our feelings, but not the cause.",
+        "attribution": "Marshall Rosenberg, Nonviolent Communication",
+        "cardRef": "nonviolent-communication-06"
+      },
+      {
+        "id": "four-options",
+        "type": "list",
+        "duration": 16,
+        "title": "Four ways to hear a harsh message",
+        "items": [
+          "Blame yourself",
+          "Blame them",
+          "Sense your own feelings and needs",
+          "Sense their feelings and needs"
+        ],
+        "cardRef": "nonviolent-communication-07"
+      },
+      {
+        "id": "under-criticism",
+        "type": "compare",
+        "duration": 13,
+        "title": "The need behind the criticism",
+        "left": {
+          "label": "Said",
+          "points": [
+            "'You never take me anywhere'"
+          ]
+        },
+        "right": {
+          "label": "Meant",
+          "points": [
+            "'I need more fun and closeness with you'"
+          ]
+        },
+        "cardRef": "nonviolent-communication-08"
+      },
+      {
+        "id": "good-request",
+        "type": "flow",
+        "duration": 13,
+        "title": "A request that works",
+        "steps": [
+          "Ask for what you want, not what to stop",
+          "Make it concrete",
+          "Ask them to say back what they heard"
+        ],
+        "cardRef": "nonviolent-communication-09"
+      },
+      {
+        "id": "request-demand",
+        "type": "statement",
+        "duration": 9,
+        "text": "You don't find out whether you made a request or a demand until the other person says no.",
+        "emphasis": "until the other person says no",
+        "cardRef": "nonviolent-communication-10"
+      },
+      {
+        "id": "no-is-info",
+        "type": "compare",
+        "duration": 13,
+        "title": "When the answer is no",
+        "left": {
+          "label": "Demand",
+          "points": [
+            "Sulking, guilt, punishment"
+          ]
+        },
+        "right": {
+          "label": "Request",
+          "points": [
+            "'No' is information",
+            "Find out what's in the way"
+          ]
+        },
+        "cardRef": "nonviolent-communication-10"
+      },
+      {
+        "id": "stand-there",
+        "type": "statement",
+        "duration": 7,
+        "text": "When someone's upset: don't just do something, stand there.",
+        "emphasis": "stand there",
+        "cardRef": "nonviolent-communication-11"
+      },
+      {
+        "id": "empathy-blocks",
+        "type": "list",
+        "duration": 13,
+        "title": "What crowds out empathy",
+        "items": [
+          "Advising",
+          "Consoling",
+          "One-upping with your own story",
+          "Correcting and explaining"
+        ],
+        "cardRef": "nonviolent-communication-11"
+      },
+      {
+        "id": "inner-critic",
+        "type": "compare",
+        "duration": 13,
+        "title": "Turning the tools inward",
+        "left": {
+          "label": "Self-contempt",
+          "points": [
+            "'I'm an idiot'",
+            "Shame, defensiveness"
+          ]
+        },
+        "right": {
+          "label": "Self-understanding",
+          "points": [
+            "Which need did that miss?",
+            "Real regret, lasting change"
+          ]
+        },
+        "cardRef": "nonviolent-communication-12"
+      },
+      {
+        "id": "anger-steps",
+        "type": "flow",
+        "duration": 14,
+        "title": "Expressing anger fully",
+        "steps": [
+          "Stop. Breathe.",
+          "Identify your judgmental thoughts",
+          "Connect with your needs",
+          "Express feelings and unmet needs"
+        ],
+        "cardRef": "nonviolent-communication-13"
+      },
+      {
+        "id": "force",
+        "type": "compare",
+        "duration": 13,
+        "title": "When force is needed",
+        "left": {
+          "label": "Protective",
+          "points": [
+            "Aims to prevent harm",
+            "Stops there"
+          ]
+        },
+        "right": {
+          "label": "Punitive",
+          "points": [
+            "Aims to make someone suffer",
+            "Rarely gets real change"
+          ]
+        },
+        "cardRef": "nonviolent-communication-14"
+      },
+      {
+        "id": "appreciation",
+        "type": "flow",
+        "duration": 12,
+        "title": "Appreciation, not praise",
+        "steps": [
+          "The specific action",
+          "The need it met",
+          "The feeling it gave you"
+        ],
+        "cardRef": "nonviolent-communication-15"
+      },
+      {
+        "id": "try-it",
+        "type": "action",
+        "duration": 12,
+        "title": "Try this today",
+        "text": "One thing that's been bugging you: say what you saw, how you feel, what you need, and one thing you'd like. If it's no, ask what's in the way.",
+        "cardRef": "nonviolent-communication-16"
+      },
+      {
+        "id": "ask-partner",
+        "type": "action",
+        "duration": 11,
+        "title": "Ask your partner",
+        "text": "'Is there something I do that you'd like to change? What would you want instead?' Then just listen and say back what you heard.",
+        "cardRef": "nonviolent-communication-17"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 15,
+        "items": [
+          "Four parts, not one verdict: observation, feeling, need, request",
+          "Others are the trigger, not the cause: look for the need",
+          "Listen before you fix, and make requests where 'no' is allowed"
+        ],
+        "cardRef": "nonviolent-communication-18"
+      }
+    ]
+  }
+}
