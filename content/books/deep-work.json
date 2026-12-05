@@ -10,9 +10,281 @@
   "publicDomain": false,
   "summary": "Why focused, undistracted work is rare and valuable, and four rules for building the habit: work deeply, embrace boredom, quit social media, drain the shallows.",
   "estMinutes": 13,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-05",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "Cal Newport",
+        "title": "Deep Work",
+        "subtitle": "Why focus is rare, valuable, and a habit you can build.",
+        "cardRef": "deep-work-01"
+      },
+      {
+        "id": "concentrate",
+        "type": "statement",
+        "duration": 9,
+        "text": "The skill that will matter most in your career isn't on your CV. It's the ability to concentrate.",
+        "emphasis": "the ability to concentrate",
+        "cardRef": "deep-work-01"
+      },
+      {
+        "id": "deep-shallow",
+        "type": "compare",
+        "duration": 13,
+        "title": "Two kinds of work",
+        "left": {
+          "label": "Deep work",
+          "points": [
+            "Hard thinking, no distraction",
+            "Stretches your abilities",
+            "Hard to copy"
+          ]
+        },
+        "right": {
+          "label": "Shallow work",
+          "points": [
+            "Email, status meetings, forms",
+            "Feels productive",
+            "Easy to replicate"
+          ]
+        },
+        "cardRef": "deep-work-02"
+      },
+      {
+        "id": "mismatch",
+        "type": "statement",
+        "duration": 9,
+        "text": "Deep work is getting rarer just as it becomes more valuable. That mismatch is the opportunity.",
+        "emphasis": "That mismatch is the opportunity",
+        "cardRef": "deep-work-02"
+      },
+      {
+        "id": "two-skills",
+        "type": "list",
+        "duration": 12,
+        "title": "Two skills that separate those who thrive",
+        "items": [
+          "Learn hard things quickly",
+          "Produce at an elite level, in quality and speed",
+          "Both depend on intense concentration"
+        ],
+        "cardRef": "deep-work-03"
+      },
+      {
+        "id": "shorthand",
+        "type": "flow",
+        "duration": 10,
+        "title": "Newport's shorthand",
+        "steps": [
+          "Time spent",
+          "× intensity of focus",
+          "= quality of what you produce"
+        ],
+        "cardRef": "deep-work-03"
+      },
+      {
+        "id": "residue",
+        "type": "flow",
+        "duration": 13,
+        "title": "Attention residue",
+        "steps": [
+          "Working on task A",
+          "A quick check of the inbox",
+          "Switch to task B",
+          "Part of your mind stays on A",
+          "Task B suffers"
+        ],
+        "cardRef": "deep-work-04"
+      },
+      {
+        "id": "busy",
+        "type": "statement",
+        "duration": 9,
+        "text": "Real contribution is hard to measure, so being busy becomes a stand-in for being productive.",
+        "emphasis": "being busy",
+        "cardRef": "deep-work-05"
+      },
+      {
+        "id": "least-resistance",
+        "type": "statement",
+        "duration": 9,
+        "text": "The always-on office spreads not because it works best, but because it's the path of least friction.",
+        "emphasis": "least friction",
+        "cardRef": "deep-work-05"
+      },
+      {
+        "id": "flow",
+        "type": "compare",
+        "duration": 11,
+        "title": "Where people find their best moments",
+        "left": {
+          "label": "Relaxing",
+          "points": [
+            "Not usually here"
+          ]
+        },
+        "right": {
+          "label": "Flow",
+          "points": [
+            "Fully absorbed",
+            "In something difficult and worthwhile"
+          ]
+        },
+        "cardRef": "deep-work-06"
+      },
+      {
+        "id": "philosophies",
+        "type": "list",
+        "duration": 15,
+        "title": "Four depth philosophies",
+        "items": [
+          "Monastic: cut out nearly all shallow work",
+          "Bimodal: long deep stretches, then normal periods",
+          "Rhythmic: a fixed daily slot, like an unbroken chain",
+          "Journalistic: fit depth in wherever you can"
+        ],
+        "cardRef": "deep-work-07"
+      },
+      {
+        "id": "ritual",
+        "type": "list",
+        "duration": 12,
+        "title": "Make it a ritual",
+        "items": [
+          "Where you'll work, and for how long",
+          "How you'll work: no internet? a word count goal?",
+          "How you'll support it: coffee, a walk, food at hand"
+        ],
+        "cardRef": "deep-work-08"
+      },
+      {
+        "id": "grand-gesture",
+        "type": "statement",
+        "duration": 9,
+        "text": "A grand gesture: invest real money or effort in your setting to signal that this work matters.",
+        "emphasis": "grand gesture",
+        "cardRef": "deep-work-08"
+      },
+      {
+        "id": "shutdown",
+        "type": "flow",
+        "duration": 12,
+        "title": "The shutdown ritual",
+        "steps": [
+          "Review unfinished tasks",
+          "Capture each one with a plan",
+          "Check the calendar",
+          "Say \"Shutdown complete\""
+        ],
+        "cardRef": "deep-work-09"
+      },
+      {
+        "id": "breaks",
+        "type": "compare",
+        "duration": 11,
+        "title": "Embrace boredom",
+        "left": {
+          "label": "The usual advice",
+          "points": [
+            "Take breaks from distraction"
+          ]
+        },
+        "right": {
+          "label": "Newport",
+          "points": [
+            "Take breaks from focus",
+            "Schedule internet use; offline otherwise"
+          ]
+        },
+        "cardRef": "deep-work-10"
+      },
+      {
+        "id": "roosevelt",
+        "type": "flow",
+        "duration": 12,
+        "title": "Work like Teddy Roosevelt",
+        "steps": [
+          "Pick a deep task",
+          "Estimate how long it normally takes",
+          "Set a much tighter deadline",
+          "Work at full intensity"
+        ],
+        "cardRef": "deep-work-11"
+      },
+      {
+        "id": "tools",
+        "type": "compare",
+        "duration": 12,
+        "title": "Choosing your tools",
+        "left": {
+          "label": "Any-benefit approach",
+          "points": [
+            "Adopt it if there's any upside",
+            "Ignore the costs"
+          ]
+        },
+        "right": {
+          "label": "Craftsman approach",
+          "points": [
+            "Name the goals that matter",
+            "Keep it only if benefits clearly win"
+          ]
+        },
+        "cardRef": "deep-work-12"
+      },
+      {
+        "id": "experiment",
+        "type": "number",
+        "duration": 11,
+        "value": "30-day",
+        "label": "experiment: stop using social media completely, without announcing it",
+        "context": "Then ask: would the month have been better with it? Did anyone notice?",
+        "cardRef": "deep-work-13"
+      },
+      {
+        "id": "graduate-test",
+        "type": "statement",
+        "duration": 9,
+        "text": "How many months to train a smart graduate to do this task? Weeks or less means it's shallow.",
+        "emphasis": "Weeks or less",
+        "cardRef": "deep-work-14"
+      },
+      {
+        "id": "finish-time",
+        "type": "number",
+        "duration": 10,
+        "value": "5:30",
+        "label": "A firm finishing time. Work backwards so your days fit.",
+        "context": "Fixed-schedule productivity forces you to cut shallow commitments.",
+        "cardRef": "deep-work-15"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 11,
+        "title": "Plan every hour first",
+        "text": "Before your inbox: block the day into deep work, meetings, email, breaks. Knocked off course? Redraw the rest. End with a shutdown.",
+        "cardRef": "deep-work-16"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Focus is a competitive advantage.",
+          "Depth must be designed: rhythm, ritual, shutdown.",
+          "Starve the shallow."
+        ],
+        "cardRef": "deep-work-17"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "deep-work-01",

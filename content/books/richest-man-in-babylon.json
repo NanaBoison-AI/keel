@@ -9,9 +9,322 @@
   "publicDomain": true,
   "summary": "Short parables set in ancient Babylon on saving a tenth, making money work, avoiding bad deals and getting out of debt.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-12-02",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-05",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "George S. Clason",
+        "title": "The Richest Man in Babylon",
+        "subtitle": "Old parables on keeping, growing and guarding your money.",
+        "cardRef": "richest-man-in-babylon-01"
+      },
+      {
+        "id": "origins",
+        "type": "timeline",
+        "duration": 10,
+        "title": "From bank pamphlets to a book",
+        "events": [
+          {
+            "when": "1920s",
+            "what": "Banks and insurers hand Clason's parables to customers"
+          },
+          {
+            "when": "1926",
+            "what": "The parables are gathered into a book"
+          }
+        ],
+        "cardRef": "richest-man-in-babylon-01"
+      },
+      {
+        "id": "empty-purses",
+        "type": "compare",
+        "duration": 12,
+        "title": "Hard work, empty purses",
+        "left": {
+          "label": "Bansir and Kobbi",
+          "points": [
+            "Chariot builder and musician",
+            "Skilled, industrious, broke"
+          ]
+        },
+        "right": {
+          "label": "Arkad",
+          "points": [
+            "Their boyhood friend",
+            "Richest man in the city"
+          ]
+        },
+        "cardRef": "richest-man-in-babylon-02"
+      },
+      {
+        "id": "method",
+        "type": "statement",
+        "duration": 6,
+        "text": "They didn't lack effort. They lacked a method.",
+        "emphasis": "a method",
+        "cardRef": "richest-man-in-babylon-02"
+      },
+      {
+        "id": "keep-quote",
+        "type": "quote",
+        "duration": 8,
+        "text": "A part of all you earn is yours to keep.",
+        "attribution": "George S. Clason, The Richest Man in Babylon",
+        "cardRef": "richest-man-in-babylon-03"
+      },
+      {
+        "id": "pay-first",
+        "type": "flow",
+        "duration": 11,
+        "title": "Pay yourself first",
+        "steps": [
+          "You earn",
+          "Set aside at least a tenth",
+          "Then pay the baker and landlord",
+          "Live on the rest"
+        ],
+        "cardRef": "richest-man-in-babylon-03"
+      },
+      {
+        "id": "brickmaker",
+        "type": "statement",
+        "duration": 7,
+        "text": "Why take advice on jewels from a man who makes bricks?",
+        "emphasis": "a man who makes bricks",
+        "cardRef": "richest-man-in-babylon-04"
+      },
+      {
+        "id": "replant",
+        "type": "statement",
+        "duration": 7,
+        "text": "A loss is a lesson that cost money. Quitting makes it cost everything.",
+        "emphasis": "Quitting",
+        "cardRef": "richest-man-in-babylon-04"
+      },
+      {
+        "id": "multiply",
+        "type": "cycle",
+        "duration": 11,
+        "title": "Don't eat the children of your savings",
+        "steps": [
+          "Save gold",
+          "Gold earns more gold",
+          "Leave the earnings to work",
+          "A small pile becomes a stream"
+        ],
+        "cardRef": "richest-man-in-babylon-05"
+      },
+      {
+        "id": "cures-1-4",
+        "type": "list",
+        "duration": 12,
+        "title": "Seven cures for a lean purse: 1–4",
+        "items": [
+          "Keep at least a tenth",
+          "Control thy expenditures",
+          "Make thy gold multiply",
+          "Guard thy treasures from loss"
+        ],
+        "cardRef": "richest-man-in-babylon-06"
+      },
+      {
+        "id": "nine-tenths",
+        "type": "statement",
+        "duration": 9,
+        "text": "Necessities quietly rise until they swallow your income. Budget within nine-tenths.",
+        "emphasis": "nine-tenths",
+        "cardRef": "richest-man-in-babylon-06"
+      },
+      {
+        "id": "principal",
+        "type": "compare",
+        "duration": 12,
+        "title": "Investing, Arkad's way",
+        "left": {
+          "label": "Chasing",
+          "points": [
+            "A large return",
+            "Risks the money that produces it"
+          ]
+        },
+        "right": {
+          "label": "Guarding",
+          "points": [
+            "Safety of principal first",
+            "Check you can get your gold back"
+          ]
+        },
+        "cardRef": "richest-man-in-babylon-07"
+      },
+      {
+        "id": "cures-5-7",
+        "type": "list",
+        "duration": 11,
+        "title": "Cures 5–7: about the man earning it",
+        "items": [
+          "Own your own home",
+          "Insure a future income",
+          "Increase thy ability to earn"
+        ],
+        "cardRef": "richest-man-in-babylon-08"
+      },
+      {
+        "id": "sheep",
+        "type": "compare",
+        "duration": 12,
+        "title": "The flock of sheep",
+        "left": {
+          "label": "The hesitant trader",
+          "points": [
+            "Waits for a better moment",
+            "Others buy and sell for far more"
+          ]
+        },
+        "right": {
+          "label": "The lesson",
+          "points": [
+            "Luck shows up as opportunity",
+            "It favors the man who acts"
+          ]
+        },
+        "cardRef": "richest-man-in-babylon-09"
+      },
+      {
+        "id": "five-laws",
+        "type": "list",
+        "duration": 16,
+        "title": "The five laws of gold",
+        "items": [
+          "Save a tenth, and gold comes more readily",
+          "Gold works hard for the owner who employs it well",
+          "It clings to the cautious, well-advised owner",
+          "It slips from the man who invests in what he doesn't know",
+          "It flees impossible earnings and tricksters' advice"
+        ],
+        "cardRef": "richest-man-in-babylon-10"
+      },
+      {
+        "id": "nomasir",
+        "type": "timeline",
+        "duration": 14,
+        "title": "Nomasir learns the laws the hard way",
+        "events": [
+          {
+            "when": "First",
+            "what": "Loses gold on a rigged horse race"
+          },
+          {
+            "when": "Then",
+            "what": "Loses more in a business he didn't understand"
+          },
+          {
+            "when": "Broke",
+            "what": "Reads the tablet, takes work, saves a tenth"
+          },
+          {
+            "when": "Home",
+            "what": "Returns with far more than he was given"
+          }
+        ],
+        "cardRef": "richest-man-in-babylon-11"
+      },
+      {
+        "id": "caution-quote",
+        "type": "quote",
+        "duration": 7,
+        "text": "Better a little caution than a great regret.",
+        "attribution": "George S. Clason, The Richest Man in Babylon",
+        "cardRef": "richest-man-in-babylon-12"
+      },
+      {
+        "id": "walls",
+        "type": "statement",
+        "duration": 8,
+        "text": "Babylon held because its walls were built strong long before anyone needed them.",
+        "emphasis": "long before",
+        "cardRef": "richest-man-in-babylon-13"
+      },
+      {
+        "id": "dabasir",
+        "type": "flow",
+        "duration": 13,
+        "title": "Dabasir's road back",
+        "steps": [
+          "Lives beyond his means",
+          "Runs from his debts",
+          "Sold as a slave",
+          "Escapes, resolves to face his problems",
+          "Goes home and pays everyone back"
+        ],
+        "cardRef": "richest-man-in-babylon-14"
+      },
+      {
+        "id": "debt-plan",
+        "type": "chart",
+        "duration": 12,
+        "kind": "bar",
+        "title": "Getting out of debt: ten, seventy, twenty",
+        "unit": "tenths",
+        "points": [
+          {
+            "label": "Savings",
+            "value": 1
+          },
+          {
+            "label": "Living",
+            "value": 7
+          },
+          {
+            "label": "Creditors",
+            "value": 2
+          }
+        ],
+        "sourceNote": "Dabasir's plan, 'The Clay Tablets from Babylon'",
+        "cardRef": "richest-man-in-babylon-15"
+      },
+      {
+        "id": "willing-work",
+        "type": "statement",
+        "duration": 7,
+        "text": "Work done willingly is a road out, not a sentence.",
+        "emphasis": "a road out",
+        "cardRef": "richest-man-in-babylon-16"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 10,
+        "title": "Before your next payday",
+        "text": "Set an automatic transfer of at least a tenth of your pay, on the day it lands. Then leave its earnings alone.",
+        "cardRef": "richest-man-in-babylon-17"
+      },
+      {
+        "id": "ask-yourself",
+        "type": "action",
+        "duration": 8,
+        "title": "Ask yourself",
+        "text": "Whose money advice are you following, and do they actually know the trade?",
+        "cardRef": "richest-man-in-babylon-18"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Pay yourself first, and let its earnings work.",
+          "Guard it: a little caution beats a great regret.",
+          "Build yourself: face debts, protect family, earn more."
+        ],
+        "cardRef": "richest-man-in-babylon-19"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "richest-man-in-babylon-01",

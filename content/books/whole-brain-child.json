@@ -9,9 +9,315 @@
   "publicDomain": false,
   "summary": "How a child's developing brain works, and twelve practical ways to turn meltdowns and everyday struggles into chances to help them grow.",
   "estMinutes": 13,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-05",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "Daniel Siegel & Tina Payne Bryson",
+        "title": "The Whole-Brain Child",
+        "subtitle": "Turning meltdowns into chances to help your child grow.",
+        "cardRef": "whole-brain-child-01"
+      },
+      {
+        "id": "best-chances",
+        "type": "statement",
+        "duration": 9,
+        "text": "The hardest moments with your kids are also your best chances to shape how they grow.",
+        "emphasis": "best chances",
+        "cardRef": "whole-brain-child-01"
+      },
+      {
+        "id": "survive-thrive",
+        "type": "compare",
+        "duration": 12,
+        "title": "Two jobs in every hard moment",
+        "left": {
+          "label": "Survive",
+          "points": [
+            "Get through the meltdown",
+            "Make it stop"
+          ]
+        },
+        "right": {
+          "label": "Thrive",
+          "points": [
+            "Teach how to handle big feelings",
+            "Help the brain grow"
+          ]
+        },
+        "cardRef": "whole-brain-child-02"
+      },
+      {
+        "id": "integration",
+        "type": "statement",
+        "duration": 8,
+        "text": "Integration: the parts of the brain learning to work together as a team.",
+        "emphasis": "Integration",
+        "cardRef": "whole-brain-child-02"
+      },
+      {
+        "id": "river",
+        "type": "compare",
+        "duration": 12,
+        "title": "The river of well-being",
+        "left": {
+          "label": "Chaos",
+          "points": [
+            "Tantrums",
+            "Panic",
+            "Feeling out of control"
+          ]
+        },
+        "right": {
+          "label": "Rigidity",
+          "points": [
+            "Refusing to budge",
+            "One way only",
+            "Shutting down"
+          ]
+        },
+        "cardRef": "whole-brain-child-03"
+      },
+      {
+        "id": "which-bank",
+        "type": "statement",
+        "duration": 9,
+        "text": "Integration keeps a child in the flowing middle. When they're stuck, ask: which bank are they on?",
+        "emphasis": "the flowing middle",
+        "cardRef": "whole-brain-child-03"
+      },
+      {
+        "id": "two-brains",
+        "type": "compare",
+        "duration": 12,
+        "title": "Two sides of the brain",
+        "left": {
+          "label": "Left brain",
+          "points": [
+            "Logical, literal",
+            "Verbal",
+            "Likes order and lists"
+          ]
+        },
+        "right": {
+          "label": "Right brain",
+          "points": [
+            "Emotional, nonverbal",
+            "Attuned to the body and to people"
+          ]
+        },
+        "cardRef": "whole-brain-child-04"
+      },
+      {
+        "id": "connect-redirect",
+        "type": "flow",
+        "duration": 14,
+        "title": "Strategy 1: Connect and Redirect",
+        "steps": [
+          "Get down to eye level",
+          "Gentle tone, a touch, a hug",
+          "Acknowledge the feeling",
+          "Wait until they're calmer",
+          "Then redirect: rules, next steps"
+        ],
+        "cardRef": "whole-brain-child-05"
+      },
+      {
+        "id": "not-giving-in",
+        "type": "statement",
+        "duration": 9,
+        "text": "Connecting first isn't giving in. The limit stays where it was; only the order changes.",
+        "emphasis": "isn't giving in",
+        "cardRef": "whole-brain-child-05"
+      },
+      {
+        "id": "name-it",
+        "type": "flow",
+        "duration": 13,
+        "title": "Strategy 2: Name It to Tame It",
+        "steps": [
+          "A frightening moment",
+          "Big feelings sit in the right brain",
+          "Help them tell the story",
+          "Words and order bring sense",
+          "The sting fades"
+        ],
+        "cardRef": "whole-brain-child-06"
+      },
+      {
+        "id": "house",
+        "type": "compare",
+        "duration": 13,
+        "title": "The house of the brain",
+        "left": {
+          "label": "Downstairs",
+          "points": [
+            "Basic functions",
+            "Anger and fear",
+            "Works from birth"
+          ]
+        },
+        "right": {
+          "label": "Upstairs",
+          "points": [
+            "Decisions and self-control",
+            "Empathy and morality",
+            "Under construction into the mid-twenties"
+          ]
+        },
+        "cardRef": "whole-brain-child-07"
+      },
+      {
+        "id": "flip-lid",
+        "type": "statement",
+        "duration": 9,
+        "text": "When emotions surge, the downstairs takes over completely. Siegel calls it flipping your lid.",
+        "emphasis": "flipping your lid",
+        "cardRef": "whole-brain-child-07"
+      },
+      {
+        "id": "tantrums",
+        "type": "compare",
+        "duration": 12,
+        "title": "Two kinds of tantrum",
+        "left": {
+          "label": "Upstairs tantrum",
+          "points": [
+            "Deliberate, a strategy",
+            "Needs a calm, firm limit"
+          ]
+        },
+        "right": {
+          "label": "Downstairs tantrum",
+          "points": [
+            "A storm: the lid has flipped",
+            "Needs comfort and calm first"
+          ]
+        },
+        "cardRef": "whole-brain-child-08"
+      },
+      {
+        "id": "build-upstairs",
+        "type": "list",
+        "duration": 13,
+        "title": "Strategies 3–5: build the upstairs brain",
+        "items": [
+          "Engage, don't enrage: ask and problem-solve, don't threaten",
+          "Use it or lose it: let them choose and solve",
+          "Move it or lose it: get the body moving"
+        ],
+        "cardRef": "whole-brain-child-09"
+      },
+      {
+        "id": "memory",
+        "type": "list",
+        "duration": 13,
+        "title": "Strategies 6–7: working with memory",
+        "items": [
+          "Implicit memory: old fears felt as if happening now",
+          "The remote of the mind: pause, rewind, fast-forward",
+          "Remember to remember: talk about experiences often"
+        ],
+        "cardRef": "whole-brain-child-10"
+      },
+      {
+        "id": "weather",
+        "type": "compare",
+        "duration": 11,
+        "title": "Strategy 8: feelings are weather",
+        "left": {
+          "label": "\"I am sad\"",
+          "points": [
+            "Feels like forever",
+            "Says who I am"
+          ]
+        },
+        "right": {
+          "label": "\"I feel sad right now\"",
+          "points": [
+            "A passing state",
+            "Clouds that roll by"
+          ]
+        },
+        "cardRef": "whole-brain-child-11"
+      },
+      {
+        "id": "sift",
+        "type": "list",
+        "duration": 10,
+        "title": "Strategy 9: SIFT what's going on inside",
+        "items": [
+          "Sensations",
+          "Images",
+          "Feelings",
+          "Thoughts"
+        ],
+        "cardRef": "whole-brain-child-11"
+      },
+      {
+        "id": "wheel",
+        "type": "statement",
+        "duration": 10,
+        "text": "The wheel of awareness: step back from the rim to the calm hub, and choose where to focus next.",
+        "emphasis": "the calm hub",
+        "cardRef": "whole-brain-child-12"
+      },
+      {
+        "id": "fun",
+        "type": "statement",
+        "duration": 9,
+        "text": "Family fun isn't an extra. It teaches kids that relationships are rewarding.",
+        "emphasis": "isn't an extra",
+        "cardRef": "whole-brain-child-13"
+      },
+      {
+        "id": "conflict",
+        "type": "cycle",
+        "duration": 11,
+        "title": "Strategy 12: Connect Through Conflict",
+        "steps": [
+          "A rupture",
+          "See the other's point of view",
+          "Read the nonverbal signals",
+          "Make repair"
+        ],
+        "cardRef": "whole-brain-child-14"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 11,
+        "title": "Connection first, lesson later",
+        "text": "Next meltdown: get to eye level, lower your voice, name what you see. Wait for the calm. Then talk about what happened.",
+        "cardRef": "whole-brain-child-15"
+      },
+      {
+        "id": "ask-tonight",
+        "type": "action",
+        "duration": 9,
+        "title": "Ask at dinner tonight",
+        "text": "\"What was the hardest part of your day, and what did it feel like in your body?\"",
+        "cardRef": "whole-brain-child-16"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Connect, then redirect.",
+          "Their brain is under construction. Help build it.",
+          "Help them tell the story."
+        ],
+        "cardRef": "whole-brain-child-17"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "whole-brain-child-01",
