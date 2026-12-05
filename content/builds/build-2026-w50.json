@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "build-2026-w50",
+  "type": "build",
+  "title": "LLM APIs in practice",
+  "pillar": "mentor",
+  "origin": "ai",
+  "publicDomain": false,
+  "summary": "Call a model API like production code: tokens, stop reasons, streaming, rate limits, retries, and a log of what every call costs.",
+  "estMinutes": 6,
+  "version": 1,
+  "createdAt": "2026-12-05",
+  "updatedAt": "2026-12-05",
+  "weekOf": "2026-12-07",
+  "topicId": "llm-apis-in-practice",
+  "track": "builder",
+  "sources": [
+    {
+      "title": "API usage primer for Claude",
+      "url": "https://platform.claude.com/docs/en/claude_api_primer"
+    },
+    {
+      "title": "Stop reasons and fallback",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    },
+    {
+      "title": "Streaming messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    },
+    {
+      "title": "Rate limits",
+      "url": "https://platform.claude.com/docs/en/api/rate-limits"
+    },
+    {
+      "title": "Claude API errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    },
+    {
+      "title": "Prompt caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+  ],
+  "cards": [
+    {
+      "id": "build-2026-w50-01",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Calling a model is one line of code. Calling it well, under load, inside a service people depend on, is a whole skill.",
+      "body": "A model API looks like any other HTTP endpoint: you send JSON, you get JSON back. That's why it's easy to underestimate. Behind that one call sit costs that scale with every word, answers that can be cut off halfway, rate limits shared across your whole organisation, and responses that take seconds instead of milliseconds.\n\nThis week is about that gap. You already know how to build reliable services around databases and third-party APIs. The same instincts apply here, with a few new rules. By Saturday you'll have a small service that calls a model properly: with timeouts, retries, streaming and a log of what every call cost.",
+      "deeper": "Why now? Because more of the systems you touch will have a model call somewhere inside them: summarising tickets, classifying events, drafting replies, answering questions over internal docs. Someone has to make those calls behave like production code rather than a demo.\n\nThe good news is that the API itself is small. With Anthropic's Messages API, a basic request needs only three things: a `model`, a `max_tokens` limit, and a list of `messages`. The response comes back as a message with a list of `content` blocks, a `stop_reason`, and a `usage` object that counts `input_tokens` and `output_tokens`.\n\nI'll use Anthropic's API this week because its docs are clear and I can check every detail against them, but the ideas carry over to other providers: tokens, limits, streaming, stop reasons, retries. Learn them once, and switching providers becomes a configuration change rather than a rewrite.",
+      "source": {
+        "ref": "Claude API primer",
+        "url": "https://platform.claude.com/docs/en/claude_api_primer"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-07"
+    },
+    {
+      "id": "build-2026-w50-02",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "The model remembers nothing between your calls. Every request carries the whole conversation, and you pay for all of it.",
+      "body": "Four ideas explain most of what you'll see:\n\n- **Tokens.** Text is billed and limited in tokens, small chunks of words. Input and output are counted separately in `usage`.\n- **Statelessness.** The API keeps no session. To continue a chat, you resend the full history every time, so long conversations get more expensive with each turn.\n- **`max_tokens`.** A hard cap on how long the answer may be. Hit it and the reply simply stops.\n- **`stop_reason`.** Tells you *why* it stopped. Your code should always check it.",
+      "deeper": "The stop reasons worth knowing on day one:\n\n- `end_turn`: the model finished naturally. Use the answer.\n- `max_tokens`: it hit your cap. The answer is incomplete. Raise the cap or ask it to continue.\n- `stop_sequence`: it produced one of the stop strings you supplied.\n- `tool_use`: it wants to call one of your tools (that's a later week).\n- `refusal`: it declined. Note this arrives as a normal HTTP 200, not an error, so a status-code check alone won't catch it.\n- `model_context_window_exceeded`: the reply filled the model's whole context window; treat it as truncated.\n\nThe mental model I'd keep: a model call is a *pure function of everything you send*. Same system prompt, same history, same question. Nothing hidden is carried over. That makes the cost easy to reason about (it grows with what you send plus what comes back) and it makes bugs easier to find: if an answer is wrong, the cause is in the request you built.\n\nIt also means trimming matters. Sending a 40-message chat history to answer a one-line follow-up costs you on every turn. Deciding what context to send is part of the engineering, not an afterthought.",
+      "source": {
+        "ref": "Stop reasons and fallback",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-08"
+    },
+    {
+      "id": "build-2026-w50-03",
+      "pillar": "mentor",
+      "format": "howto",
+      "hook": "A user staring at a spinner for eight seconds thinks your app is broken. The same answer, streamed, feels fast.",
+      "body": "Here's a minimal Python call done properly. It streams text as it arrives, sets a sensible timeout and retry count, checks `stop_reason`, and prints what the call cost in tokens.\n\nInstall with `pip install anthropic` and put your key in the `ANTHROPIC_API_KEY` environment variable; the client reads it from there, so the key never appears in code. The model is read from an environment variable too, so you can swap it without a deploy.",
+      "deeper": "What each part is doing:\n\n- `timeout=30.0`: the SDK's own default is ten minutes, which is far too long for a web request. Pick a number that fits your use case.\n- `max_retries=3`: the SDK already retries some failures by default (twice). Here I raise it by one; don't wrap your own retry loop around it as well.\n- `client.messages.stream(...)`: the request is sent with streaming on, and the server pushes events as the answer is generated. `text_stream` yields just the text pieces.\n- `get_final_message()`: after the stream ends, gives you the complete message, including `stop_reason` and `usage`. Token counts in streamed `message_delta` events are cumulative; the helper assembles the final totals for you.\n- The `max_tokens` check: never silently ship a truncated answer.\n\nUnder the hood, a stream is a sequence of server-sent events: `message_start`, then for each content block a `content_block_start`, several `content_block_delta`s and a `content_block_stop`, then `message_delta` (carrying the `stop_reason`) and `message_stop`. You'll also see `ping` events. Good clients ignore event types they don't recognise.\n\nOne more reason to stream: for very large `max_tokens` values, the Python SDK requires streaming, to avoid HTTP timeouts on long generations.",
+      "source": {
+        "ref": "Streaming messages",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-09",
+      "code": {
+        "language": "python",
+        "snippet": "import os, time, anthropic\n\nclient = anthropic.Anthropic(timeout=30.0, max_retries=3)  # reads ANTHROPIC_API_KEY\nMODEL = os.environ.get(\"MODEL\", \"claude-haiku-5-5\")\n\ndef ask(question: str) -> str:\n    start = time.monotonic()\n    with client.messages.stream(\n        model=MODEL,\n        max_tokens=512,\n        system=\"Answer in three sentences or fewer.\",\n        messages=[{\"role\": \"user\", \"content\": question}],\n    ) as stream:\n        for text in stream.text_stream:\n            print(text, end=\"\", flush=True)\n        msg = stream.get_final_message()\n    print()\n    if msg.stop_reason == \"max_tokens\":\n        print(\"warning: answer was cut off\")\n    u = msg.usage\n    print(f\"in={u.input_tokens} out={u.output_tokens} \"\n          f\"secs={time.monotonic() - start:.1f} id={msg.id}\")\n    return \"\".join(b.text for b in msg.content if b.type == \"text\")\n\nif __name__ == \"__main__\":\n    ask(\"What is a token bucket rate limiter?\")"
+      }
+    },
+    {
+      "id": "build-2026-w50-04",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Your batch job and your customer-facing feature share one rate limit. Guess which one loses at 9 a.m.",
+      "body": "In a real team, model calls rarely live in one place. A support tool, a nightly summariser and someone's experiment all use the same organisation's limits. Rate limits are counted per model class in requests per minute, input tokens per minute and output tokens per minute. One greedy job can starve everything else.\n\nTeams that do this well put all model calls behind **one internal client module**: same timeouts, same retry policy, and every call logged with its feature name, token counts and latency.",
+      "deeper": "How this fits the systems you already run:\n\n- **APIs:** wrap the model call in your service, never call it from a browser or mobile app. The key stays on the server, and you control limits, logging and input checks.\n- **Databases:** log one row per call (feature, model, input and output tokens, latency, `stop_reason`, error type). It's the cheapest observability you'll ever build, and it answers \"what is this costing us?\" in one SQL query.\n- **AWS:** keep the key in a secrets store, not in environment files committed to a repo, and give the service's role permission to read only that secret.\n- **DevOps:** make the model name configuration, so moving to a newer or cheaper model is a config change you can roll back.\n\nTwo platform features change the economics. First, the API returns `anthropic-ratelimit-*` headers on each response (limits, what remains, and when it resets), so a batch job can slow itself down before it hits a wall. Rate limits use a token-bucket approach: capacity refills continuously rather than resetting once a minute.\n\nSecond, **prompt caching**. If many calls share a long, identical prefix, such as a big system prompt or a reference document, you can mark it with `cache_control` and the API reuses it. As of December 2026 the docs say cached reads are billed at a fraction of the normal input price, and they don't count toward your input-tokens-per-minute limit on current models. The default cache lifetime is five minutes. We'll go deeper into caching and cost control in a later week.",
+      "source": {
+        "ref": "Rate limits",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-10"
+    },
+    {
+      "id": "build-2026-w50-05",
+      "pillar": "mentor",
+      "format": "fact",
+      "hook": "The scariest model bug isn't an error. It's a 200 OK that quietly cost you ten times what you expected.",
+      "body": "The failures that bite teams in production:\n\n- **Retry storms.** The SDK already retries 429s, 5xx errors and timeouts. Add your own loop on top and one failure becomes many calls.\n- **Overload.** A 529 `overloaded_error` means the service is busy, not that your request is bad. Back off; don't hammer.\n- **Silent truncation.** `max_tokens` cut the answer and nobody checked `stop_reason`.\n- **Runaway context.** Chat history grows every turn, and so does the bill.\n- **Leaked keys.** A key in a frontend bundle or a Git commit is a key someone else will use.",
+      "deeper": "A few more, with what to do about them:\n\n- **Timeouts that are too long.** The Python SDK's default timeout is ten minutes. That's sensible for a batch job and wrong for a request a user is waiting on. Set your own, per call site.\n- **Not logging request IDs.** Every response carries a `request-id` header. Log it; it's what you give support when something goes wrong.\n- **Long jobs over plain HTTP.** For requests that may run longer than ten minutes, the docs recommend streaming or the Message Batches API rather than one long blocking call.\n- **Logging too much.** Prompts often contain customer text. Log token counts and metadata by default; log full prompts only where you're allowed to keep that data.\n- **Treating `refusal` as success.** It comes back as HTTP 200. Check `stop_reason`.\n\nAnd the honest one: **not every problem needs a model.** If a regex, a SQL query or a lookup table gives the right answer every time, use it. It's faster, free and deterministic. Reach for a model when the input is messy human language and \"usually right, checked by code or a person\" is good enough. If the answer must be exactly right every time, the model can draft, but something else has to verify.",
+      "source": {
+        "ref": "Claude API errors",
+        "url": "https://platform.claude.com/docs/en/api/errors"
+      },
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-11"
+    },
+    {
+      "id": "build-2026-w50-06",
+      "pillar": "mentor",
+      "format": "project",
+      "hook": "This weekend: build the small service every AI feature at your job should sit behind.",
+      "body": "You'll build an \"ask\" API in Python that calls a model with sane timeouts and retries, streams answers, and records every call's tokens, latency and outcome in Postgres. Then you'll break it on purpose and check that it fails cleanly.\n\nIt uses all five days: tokens and stop reasons (Tue), the streaming client (Wed), the one-module pattern and caching (Thu), and the failure modes (Fri).",
+      "deeper": "Cost: you pay only for the tokens you use. Pick the smallest current model for development, keep `max_tokens` low, and check your usage page in the Console after the first session. Use a dedicated API key for this project so you can revoke it on Sunday night without breaking anything else.\n\nUse made-up questions and documents only. No real customer data.",
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-12",
+      "project": {
+        "goal": "A small HTTP service with one endpoint, POST /ask, that answers a question using a model API, streams the reply, and logs every call (feature, model, tokens, latency, stop reason, error) to Postgres, so you can answer \"what did this cost and how did it fail?\" with SQL.",
+        "stack": [
+          "Python",
+          "Anthropic Python SDK",
+          "FastAPI",
+          "Postgres",
+          "Docker"
+        ],
+        "steps": [
+          "Start Postgres in Docker and create a table llm_calls: id, created_at, feature, model, input_tokens, output_tokens, cache_read_tokens, latency_ms, stop_reason, error_type.",
+          "Create a dedicated API key, export it as ANTHROPIC_API_KEY in your shell (never in a committed file), and set MODEL to a small current model.",
+          "Move Wednesday's code into one module, llm.py: a single client with timeout and max_retries, and a function that returns the text plus usage and timing.",
+          "Add POST /ask in FastAPI that calls it. Reject empty or very long questions with a 400 before spending a single token.",
+          "Write one row to llm_calls for every call, success or failure. On exceptions, store the exception class name as error_type.",
+          "Add a long, fixed system prompt (a made-up FAQ of a few thousand words) marked with cache_control. Call twice within five minutes and compare cache_read_tokens.",
+          "Stream the answer to the client with FastAPI's StreamingResponse, still logging usage once the stream ends.",
+          "Break it: set max_tokens to 20, use an invalid key, and set a tiny timeout. Confirm each case gives a clear response and a logged row.",
+          "Write a SQL query that shows calls, total input and output tokens, and p95 latency per hour."
+        ],
+        "doneWhen": [
+          "POST /ask streams an answer and a matching row appears in llm_calls.",
+          "A truncated answer (stop_reason max_tokens) is flagged in the response and in the log.",
+          "Bad key and timeout cases return a clean error and are logged with their error type.",
+          "The second cached call shows cache_read_tokens greater than zero.",
+          "Your SQL report runs and you can say what an average call cost in tokens."
+        ],
+        "stretch": [
+          "Read the anthropic-ratelimit-* response headers and log the remaining request budget.",
+          "Add a per-feature daily token budget that rejects calls once it's spent.",
+          "Package the service in a Dockerfile and run the whole thing with docker compose."
+        ],
+        "teardown": "Run docker compose down -v (or remove the Postgres container and its volume) and revoke the project's API key in the Claude Console. No cloud resources are created."
+      }
+    },
+    {
+      "id": "build-2026-w50-07",
+      "pillar": "mentor",
+      "format": "recap",
+      "hook": "Seven days ago a model call was one line of code. Can you now explain what can go wrong with it?",
+      "body": "Three things to keep:\n\n1. **A model call is a stateless function of everything you send.** Cost and behaviour come from the request you build, so build it on purpose.\n2. **Check `stop_reason` and log `usage` on every call.** Truncation and refusals arrive as HTTP 200.\n3. **Put every call behind one client.** Your own timeouts, the SDK's retries (not yours stacked on top), one log table, the key on the server.\n\nSelf-check (answers under \"Read more\"):\n\n- Why does a long chat get more expensive per turn?\n- What should happen when `stop_reason` is `max_tokens`?\n- Why is wrapping your own retry loop around the SDK risky?",
+      "deeper": "**Answers**\n\n1. The API is stateless, so every turn resends the whole history as input tokens. Each new turn pays again for all the earlier ones. Trim or summarise old context.\n\n2. The answer is incomplete. Don't ship it as if it were whole: raise `max_tokens`, ask the model to continue, or tell the user it was cut off, and log it so you can see how often it happens.\n\n3. The SDK already retries rate limits, server errors and timeouts with backoff. A second loop around it multiplies attempts during an outage, adds load to an overloaded service, eats your rate limit and raises your bill, exactly when things are already going wrong.\n\n**Next week: Getting reliable JSON from LLMs.** Today your service returns prose to a person. Next week it returns data to your code: schemas, validation, and what to do when the model doesn't play along.",
+      "mixable": false,
+      "version": 1,
+      "releaseOn": "2026-12-13"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
     "title": "LLM APIs in practice",
     "group": "ai-foundations",
     "brief": "Tokens, context windows, temperature, streaming, latency and cost; calling a model API properly from a backend service",
-    "status": "queued",
+    "status": "done",
     "timely": false
   },
   {
