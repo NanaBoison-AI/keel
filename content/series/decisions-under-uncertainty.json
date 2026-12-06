@@ -8,9 +8,183 @@
   "publicDomain": false,
   "summary": "You will never have every fact. Here is how to decide well anyway, and how to stop second-guessing once you have.",
   "estMinutes": 7,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-18",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-06",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "Mentor",
+        "title": "Deciding without all the facts",
+        "subtitle": "How to decide well when you can't be sure, and stop second-guessing after.",
+        "cardRef": "decisions-under-uncertainty-01"
+      },
+      {
+        "id": "fog",
+        "type": "list",
+        "duration": 10,
+        "title": "When the facts run out, most men…",
+        "items": [
+          "Wait, hoping the fog will lift",
+          "Lunge, just to make the discomfort stop",
+          "Or a third way: decide well, then live with it"
+        ],
+        "cardRef": "decisions-under-uncertainty-01"
+      },
+      {
+        "id": "decision-outcome",
+        "type": "compare",
+        "duration": 12,
+        "title": "Two things, not one",
+        "left": {
+          "label": "The decision",
+          "points": [
+            "A bet on what you knew then",
+            "Judge it by the thinking"
+          ]
+        },
+        "right": {
+          "label": "The outcome",
+          "points": [
+            "What the world did next",
+            "Luck is part of it"
+          ]
+        },
+        "cardRef": "decisions-under-uncertainty-02"
+      },
+      {
+        "id": "same-choice",
+        "type": "statement",
+        "duration": 9,
+        "text": "Ask: knowing only what I knew then, would I choose the same way?",
+        "emphasis": "would I choose the same way?",
+        "cardRef": "decisions-under-uncertainty-02"
+      },
+      {
+        "id": "undo",
+        "type": "compare",
+        "duration": 13,
+        "title": "First question: can I undo this?",
+        "left": {
+          "label": "Reversible",
+          "points": [
+            "Return it, trial it, drop it",
+            "Decide fast, learn, adjust"
+          ]
+        },
+        "right": {
+          "label": "One-way",
+          "points": [
+            "Marriage, a child, a long commitment",
+            "Slow, careful thinking"
+          ]
+        },
+        "cardRef": "decisions-under-uncertainty-03"
+      },
+      {
+        "id": "reversible-version",
+        "type": "flow",
+        "duration": 11,
+        "title": "Stuck? Find the reversible version",
+        "steps": [
+          "\"Change careers?\" feels permanent",
+          "Try three months of evening work",
+          "Buy information cheaply",
+          "Then decide"
+        ],
+        "cardRef": "decisions-under-uncertainty-03"
+      },
+      {
+        "id": "default",
+        "type": "statement",
+        "duration": 8,
+        "text": "Not deciding is a decision too, usually a worse one, made by default.",
+        "emphasis": "made by default",
+        "cardRef": "decisions-under-uncertainty-04"
+      },
+      {
+        "id": "hiding",
+        "type": "statement",
+        "duration": 9,
+        "text": "If you can't name the fact you're waiting for, you're not gathering information. You're hiding.",
+        "emphasis": "You're hiding",
+        "cardRef": "decisions-under-uncertainty-04"
+      },
+      {
+        "id": "farmer",
+        "type": "timeline",
+        "duration": 15,
+        "title": "A parable: the farmer who waited",
+        "events": [
+          {
+            "when": "Week one",
+            "what": "Promising, but a chance of frost. He waited."
+          },
+          {
+            "when": "Week two",
+            "what": "Clear skies, but a storm might come. He waited."
+          },
+          {
+            "when": "Meanwhile",
+            "what": "His neighbour planted, lost a few rows, replanted."
+          },
+          {
+            "when": "Harvest",
+            "what": "The neighbour's barn was full. The farmer's fields were bare."
+          }
+        ],
+        "cardRef": "decisions-under-uncertainty-05"
+      },
+      {
+        "id": "commit",
+        "type": "cycle",
+        "duration": 12,
+        "title": "After you've decided",
+        "steps": [
+          "Decide",
+          "Commit fully",
+          "Doubt shows up: \"Noted.\"",
+          "Review on the set date"
+        ],
+        "cardRef": "decisions-under-uncertainty-06"
+      },
+      {
+        "id": "write-it-down",
+        "type": "list",
+        "duration": 10,
+        "title": "Write it down before memory rewrites it",
+        "items": [
+          "What you decided",
+          "Why",
+          "What you expect to happen"
+        ],
+        "cardRef": "decisions-under-uncertainty-07"
+      },
+      {
+        "id": "this-week",
+        "type": "action",
+        "duration": 11,
+        "title": "Make the call this week",
+        "text": "Pick the decision you keep circling. Ask if you can undo it, set a deadline, decide, and put a review date in your calendar.",
+        "cardRef": "decisions-under-uncertainty-08"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 11,
+        "items": [
+          "Judge decisions by the thinking, not the result.",
+          "Move fast if you can undo it; slow down if you can't.",
+          "Decide, then commit until the review date."
+        ],
+        "cardRef": "decisions-under-uncertainty-09"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "decisions-under-uncertainty-01",

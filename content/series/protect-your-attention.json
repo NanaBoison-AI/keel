@@ -8,9 +8,174 @@
   "publicDomain": false,
   "summary": "Your attention is the one thing you can't earn back. Here is how to see where it goes and arrange your life to protect it.",
   "estMinutes": 7,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-06",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "Mentor",
+        "title": "Your attention is your life",
+        "subtitle": "See where your attention goes, and arrange your life to protect it.",
+        "cardRef": "protect-your-attention-01"
+      },
+      {
+        "id": "whatever",
+        "type": "statement",
+        "duration": 9,
+        "text": "Years from now, your life will turn out to have been whatever you paid attention to.",
+        "emphasis": "whatever you paid attention to",
+        "cardRef": "protect-your-attention-01"
+      },
+      {
+        "id": "currency",
+        "type": "compare",
+        "duration": 12,
+        "title": "Why we say \"pay attention\"",
+        "left": {
+          "label": "Money",
+          "points": [
+            "Can be earned back",
+            "Can be saved for later"
+          ]
+        },
+        "right": {
+          "label": "Attention",
+          "points": [
+            "Spent every hour, like it or not",
+            "No saving it, no winning it back"
+          ]
+        },
+        "cardRef": "protect-your-attention-02"
+      },
+      {
+        "id": "choose",
+        "type": "statement",
+        "duration": 8,
+        "text": "The question isn't \"was this useful?\" It's \"did I choose this?\"",
+        "emphasis": "did I choose this?",
+        "cardRef": "protect-your-attention-02"
+      },
+      {
+        "id": "feed-drain",
+        "type": "compare",
+        "duration": 13,
+        "title": "The test: how do you feel when you stop?",
+        "left": {
+          "label": "Feeds you",
+          "points": [
+            "A good conversation, a walk",
+            "A book, making something",
+            "Calmer and clearer after"
+          ]
+        },
+        "right": {
+          "label": "Drains you",
+          "points": [
+            "More restless than before",
+            "Slightly worse, and want more"
+          ]
+        },
+        "cardRef": "protect-your-attention-03"
+      },
+      {
+        "id": "designed",
+        "type": "statement",
+        "duration": 9,
+        "text": "Struggling to stop isn't simply weakness. Many feeds are designed to be hard to stop.",
+        "emphasis": "designed to be hard to stop",
+        "cardRef": "protect-your-attention-03"
+      },
+      {
+        "id": "glance",
+        "type": "cycle",
+        "duration": 12,
+        "title": "The real cost of a quick glance",
+        "steps": [
+          "Deep in a task",
+          "Glance at a message",
+          "Mind stays on what you saw",
+          "Slowly find your way back"
+        ],
+        "cardRef": "protect-your-attention-04"
+      },
+      {
+        "id": "restarting",
+        "type": "statement",
+        "duration": 7,
+        "text": "You weren't idle. You were restarting, over and over.",
+        "emphasis": "restarting, over and over",
+        "cardRef": "protect-your-attention-04"
+      },
+      {
+        "id": "cold-house",
+        "type": "compare",
+        "duration": 12,
+        "title": "A parable: the man with the cold house",
+        "left": {
+          "label": "Bigger heaters",
+          "points": [
+            "Bought every winter",
+            "Still cold",
+            "That's willpower"
+          ]
+        },
+        "right": {
+          "label": "Closed windows",
+          "points": [
+            "A friend shut them",
+            "Far less heat needed",
+            "That's your surroundings"
+          ]
+        },
+        "cardRef": "protect-your-attention-05"
+      },
+      {
+        "id": "windows",
+        "type": "list",
+        "duration": 13,
+        "title": "Close the windows",
+        "items": [
+          "Distance: phone in another room",
+          "Friction: draining apps off the home screen",
+          "Defaults: alerts only from real people",
+          "Replacements: a book where the phone sits"
+        ],
+        "cardRef": "protect-your-attention-06"
+      },
+      {
+        "id": "being-there",
+        "type": "statement",
+        "duration": 9,
+        "text": "Your children can tell the difference between you being in the room and you being there.",
+        "emphasis": "you being there",
+        "cardRef": "protect-your-attention-07"
+      },
+      {
+        "id": "one-window",
+        "type": "action",
+        "duration": 11,
+        "title": "Close one window",
+        "text": "For three days, ask: better or worse when I stop? Then make one change, and keep the phone away at one daily moment.",
+        "cardRef": "protect-your-attention-08"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 11,
+        "items": [
+          "Attention is spent, not saved, so choose where it goes.",
+          "Notice what feeds you and what drains you.",
+          "Change the setup, and give your fullest attention to people you love."
+        ],
+        "cardRef": "protect-your-attention-09"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "protect-your-attention-01",

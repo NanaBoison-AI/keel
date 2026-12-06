@@ -8,9 +8,170 @@
   "publicDomain": false,
   "summary": "Learning is a skill in itself. Here is how to get good at it, so every other skill comes faster.",
   "estMinutes": 7,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-14",
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-12-06",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "Mentor",
+        "title": "How to learn anything",
+        "subtitle": "Learning is a skill in itself, and it makes every other skill come faster.",
+        "cardRef": "learn-anything-01"
+      },
+      {
+        "id": "expensive-habit",
+        "type": "statement",
+        "duration": 9,
+        "text": "A lot of men stop learning on purpose the day they leave school. That's the most expensive habit you can have.",
+        "emphasis": "the most expensive habit",
+        "cardRef": "learn-anything-01"
+      },
+      {
+        "id": "reread-recall",
+        "type": "compare",
+        "duration": 13,
+        "title": "Feeling like studying vs. studying",
+        "left": {
+          "label": "Rereading",
+          "points": [
+            "The page starts to look familiar",
+            "Familiar feels like knowing",
+            "It isn't"
+          ]
+        },
+        "right": {
+          "label": "Recalling",
+          "points": [
+            "Close the book, say it back",
+            "Struggle a little, then check",
+            "The gaps show what to review"
+          ]
+        },
+        "cardRef": "learn-anything-02"
+      },
+      {
+        "id": "spacing",
+        "type": "timeline",
+        "duration": 12,
+        "title": "Come back just as it starts to slip",
+        "events": [
+          {
+            "when": "Today",
+            "what": "Learn it"
+          },
+          {
+            "when": "Next day",
+            "what": "Recall it"
+          },
+          {
+            "when": "A few days later",
+            "what": "Recall it again"
+          },
+          {
+            "when": "A couple of weeks on",
+            "what": "Once more, and the gap keeps growing"
+          }
+        ],
+        "cardRef": "learn-anything-03"
+      },
+      {
+        "id": "same-hours",
+        "type": "statement",
+        "duration": 8,
+        "text": "Spacing costs no extra hours. It just spreads the same hours out.",
+        "emphasis": "spreads the same hours out",
+        "cardRef": "learn-anything-03"
+      },
+      {
+        "id": "ten-years",
+        "type": "statement",
+        "duration": 8,
+        "text": "Ten years of doing something can be one year repeated ten times.",
+        "emphasis": "one year repeated ten times",
+        "cardRef": "learn-anything-04"
+      },
+      {
+        "id": "three-questions",
+        "type": "list",
+        "duration": 12,
+        "title": "Turn practice into the useful kind",
+        "items": [
+          "What exactly am I bad at?",
+          "How will I know if I'm improving?",
+          "Is this hard right now?"
+        ],
+        "cardRef": "learn-anything-04"
+      },
+      {
+        "id": "guitar",
+        "type": "compare",
+        "duration": 13,
+        "title": "Imagine: same guitar, one year later",
+        "left": {
+          "label": "First man",
+          "points": [
+            "An hour every evening",
+            "Plays the songs he knows",
+            "Three times the hours"
+          ]
+        },
+        "right": {
+          "label": "Second man",
+          "points": [
+            "Twenty minutes",
+            "Drills the chord he fumbles",
+            "Actually got better"
+          ]
+        },
+        "cardRef": "learn-anything-05"
+      },
+      {
+        "id": "entry-fee",
+        "type": "statement",
+        "duration": 9,
+        "text": "There's no way to be good at something without first being bad at it in public. That's the entry fee.",
+        "emphasis": "the entry fee",
+        "cardRef": "learn-anything-06"
+      },
+      {
+        "id": "explain",
+        "type": "flow",
+        "duration": 12,
+        "title": "Explain it to find the gaps",
+        "steps": [
+          "Explain it in plain words",
+          "Hit the \"it just sort of…\" moment",
+          "Go back and learn that step",
+          "Then check it with your hands"
+        ],
+        "cardRef": "learn-anything-07"
+      },
+      {
+        "id": "try-tonight",
+        "type": "action",
+        "duration": 10,
+        "title": "Start tonight",
+        "text": "Pick one thing to know by spring. Spend 20 minutes on it, close everything, write what you remember, then check.",
+        "cardRef": "learn-anything-08"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 11,
+        "items": [
+          "Recall, don't reread, and come back as it fades.",
+          "Practise at the edge, with honest feedback.",
+          "Be bad first, and explain what you learn."
+        ],
+        "cardRef": "learn-anything-09"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "learn-anything-01",
