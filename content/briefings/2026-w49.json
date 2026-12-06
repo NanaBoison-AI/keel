@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-w49",
+  "type": "briefing",
+  "title": "The Week: 30 November–6 December 2026",
+  "pillar": "world",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "US hiring stalls days before a Fed decision, AI stocks slide, Nvidia misses a filing deadline, and tankers burn near Hormuz.",
+  "estMinutes": 16,
+  "version": 1,
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "expiresAt": "2026-12-27",
+  "sources": [
+    { "title": "AP via Yahoo Finance — How major US stock indexes fared Friday 12/4/2026", "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html" },
+    { "title": "Yahoo Finance — Stock market today, 4 December 2026", "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html" },
+    { "title": "Bloomberg via Yahoo Finance — OpenAI is falling behind internal revenue target, WSJ says", "url": "https://finance.yahoo.com/technology/ai/articles/openai-falling-behind-internal-revenue-041201719.html" },
+    { "title": "Forbes — AI stocks slide after report of OpenAI's revenue woes", "url": "https://www.forbes.com/sites/siladityaray/2026/12/04/ai-stocks-slide-and-nasdaq-futures-fall-after-report-of-openais-revenue-woes/" },
+    { "title": "Stock Analysis — Nvidia delays its 10-Q and reports material weaknesses", "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses/" },
+    { "title": "The National — Nvidia misses SEC filing deadline", "url": "https://thenationalnews.com/future/technology/2026/12/04/nvidia-misses-10q-deadline-sec" },
+    { "title": "CBS News — Jensen Huang faces questions from senators", "url": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/" },
+    { "title": "Fox Business — Huang believes computers with Nvidia chips are being smuggled into China", "url": "https://www.foxbusiness.com/politics/huang-believes-computers-nvidia-chips-being-smuggled-china" },
+    { "title": "US Bureau of Labor Statistics — The Employment Situation, November 2026", "url": "https://www.bls.gov/news.release/empsit.nr0.htm" },
+    { "title": "Il Sole 24 Ore — Markets: a week of central bank decisions", "url": "https://en.ilsole24ore.com/art/markets-this-week-central-banks-wednesday-9-fed-decision-AJlk2jdC" },
+    { "title": "Admirals — Fed meeting preview, 8–9 December 2026", "url": "https://admiralmarkets.com/analytics/traders-blog/fed-rate-decision-december-2026-preview" },
+    { "title": "Reuters via The Irish Times — Euro zone inflation eases but December rate hike still likely", "url": "https://www.irishtimes.com/business/2026/12/01/euro-zone-inflation-eases-but-december-rate-hike-still-likely/" },
+    { "title": "National Bureau of Statistics of China — Purchasing Managers' Index for November 2026", "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html" },
+    { "title": "Daily Sabah — China's factory activity contracts for 2nd month", "url": "https://www.dailysabah.com/business/economy/chinas-factory-activity-contracts-for-2nd-month-on-sluggish-demand" },
+    { "title": "Reuters via CNBC Africa — Ghana inflation slows slightly in November", "url": "https://www.cnbcafrica.com/2026/ghana-inflation-slows-slightly-in-november-staying-below-central-bank-target" },
+    { "title": "Citi Newsroom — Ghana's inflation eases to 5.4% in November", "url": "https://www.citinewsroom.com/2026/12/ghanas-inflation-eases-to-5-4-in-november-as-rent-transport-costs-remain-high/" },
+    { "title": "3News — Iran says three tankers hit mines in Hormuz as oil prices fall", "url": "https://3news.com/news/world/iran-hormuz-tanker-mines-oil-falls" },
+    { "title": "Political.org — Oil edges higher after sharp drop", "url": "https://political.org/2026/12/03/oil-edges-higher-after-sharp-drop-as-hormuz-tanker-attacks-collide-with-supply-glut-fears/" },
+    { "title": "Al Jazeera — What brought down the US F-16 over Hormuz?", "url": "https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire" },
+    { "title": "Wikipedia — Operation Earnest Will", "url": "https://en.wikipedia.org/wiki/Operation_Earnest_Will" },
+    { "title": "Wikipedia — Bridgeton incident", "url": "https://en.wikipedia.org/wiki/Bridgeton_incident" },
+    { "title": "The FINANCIAL — OPEC+ leaves 2027 quotas unpublished", "url": "https://finchannel.com/opec-leaves-2027-quotas-unpublished-as-capacity-talks-continue/143342/world-2/2026/11/" },
+    { "title": "Reuters via Yahoo News — Kremlin wants Europeans to clarify their position on Ukraine talks", "url": "https://www.yahoo.com/news/politics/articles/kremlin-says-wants-europeans-clarify-130455006.html" },
+    { "title": "Al Jazeera — Eight civilians killed after fighters take hostages at Pakistan mine", "url": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine" },
+    { "title": "Al Jazeera — Can Pakistan protect its mines?", "url": "https://www.aljazeera.com/news-analysis/2026/12/5/reko-diq-attack-can-pakistan-protect-its-biggest-mining-bet" },
+    { "title": "AP via KSAT — Barrow secures third term in Gambia's election", "url": "https://www.ksat.com/news/world/2026/12/06/president-adama-barrow-secures-controversial-third-term-in-gambias-election/" },
+    { "title": "USA Today Network via Yahoo News — Government shutdown 2026 latest updates", "url": "https://www.yahoo.com/news/politics/articles/government-shutdown-2026-latest-updates-181031414.html" }
+  ],
+  "cards": [
+    {
+      "id": "2026-w49-01",
+      "pillar": "world",
+      "format": "hook",
+      "hook": "The week in 60 seconds: hiring stalled, AI stocks stumbled, and the Fed is up next.",
+      "body": "- **US employers cut 6,000 jobs** in November. Around 90,000 new ones had been expected.\n- **AI stocks slid on Friday** after a report that OpenAI's revenue has stopped growing.\n- **Nvidia missed a filing deadline** and admitted weaknesses in its financial controls.\n- **More tankers were reported on fire** near the Strait of Hormuz, and a US F-16 went down.\n- **Militants attacked a huge mining project** in Pakistan, killing eight civilians and a soldier.",
+      "source": { "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html" },
+      "mixable": false
+    },
+    {
+      "id": "2026-w49-02",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "The S&P 500 ended the week 0.42 points from where it started. It was not a calm week.",
+      "body": "Gains earlier in the week vanished on Friday, when the S&P 500 fell 1.5% to 7,297.07. The Dow lost 0.8% and the Nasdaq 2.4%, according to AP. Nvidia was the heaviest weight on the market.\n\nOver the whole week the S&P 500 and the Dow barely moved, and the Nasdaq rose 0.2%. For the year, the S&P 500 is up 6.6%.",
+      "deeper": "Smaller companies held up better: the Russell 2000 slipped only 0.2% on Friday and is up 11.7% for 2026. Friday's damage was concentrated in technology, while healthcare, property and consumer staples shares attracted buyers, Yahoo Finance reported.\n\nBitcoin also fell below $50,000 for the first time in two years.",
+      "source": { "ref": "Market close, 4 Dec 2026", "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html" }
+    },
+    {
+      "id": "2026-w49-03",
+      "pillar": "world",
+      "format": "story",
+      "hook": "One report about one private company sent stocks falling from Seoul to New York.",
+      "body": "The Wall Street Journal reported that OpenAI ended November with about $50 billion in annualized revenue, roughly the same as two months earlier and about 20% below its internal target. OpenAI declined to comment.\n\nInvestors sold anything tied to AI spending. South Korea's Kospi fell about 5% and Japan's SoftBank ended Friday down 7%.",
+      "deeper": "Why it matters: chipmakers and data-centre firms are valued on the belief that AI companies will keep buying enormous amounts of computing power. If revenue stalls, people ask who pays the bill.\n\nThe report rests on unnamed sources, and two flat months are not a trend. The Journal linked much of the slowdown to a sluggish start for OpenAI's GPT-6.2 model. Bloomberg says OpenAI is trying to raise $20 billion at a $1.25 trillion valuation, after earlier seeking more.\n\nA disclosure: these briefings are written by Claude, which is made by Anthropic, an OpenAI competitor.",
+      "source": { "ref": "Bloomberg, citing the WSJ, 4 Dec 2026", "url": "https://finance.yahoo.com/technology/ai/articles/openai-falling-behind-internal-revenue-041201719.html" }
+    },
+    {
+      "id": "2026-w49-04",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "Nvidia told regulators its quarterly report will be late, and why.",
+      "body": "On Friday Nvidia said it could not file its quarterly report on time and had found \"material weaknesses\" in its financial controls. That means gaps where a major error might not be caught.\n\nThe company says the weaknesses have not caused errors in its published accounts. It tied the delay to the board's investigation of chief executive Jensen Huang, and aims to file by Wednesday 9 December. Its shares had already fallen 7.8% that day.",
+      "deeper": "In its notice Nvidia said senior management had not reported certain personal relationships as its conflict-of-interest policy requires, and had \"failed to set an appropriate tone at the top\", according to Stock Analysis.\n\nNvidia also said last year's finding that its controls were effective should no longer be relied on, and that it is reviewing some shipments of controlled products in Taiwan.",
+      "source": { "ref": "Nvidia late-filing notice, 4 Dec 2026", "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses/" }
+    },
+    {
+      "id": "2026-w49-05",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Are Nvidia's chips reaching China? Its boss told senators that some probably are.",
+      "body": "Jensen Huang testified in public on Thursday before the Senate Banking Committee. Asked about smuggling, he said: \"Regretfully, I do believe that computers are being smuggled with our chips in it.\"\n\nHe maintained that he does not believe Megaspeed, the Singapore firm at the centre of the affair, diverted chips to China. Senators from both parties pressed him hard. Megaspeed and Nvidia deny wrongdoing.",
+      "deeper": "Advanced AI chips are subject to US export controls, which is why their route matters. Huang blamed a complex supply chain and, according to CBS, agreed to provide an accounting of sales to certain countries.\n\nThe committee also approved a subpoena for Commerce Secretary Howard Lutnick, to be used if he does not appear on 17 December. Lutnick said he will.",
+      "source": { "ref": "Senate Banking Committee, 3 Dec 2026", "url": "https://www.foxbusiness.com/politics/huang-believes-computers-nvidia-chips-being-smuggled-china" }
+    },
+    {
+      "id": "2026-w49-06",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "America's job machine didn't just slow in November. It stopped.",
+      "body": "US payrolls fell by 6,000, which the Bureau of Labor Statistics calls essentially unchanged. The average over the previous 12 months was a gain of 67,000. September was revised down to just 3,000 and October to 144,000.\n\nYet unemployment was 4.0%, down from 4.5% a year earlier. Hiring is weak, but joblessness isn't rising.",
+      "deeper": "Health care added 17,000 jobs and manufacturing 13,000. Couriers and messengers lost 22,000.\n\nAverage hourly pay rose 0.2% in the month and 3.0% over the year, to $38.10. Monthly job figures are estimates and are often revised, as September's was this time.",
+      "source": { "ref": "BLS Employment Situation, 4 Dec 2026", "url": "https://www.bls.gov/news.release/empsit.nr0.htm" }
+    },
+    {
+      "id": "2026-w49-07",
+      "pillar": "world",
+      "format": "idea",
+      "hook": "When hiring stalls, central banks usually cut rates. The Fed is expected to do the opposite.",
+      "body": "The Fed has two jobs: keep prices stable and keep people employed. Right now they pull in different directions. Hiring has stalled, which argues for lower rates. But inflation, at 3.8% in October on the Fed's preferred measure, is well above its 2% target, which argues for higher ones.\n\nAnalysts almost unanimously expect a quarter-point rise on Wednesday, to 4.00–4.25%.",
+      "deeper": "The Fed raised rates in September for the first time in three years, then held in October on a 10–2 vote, with the two dissenters wanting a rise.\n\nSome officials had floated a bigger half-point move. Yahoo Finance reported that Friday's jobs figures took that off the table.",
+      "source": { "ref": "Fed preview, 6 Dec 2026", "url": "https://en.ilsole24ore.com/art/markets-this-week-central-banks-wednesday-9-fed-decision-AJlk2jdC" }
+    },
+    {
+      "id": "2026-w49-08",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "Good news on prices in Europe: inflation fell further than economists expected.",
+      "body": "Eurozone inflation eased to 3.7% in November from 4% in October. Economists polled by Reuters had expected 3.9%. Core inflation slipped to 2.1%.\n\nMorningstar's Michael Field said: \"Today's numbers take the heat off the ECB.\" Even so, the European Central Bank is still expected to raise rates on 17 December, its third increase this year.",
+      "deeper": "Core inflation strips out the most volatile prices, and it is what central bankers watch for signs that an energy shock is spreading. At 2.1% it is close to normal, so most of Europe's inflation problem is still in those volatile prices.\n\nThe ECB expects core inflation to peak at 2.8% next summer.",
+      "source": { "ref": "Eurostat flash estimate, 1 Dec 2026", "url": "https://www.irishtimes.com/business/2026/12/01/euro-zone-inflation-eases-but-december-rate-hike-still-likely/" }
+    },
+    {
+      "id": "2026-w49-09",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "China's factories are making more. The orders aren't growing to match.",
+      "body": "China's official manufacturing index edged up to 49.4 in November from 49.3. Anything below 50 signals contraction, so this is a second month of shrinking.\n\nThe details tell the story: production returned to growth at 50.5, but new orders stayed stuck at 49.4. Services slipped too, to 49.7.",
+      "deeper": "High-tech manufacturing is the bright spot, at 50.9. China's statistics bureau says that sector has now expanded for 22 months in a row.\n\nThe index comes from a survey of purchasing managers, so it shows direction rather than the size of the change.",
+      "source": { "ref": "NBS PMI release, Nov 2026", "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html" }
+    },
+    {
+      "id": "2026-w49-10",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "While rich countries raise rates, Ghana just cut its own. Its inflation is below target.",
+      "body": "Ghana's inflation eased to 5.4% in November from 5.5%. That is under the central bank's target of 8%, give or take two points. The bank lowered its policy rate to 11% in November, from 14%.\n\nThe pressure is in services, where prices rose 11.6%. Rent and public transport fares contributed most, while food inflation was just 2.6%.",
+      "deeper": "Where you live matters. Citi Newsroom reports that inflation ranged from 10.0% in the Ashanti Region to minus 1.4% in the Western Region.\n\nThe national rate has crept up from a low of 3.2% in March. Reuters describes the rate cut as a realignment, because market rates had already fallen below 14%.",
+      "source": { "ref": "Ghana Statistical Service, 2 Dec 2026", "url": "https://www.cnbcafrica.com/2026/ghana-inflation-slows-slightly-in-november-staying-below-central-bank-target" }
+    },
+    {
+      "id": "2026-w49-11",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Tankers were reported on fire near Hormuz all week. By Friday, oil was falling anyway.",
+      "body": "Iran's Revolutionary Guards said mines set three more tankers on fire on Thursday night. Reuters could not verify the claim.\n\nBrent crude had jumped $4.35 to $94.79 on Tuesday, after earlier reports of tankers hit. But it fell to $92.94 on Thursday, and early on Friday it was near $92. US crude stocks rose for a fourth week, and the International Energy Agency sees the market moving into oversupply.",
+      "deeper": "Two forces are pulling on the price. Attacks threaten supply, but oil keeps flowing: tracking firm Vortexa found Gulf loadings above 80% of pre-war levels in November.\n\nThe human cost is real. Abu Dhabi's ADNOC said one crew member was missing and 11 were hurt in an attack on its vessel on Tuesday.\n\nIn Ghana, where 3News is based, Star Oil cut petrol to GH¢12.99 a litre for the first half of December.",
+      "source": { "ref": "3News, 4 Dec 2026", "url": "https://3news.com/news/world/iran-hormuz-tanker-mines-oil-falls" }
+    },
+    {
+      "id": "2026-w49-12",
+      "pillar": "world",
+      "format": "story",
+      "hook": "A US F-16 went down near Hormuz. Two days later, nobody has officially said why.",
+      "body": "The pilot ejected off Oman on Friday, was rescued and is in good condition, US Central Command said. The cause is under investigation.\n\nAccounts conflict. Early US reports pointed to an Iranian missile; later ones, citing people familiar with the review, pointed to friendly fire. An Iranian agency first claimed a shootdown, then withdrew it. Iran's military now says another US F-16 hit it, without offering evidence.",
+      "deeper": "An uncrewed boat moved the pilot to safer water before helicopters picked him up, Al Jazeera reports.\n\nFriendly fire has happened in this war before: in March, Kuwaiti air defences mistakenly shot down three US F-15s, according to Central Command. All six crew members ejected.",
+      "source": { "ref": "Al Jazeera, 6 Dec 2026", "url": "https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire" }
+    },
+    {
+      "id": "2026-w49-13",
+      "pillar": "world",
+      "format": "story",
+      "hook": "The US Navy has escorted Gulf tankers before. On the very first trip, one hit a mine.",
+      "body": "During the Iran–Iraq war, Kuwait asked for protection, and the US re-registered Kuwaiti tankers under its own flag. The escorts were called Operation Earnest Will.\n\nOn 24 July 1987, on the first convoy, the supertanker *Bridgeton* struck a mine. Nobody was hurt and the ship reached Kuwait. But the US had no minesweepers in the Gulf, and the escorts paused until some arrived.",
+      "deeper": "After the blast, the warships lined up behind the damaged tanker they were meant to protect. American officials were convinced Iran laid the mine, though the Bridgeton article notes there was no authenticated evidence at the time.\n\nThe mission ran until September 1988, after the war's ceasefire. The lesson still applies: a mine is a small weapon that can hold up a powerful navy.",
+      "source": { "ref": "History: the 1987–88 tanker escorts", "url": "https://en.wikipedia.org/wiki/Operation_Earnest_Will" }
+    },
+    {
+      "id": "2026-w49-14",
+      "pillar": "world",
+      "format": "idea",
+      "hook": "How much oil could each country pump if it tried? OPEC+ can't agree on the answer.",
+      "body": "OPEC+ ministers met on 29 November and published no production quotas for 2027. They plan to set them on 6 June, or earlier if the market allows.\n\nThe snag is a new study of how much each member can really produce, which will shape future quotas. Reuters reports that Iraq disputes an estimate of 4.9 million barrels a day, and Kazakhstan wants a higher figure too.",
+      "deeper": "The stakes are simple: a higher rated capacity can mean a bigger quota, and a bigger quota means more oil a country may sell.\n\nDelegates told Reuters that current targets will stay in place for the first quarter of 2027, though the official statement did not list them.",
+      "source": { "ref": "OPEC+ meeting, 29 Nov 2026", "url": "https://finchannel.com/opec-leaves-2027-quotas-unpublished-as-capacity-talks-continue/143342/world-2/2026/11/" }
+    },
+    {
+      "id": "2026-w49-15",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Europe says it's ready to sit down with Russia. Moscow asks: who exactly, and to say what?",
+      "body": "On Friday the EU, NATO, Ukraine and five European powers called for talks between envoys from Ukraine, Russia, Europe and the US, and urged Russia to agree a date.\n\nOn Saturday the Kremlin said Europeans must first clarify their position. Spokesman Dmitry Peskov said that continuing multilateral talks \"may be completely pointless\". No date is set.",
+      "deeper": "US envoy Steve Witkoff has said Russia agreed, after November's three-way talks, to include Europeans in future rounds.\n\nTensions rose over a purported transcript of a call between the British and French leaders. London and Paris called it a crude forgery; Russia summoned both ambassadors on Friday.",
+      "source": { "ref": "Reuters, 5 Dec 2026", "url": "https://www.yahoo.com/news/politics/articles/kremlin-says-wants-europeans-clarify-130455006.html" }
+    },
+    {
+      "id": "2026-w49-16",
+      "pillar": "world",
+      "format": "story",
+      "hook": "Pakistan's biggest mining bet came under attack before it has produced any copper.",
+      "body": "Gunmen stormed a camp at the Reko Diq copper and gold project in Balochistan late on Friday and took hostages. Eight civilians, three of them foreigners, and a soldier were killed. The government said its operation ended on Saturday night with all seven attackers dead.\n\nThe separatist Balochistan Liberation Front claimed responsibility. Barrick, which owns half the project, suspended operations there.",
+      "deeper": "Reko Diq is expected to cost about $9 billion, and Islamabad counts on it as a major source of export earnings. The rest is owned by Pakistani state companies and the Balochistan government.\n\nOfficials said more than 950 people were rescued. The provincial chief minister blamed India without offering evidence; New Delhi denies such accusations. Conflict monitor ACLED has recorded more than 50 attacks on the province's minerals sector since January.",
+      "source": { "ref": "Al Jazeera, 5 Dec 2026", "url": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine" }
+    },
+    {
+      "id": "2026-w49-17",
+      "pillar": "world",
+      "format": "fact",
+      "hook": "In The Gambia, 39% of the vote was enough for a third term.",
+      "body": "President Adama Barrow won Saturday's election with about 39%, the electoral commission announced on Sunday. Ousainou Darboe of the United Democratic Party came second with about 34%.\n\nBarrow was criticised for running again after pledging a two-term limit. Reforms to set one failed in parliament in 2020 and 2025, and he blames the opposition for blocking them.",
+      "source": { "ref": "AP, 6 Dec 2026", "url": "https://www.ksat.com/news/world/2026/12/06/president-adama-barrow-secures-controversial-third-term-in-gambias-election/" }
+    },
+    {
+      "id": "2026-w49-18",
+      "pillar": "world",
+      "format": "idea",
+      "hook": "US government funding runs out on Friday. Part of the argument is about Iran.",
+      "body": "Federal funding expires on 11 December. Without a deal, a shutdown could begin the next day.\n\nRepublicans want more money for the Pentagon. Democrats want limits on spending for offensive operations against Iran without approval from Congress. Lawmakers are discussing a stopgap into February or March, but as of Wednesday no vote was scheduled.",
+      "source": { "ref": "USA Today Network, 2 Dec 2026", "url": "https://www.yahoo.com/news/politics/articles/government-shutdown-2026-latest-updates-181031414.html" }
+    },
+    {
+      "id": "2026-w49-19",
+      "pillar": "money",
+      "format": "idea",
+      "hook": "A 3% raise sounds fine, until you check what happened to prices.",
+      "body": "US pay rose 3.0% in the year to November. Prices rose 3.8% in the year to October, on the Fed's preferred measure. On those figures, the average pay packet grew but bought less.\n\nThe same sum works anywhere: your raise minus your inflation. Your own inflation may differ from the headline. In Ghana the overall rate is 5.4%, but services are up 11.6%, so a renter feels it more. This is context, not advice.",
+      "deeper": "To try it, take one regular bill, such as rent, fares or food, and compare it with a year ago. Then compare your pay over the same period.\n\nBorrowers have a second number to watch: rates. The Fed and the ECB are both expected to raise theirs this month, and the US 10-year yield, which influences many long-term loans, was about 5% on Friday.",
+      "source": { "ref": "BLS pay data, Nov 2026", "url": "https://www.bls.gov/news.release/empsit.nr0.htm" }
+    },
+    {
+      "id": "2026-w49-20",
+      "pillar": "world",
+      "format": "recap",
+      "hook": "Three dates to watch in the week ahead.",
+      "body": "1. **Wednesday: the Fed and Nvidia.** The Fed announces its rate decision, and Nvidia aims to file its delayed report the same day.\n2. **Thursday: US inflation.** November's figure is out a day after the Fed decides. Forecasters expect 3.7%.\n3. **Friday: the US funding deadline.** Without a deal in Congress, parts of the government could shut down.",
+      "source": { "url": "https://en.ilsole24ore.com/art/markets-this-week-central-banks-wednesday-9-fed-decision-AJlk2jdC" },
+      "mixable": false
+    }
+  ],
+  "watch": {
+    "version": 1,
+    "scenes": [
+      { "id": "s01", "type": "title", "duration": 5, "kicker": "30 November–6 December 2026", "title": "Hiring stalls, AI stumbles", "subtitle": "The week's big stories in under three minutes", "cardRef": "2026-w49-01" },
+      { "id": "s02", "type": "chart", "kind": "bar", "duration": 10, "title": "US jobs added or lost each month", "unit": "thousands", "points": [ { "label": "Sep", "value": 3 }, { "label": "Oct", "value": 144 }, { "label": "Nov", "value": -6 } ], "sourceNote": "US Bureau of Labor Statistics, 4 Dec 2026", "cardRef": "2026-w49-06" },
+      { "id": "s03", "type": "compare", "duration": 11, "title": "The Fed's two jobs now clash", "left": { "label": "Jobs", "points": ["Hiring has stalled", "Argues for lower rates"] }, "right": { "label": "Prices", "points": ["Inflation 3.8%, target 2%", "Argues for higher rates"] }, "cardRef": "2026-w49-07" },
+      { "id": "s04", "type": "number", "duration": 8, "value": "$50 billion", "label": "OpenAI's reported annualized revenue", "context": "Flat for two months and about 20% below target, per the Wall Street Journal", "cardRef": "2026-w49-03" },
+      { "id": "s05", "type": "flow", "duration": 10, "title": "Why one report hit so many stocks", "steps": ["AI revenue stalls", "Who pays for all the computing?", "AI-linked shares sell off"], "cardRef": "2026-w49-03" },
+      { "id": "s06", "type": "timeline", "duration": 12, "title": "Nvidia's difficult days", "events": [ { "when": "Thu 3 Dec", "what": "Huang tells senators he believes chips are being smuggled" }, { "when": "Fri 4 Dec", "what": "Shares fall 7.8%; quarterly report delayed" }, { "when": "Wed 9 Dec", "what": "Nvidia aims to file by this date" } ], "cardRef": "2026-w49-04" },
+      { "id": "s07", "type": "chart", "kind": "bar", "duration": 9, "title": "Eurozone inflation cooled", "unit": "%", "points": [ { "label": "October", "value": 4 }, { "label": "Forecast Nov", "value": 3.9 }, { "label": "Actual Nov", "value": 3.7 } ], "sourceNote": "Eurostat and Reuters poll, via The Irish Times, 1 Dec 2026", "cardRef": "2026-w49-08" },
+      { "id": "s08", "type": "compare", "duration": 10, "title": "China's factories, November", "left": { "label": "Production: 50.5", "points": ["Growing again"] }, "right": { "label": "New orders: 49.4", "points": ["Still shrinking (below 50)"] }, "cardRef": "2026-w49-09" },
+      { "id": "s09", "type": "number", "duration": 8, "value": "5.4%", "label": "Ghana's inflation in November", "context": "Below target overall, but services prices rose 11.6%", "cardRef": "2026-w49-10" },
+      { "id": "s10", "type": "compare", "duration": 11, "title": "What's moving the oil price", "left": { "label": "Pushing it up", "points": ["Tankers reported hit near Hormuz"] }, "right": { "label": "Pushing it down", "points": ["US crude stocks keep rising", "Oversupply expected"] }, "cardRef": "2026-w49-11" },
+      { "id": "s11", "type": "statement", "duration": 7, "text": "A US F-16 went down near Hormuz. The pilot is safe. The cause is still disputed.", "emphasis": "The pilot is safe.", "cardRef": "2026-w49-12" },
+      { "id": "s12", "type": "timeline", "duration": 11, "title": "It has happened before", "events": [ { "when": "July 1987", "what": "First US tanker convoy: the Bridgeton hits a mine" }, { "when": "Then", "what": "Escorts pause until minesweepers arrive" }, { "when": "September 1988", "what": "The escort mission ends" } ], "cardRef": "2026-w49-13" },
+      { "id": "s13", "type": "compare", "duration": 10, "title": "Ukraine talks: still no date", "left": { "label": "Europe and Ukraine", "points": ["Ready for four-way talks", "Russia should agree a date"] }, "right": { "label": "The Kremlin", "points": ["Europeans must first clarify their position"] }, "cardRef": "2026-w49-15" },
+      { "id": "s14", "type": "statement", "duration": 8, "text": "In Pakistan, an attack on the Reko Diq mining project killed eight civilians and a soldier.", "emphasis": "Reko Diq", "cardRef": "2026-w49-16" },
+      { "id": "s15", "type": "compare", "duration": 10, "title": "A raise that buys less", "left": { "label": "US pay", "points": ["Up 3.0% in a year"] }, "right": { "label": "US prices", "points": ["Up 3.8% in a year"] }, "cardRef": "2026-w49-19" },
+      { "id": "s16", "type": "recap", "duration": 10, "items": ["Wednesday: the Fed decides, and Nvidia aims to file", "Thursday: US inflation for November", "Friday: the US funding deadline"], "cardRef": "2026-w49-20" }
+    ]
+  }
+}
