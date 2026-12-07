@@ -8,9 +8,9 @@
   "publicDomain": false,
   "summary": "AI stocks drag Wall Street into a correction, Nvidia beats but slides, Anthropic lists, and the Fed and UK eye higher rates.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-22",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-07",
   "expiresAt": "2026-12-13",
   "sources": [
     {
@@ -62,6 +62,244 @@
       "url": "https://www.aljazeera.com/amp/news/2026/11/17/ukraine-holds-peace-talks-with-us-europe-as-conflict-escalates"
     }
   ],
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "s01",
+        "type": "title",
+        "duration": 6,
+        "kicker": "16–22 November 2026",
+        "title": "The AI trade cracked",
+        "subtitle": "Wall Street gave back nearly its whole year. The week in under three minutes.",
+        "cardRef": "2026-w47-01"
+      },
+      {
+        "id": "s02",
+        "type": "chart",
+        "duration": 10,
+        "kind": "bar",
+        "title": "How far US indexes fell in one week",
+        "unit": "%",
+        "points": [
+          {
+            "label": "Dow",
+            "value": -8
+          },
+          {
+            "label": "S&P 500",
+            "value": -8.6
+          },
+          {
+            "label": "Nasdaq",
+            "value": -10
+          }
+        ],
+        "sourceNote": "Investopedia via Yahoo Finance, 20 Nov 2026",
+        "cardRef": "2026-w47-03"
+      },
+      {
+        "id": "s03",
+        "type": "compare",
+        "duration": 11,
+        "title": "Two lines investors watch",
+        "left": {
+          "label": "Correction: down 10%",
+          "points": [
+            "The S&P 500 crossed it this week"
+          ]
+        },
+        "right": {
+          "label": "Bear market: down 20%",
+          "points": [
+            "The Nasdaq was down about 18%"
+          ]
+        },
+        "cardRef": "2026-w47-04"
+      },
+      {
+        "id": "s04",
+        "type": "number",
+        "duration": 8,
+        "value": "$115.8 billion",
+        "label": "Nvidia's quarterly revenue, up 103% in a year",
+        "context": "It beat forecasts, and the shares fell anyway",
+        "cardRef": "2026-w47-05"
+      },
+      {
+        "id": "s05",
+        "type": "timeline",
+        "duration": 12,
+        "title": "Nvidia without its chief",
+        "events": [
+          {
+            "when": "11 November",
+            "what": "Board accepts Jensen Huang's resignation; Colette Kress is interim CEO"
+          },
+          {
+            "when": "This week",
+            "what": "Results beat forecasts"
+          },
+          {
+            "when": "Fri 20 November",
+            "what": "Shares fall by more than 10%"
+          }
+        ],
+        "cardRef": "2026-w47-06"
+      },
+      {
+        "id": "s06",
+        "type": "chart",
+        "duration": 10,
+        "kind": "line",
+        "title": "Anthropic's first two days of trading",
+        "unit": "$",
+        "points": [
+          {
+            "label": "IPO price",
+            "value": 83
+          },
+          {
+            "label": "First trade",
+            "value": 111.5
+          },
+          {
+            "label": "Thu close",
+            "value": 97
+          },
+          {
+            "label": "Friday",
+            "value": 89
+          }
+        ],
+        "sourceNote": "Investopedia via Yahoo Finance, 20 Nov 2026; Thu close and Friday approximate",
+        "cardRef": "2026-w47-08"
+      },
+      {
+        "id": "s07",
+        "type": "compare",
+        "duration": 11,
+        "title": "The Fed: how fast should rates rise?",
+        "left": {
+          "label": "Christopher Waller",
+          "points": [
+            "Backs a half-point rise in December",
+            "Several more may be needed"
+          ]
+        },
+        "right": {
+          "label": "John Williams",
+          "points": [
+            "No call for dramatic action"
+          ]
+        },
+        "cardRef": "2026-w47-10"
+      },
+      {
+        "id": "s08",
+        "type": "number",
+        "duration": 8,
+        "value": "199.5p",
+        "label": "Average price of a litre of diesel in the UK",
+        "context": "A record. UK inflation reached 3.6%, the highest in a year",
+        "cardRef": "2026-w47-11"
+      },
+      {
+        "id": "s09",
+        "type": "flow",
+        "duration": 11,
+        "title": "Why UK rate-rise bets fell anyway",
+        "steps": [
+          "Inflation rose to 3.6%",
+          "The Bank of England had projected 3.7%",
+          "Odds of a December rise: 90% to about 80%"
+        ],
+        "cardRef": "2026-w47-12"
+      },
+      {
+        "id": "s10",
+        "type": "statement",
+        "duration": 7,
+        "text": "Japan's central bank says it will keep raising rates, and warns that a weak yen could push up prices.",
+        "emphasis": "keep raising rates",
+        "cardRef": "2026-w47-13"
+      },
+      {
+        "id": "s11",
+        "type": "compare",
+        "duration": 11,
+        "title": "Oil fell for a third straight week",
+        "left": {
+          "label": "Pulling it down",
+          "points": [
+            "Gulf supplies recovering"
+          ]
+        },
+        "right": {
+          "label": "The risk",
+          "points": [
+            "New US strikes on Iran"
+          ]
+        },
+        "cardRef": "2026-w47-14"
+      },
+      {
+        "id": "s12",
+        "type": "list",
+        "duration": 11,
+        "title": "Around the Gulf this week",
+        "items": [
+          "Iran said it struck US military assets in Kuwait and Bahrain",
+          "US forces again hit Iran's Qeshm Island",
+          "Yemen's Houthis targeted Riyadh's financial district"
+        ],
+        "cardRef": "2026-w47-15"
+      },
+      {
+        "id": "s13",
+        "type": "compare",
+        "duration": 11,
+        "title": "Ukraine: talks and strikes",
+        "left": {
+          "label": "Talks",
+          "points": [
+            "Online with the US and Europe",
+            "Berlin next, no date set"
+          ]
+        },
+        "right": {
+          "label": "Strikes",
+          "points": [
+            "Russia reports its biggest overnight drone attack since 2022"
+          ]
+        },
+        "cardRef": "2026-w47-16"
+      },
+      {
+        "id": "s14",
+        "type": "list",
+        "duration": 11,
+        "title": "What it means for your money",
+        "items": [
+          "Rate rises keep borrowing expensive",
+          "A week like this shows up in pensions and funds",
+          "Know your own time horizon before reacting"
+        ],
+        "cardRef": "2026-w47-17"
+      },
+      {
+        "id": "s15",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Can the market steady? The Nasdaq is nearing bear-market territory.",
+          "Does talk of a half-point Fed rise grow or fade?",
+          "A date for the Berlin talks, and whether Gulf oil keeps recovering."
+        ],
+        "cardRef": "2026-w47-18"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "2026-w47-01",

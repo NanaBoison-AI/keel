@@ -8,9 +8,188 @@
   "publicDomain": false,
   "summary": "Being wrong is unavoidable. Here is how to notice it sooner, update without losing face, and still hold your ground when it counts.",
   "estMinutes": 7,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-12-02",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-07",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 7,
+        "kicker": "Mentor",
+        "title": "Changing your mind",
+        "subtitle": "Everyone is wrong about some things. Do you have a way of finding yours?",
+        "cardRef": "changing-your-mind-01"
+      },
+      {
+        "id": "same-feeling",
+        "type": "statement",
+        "duration": 8,
+        "text": "From the inside, being wrong feels exactly like being right. Certainty is a mood, not evidence.",
+        "emphasis": "a mood, not evidence",
+        "cardRef": "changing-your-mind-02"
+      },
+      {
+        "id": "where-from",
+        "type": "compare",
+        "duration": 12,
+        "title": "Ask: where did I actually get this?",
+        "left": {
+          "label": "Solid ground",
+          "points": [
+            "Experience",
+            "Careful reading",
+            "Someone who really knew"
+          ]
+        },
+        "right": {
+          "label": "Borrowed",
+          "points": [
+            "A parent or a mate",
+            "A headline",
+            "The mood around you"
+          ]
+        },
+        "cardRef": "changing-your-mind-02"
+      },
+      {
+        "id": "identity",
+        "type": "compare",
+        "duration": 12,
+        "title": "When a belief becomes you",
+        "left": {
+          "label": "An opinion",
+          "points": [
+            "Can be revised over a coffee",
+            "Disagreement makes you curious"
+          ]
+        },
+        "right": {
+          "label": "An identity",
+          "points": [
+            "Gets defended to the death",
+            "Disagreement feels like an insult"
+          ]
+        },
+        "cardRef": "changing-your-mind-03"
+      },
+      {
+        "id": "loyal",
+        "type": "statement",
+        "duration": 8,
+        "text": "Be loyal to getting it right, not to any particular answer.",
+        "emphasis": "getting it right",
+        "cardRef": "changing-your-mind-03"
+      },
+      {
+        "id": "dial",
+        "type": "compare",
+        "duration": 12,
+        "title": "Not a switch. A dial.",
+        "left": {
+          "label": "Switch",
+          "points": [
+            "On or off",
+            "Changing feels huge",
+            "So you put it off"
+          ]
+        },
+        "right": {
+          "label": "Dial",
+          "points": [
+            "Very sure, fairly, not really",
+            "Turn it a notch at a time",
+            "Small, honest, often"
+          ]
+        },
+        "cardRef": "changing-your-mind-04"
+      },
+      {
+        "id": "navigator",
+        "type": "flow",
+        "duration": 13,
+        "title": "A parable: the navigator and his chart",
+        "steps": [
+          "The chart shows open water",
+          "The lookout calls out rocks",
+          "He argues: the chart has always been good",
+          "The rocks did not read the chart"
+        ],
+        "cardRef": "changing-your-mind-05"
+      },
+      {
+        "id": "coastline",
+        "type": "statement",
+        "duration": 8,
+        "text": "When the coastline disagrees with the chart, believe the coastline. Correct the chart later.",
+        "emphasis": "believe the coastline",
+        "cardRef": "changing-your-mind-05"
+      },
+      {
+        "id": "never-concede",
+        "type": "flow",
+        "duration": 12,
+        "title": "The price of always being right",
+        "steps": [
+          "You never concede",
+          "People stop bringing you bad news",
+          "Only agreement is left around you",
+          "It feels pleasant. You're badly informed."
+        ],
+        "cardRef": "changing-your-mind-06"
+      },
+      {
+        "id": "i-was-wrong",
+        "type": "statement",
+        "duration": 9,
+        "text": "\"I was wrong about that\" costs you a moment of pride and buys a great deal of trust.",
+        "emphasis": "I was wrong about that",
+        "cardRef": "changing-your-mind-06"
+      },
+      {
+        "id": "what-changed",
+        "type": "compare",
+        "duration": 12,
+        "title": "Before you move, ask: what changed?",
+        "left": {
+          "label": "A new fact or better argument",
+          "points": [
+            "Change your mind",
+            "Say so"
+          ]
+        },
+        "right": {
+          "label": "Only the pressure in the room",
+          "points": [
+            "Hold your ground",
+            "Stay polite"
+          ]
+        },
+        "cardRef": "changing-your-mind-07"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 10,
+        "title": "This week",
+        "text": "Pick an opinion you hold strongly. Write the best case against it. If any part lands, turn your dial down a notch.",
+        "cardRef": "changing-your-mind-08"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Certainty is a feeling, not proof. Know where your beliefs came from.",
+          "Hold beliefs, don't become them. Turn the dial in small steps.",
+          "Say \"I was wrong\" plainly. Move for evidence, not for pressure."
+        ],
+        "cardRef": "changing-your-mind-09"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "changing-your-mind-01",

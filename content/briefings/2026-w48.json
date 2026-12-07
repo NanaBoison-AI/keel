@@ -8,9 +8,9 @@
   "publicDomain": false,
   "summary": "Wall Street's best week in over a year, Jensen Huang returns to Nvidia, US inflation hits 3.8%, and new tariffs proposed.",
   "estMinutes": 14,
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-07",
   "expiresAt": "2026-12-20",
   "sources": [
     {
@@ -82,6 +82,260 @@
       "url": "https://www.anews.com.tr/world/2026/11/25/zelenskyy-says-ukraine-waiting-for-us-to-set-date-for-new-round-of-peace-talks-with-russia"
     }
   ],
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "s01",
+        "type": "title",
+        "duration": 6,
+        "kicker": "23–29 November 2026",
+        "title": "Wall Street bounces back",
+        "subtitle": "Stocks rebounded while inflation and tariffs climbed. The week in under three minutes.",
+        "cardRef": "2026-w48-01"
+      },
+      {
+        "id": "s02",
+        "type": "chart",
+        "duration": 10,
+        "kind": "bar",
+        "title": "US indexes: gains for the week",
+        "unit": "%",
+        "points": [
+          {
+            "label": "Dow",
+            "value": 5.5
+          },
+          {
+            "label": "S&P 500",
+            "value": 5.6
+          },
+          {
+            "label": "Russell 2000",
+            "value": 6.5
+          },
+          {
+            "label": "Nasdaq",
+            "value": 6.7
+          }
+        ],
+        "sourceNote": "AP via Yahoo Finance, 27 Nov 2026",
+        "cardRef": "2026-w48-02"
+      },
+      {
+        "id": "s03",
+        "type": "timeline",
+        "duration": 13,
+        "title": "It wasn't a smooth ride",
+        "events": [
+          {
+            "when": "Monday",
+            "what": "Nasdaq up about 6.5%, its best day since April 2025"
+          },
+          {
+            "when": "Wednesday",
+            "what": "S&P 500 down more than 3% at one point, then recovers most of it"
+          },
+          {
+            "when": "Friday",
+            "what": "A strong finish after Thanksgiving"
+          }
+        ],
+        "cardRef": "2026-w48-03"
+      },
+      {
+        "id": "s04",
+        "type": "timeline",
+        "duration": 12,
+        "title": "Nvidia's board changes its mind",
+        "events": [
+          {
+            "when": "17 November",
+            "what": "It does not intend to reinstate Jensen Huang"
+          },
+          {
+            "when": "Then",
+            "what": "President Trump backs his return"
+          },
+          {
+            "when": "23 November",
+            "what": "Huang is reinstated as chief executive"
+          }
+        ],
+        "cardRef": "2026-w48-05"
+      },
+      {
+        "id": "s05",
+        "type": "statement",
+        "duration": 8,
+        "text": "The board says his return poses no national security risk. Its independent investigation continues.",
+        "emphasis": "investigation continues",
+        "cardRef": "2026-w48-04"
+      },
+      {
+        "id": "s06",
+        "type": "chart",
+        "duration": 10,
+        "kind": "bar",
+        "title": "US inflation, year to October",
+        "unit": "%",
+        "points": [
+          {
+            "label": "Fed target",
+            "value": 2
+          },
+          {
+            "label": "Core PCE",
+            "value": 3.3
+          },
+          {
+            "label": "Headline PCE",
+            "value": 3.8
+          }
+        ],
+        "sourceNote": "PCE price index via 24/7 Wall St., 27 Nov 2026",
+        "cardRef": "2026-w48-07"
+      },
+      {
+        "id": "s07",
+        "type": "number",
+        "duration": 8,
+        "value": "17 of 37",
+        "label": "major central banks are back to raising rates",
+        "context": "JPMorgan Private Bank's count. The driver is energy.",
+        "cardRef": "2026-w48-09"
+      },
+      {
+        "id": "s08",
+        "type": "timeline",
+        "duration": 11,
+        "title": "A crowded December",
+        "events": [
+          {
+            "when": "Around 9–10 December",
+            "what": "US Federal Reserve"
+          },
+          {
+            "when": "17 December",
+            "what": "European Central Bank and Bank of England"
+          },
+          {
+            "when": "18 December",
+            "what": "Bank of Japan"
+          }
+        ],
+        "cardRef": "2026-w48-10"
+      },
+      {
+        "id": "s09",
+        "type": "list",
+        "duration": 12,
+        "title": "New US tariffs proposed on 14 economies",
+        "items": [
+          "China, the EU, Japan, South Korea, Taiwan and nine others",
+          "China faces an extra 20%",
+          "Nothing takes effect for a couple of months"
+        ],
+        "cardRef": "2026-w48-11"
+      },
+      {
+        "id": "s10",
+        "type": "flow",
+        "duration": 12,
+        "title": "Why use a 1974 trade law?",
+        "steps": [
+          "February: Supreme Court rules on tariffs",
+          "The emergency powers law doesn't allow them",
+          "Broad emergency tariffs are struck down",
+          "The White House turns to Section 301"
+        ],
+        "cardRef": "2026-w48-13"
+      },
+      {
+        "id": "s11",
+        "type": "compare",
+        "duration": 11,
+        "title": "Will the new tariffs push up prices?",
+        "left": {
+          "label": "Some economists",
+          "points": [
+            "They can, and make the Fed's job harder"
+          ]
+        },
+        "right": {
+          "label": "US Trade Representative",
+          "points": [
+            "Limited impact: existing duties count toward the new rates"
+          ]
+        },
+        "cardRef": "2026-w48-12"
+      },
+      {
+        "id": "s12",
+        "type": "compare",
+        "duration": 12,
+        "title": "Strait of Hormuz, 29 November",
+        "left": {
+          "label": "Iran's Guards say",
+          "points": [
+            "A supertanker struck a mine",
+            "A second tanker had an incident"
+          ]
+        },
+        "right": {
+          "label": "Still unclear",
+          "points": [
+            "Not initially verified",
+            "Some analysts doubt mines were laid there"
+          ]
+        },
+        "cardRef": "2026-w48-14"
+      },
+      {
+        "id": "s13",
+        "type": "compare",
+        "duration": 11,
+        "title": "Ukraine talks: who's at the table?",
+        "left": {
+          "label": "Ukraine",
+          "points": [
+            "Wants Europe as a fourth party",
+            "Waiting for the US to set a date"
+          ]
+        },
+        "right": {
+          "label": "Russia",
+          "points": [
+            "Has opposed European participation"
+          ]
+        },
+        "cardRef": "2026-w48-16"
+      },
+      {
+        "id": "s14",
+        "type": "list",
+        "duration": 11,
+        "title": "What it means for your money",
+        "items": [
+          "Rising rates keep borrowing costs high",
+          "Tariffs could lift some import prices next year",
+          "Your time horizon matters more than any one headline"
+        ],
+        "cardRef": "2026-w48-17"
+      },
+      {
+        "id": "s15",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "The US jobs report, the last big data point before the Fed decides.",
+          "Jensen Huang is due before House committees on 1 December.",
+          "Are the tanker reports confirmed? Is a date set for Ukraine talks?"
+        ],
+        "cardRef": "2026-w48-18"
+      }
+    ]
+  },
   "cards": [
     {
       "id": "2026-w48-01",
