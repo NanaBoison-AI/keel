@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "id": "as-a-man-thinketh",
+  "type": "book",
+  "title": "As a Man Thinketh",
+  "author": "James Allen",
+  "year": 1903,
+  "pillar": "character",
+  "publicDomain": true,
+  "summary": "A tiny 1903 classic on how habits of thought shape character and much of your life, with a note on where it goes too far.",
+  "estMinutes": 13,
+  "version": 1,
+  "createdAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 7,
+        "kicker": "James Allen, 1903",
+        "title": "As a Man Thinketh",
+        "subtitle": "A very short book with one idea: you are the maker of yourself.",
+        "cardRef": "as-a-man-thinketh-01"
+      },
+      {
+        "id": "weave",
+        "type": "flow",
+        "duration": 11,
+        "title": "What your thoughts weave",
+        "steps": [
+          "Habits of thought",
+          "Your character, on the inside",
+          "Much of your life, on the outside"
+        ],
+        "cardRef": "as-a-man-thinketh-01"
+      },
+      {
+        "id": "seed",
+        "type": "flow",
+        "duration": 11,
+        "title": "No act comes from nowhere",
+        "steps": [
+          "A hidden thought",
+          "Replayed for days",
+          "A sharp word, or a quiet kindness"
+        ],
+        "cardRef": "as-a-man-thinketh-02"
+      },
+      {
+        "id": "blossom",
+        "type": "quote",
+        "duration": 7,
+        "text": "Act is the blossom of thought, and joy and suffering are its fruits",
+        "attribution": "James Allen, As a Man Thinketh",
+        "cardRef": "as-a-man-thinketh-02"
+      },
+      {
+        "id": "armoury",
+        "type": "compare",
+        "duration": 12,
+        "title": "One workshop in your head",
+        "left": {
+          "label": "Weapons",
+          "points": [
+            "Forged by you",
+            "They destroy you"
+          ]
+        },
+        "right": {
+          "label": "Tools",
+          "points": [
+            "Also forged by you",
+            "They build strength and peace"
+          ]
+        },
+        "cardRef": "as-a-man-thinketh-03"
+      },
+      {
+        "id": "garden",
+        "type": "compare",
+        "duration": 12,
+        "title": "Your mind is a garden",
+        "left": {
+          "label": "Left alone",
+          "points": [
+            "Stray seeds blow in",
+            "Weeds take over"
+          ]
+        },
+        "right": {
+          "label": "Tended",
+          "points": [
+            "Pull what is useless",
+            "Grow what you want"
+          ]
+        },
+        "cardRef": "as-a-man-thinketh-04"
+      },
+      {
+        "id": "default",
+        "type": "statement",
+        "duration": 6,
+        "text": "Nobody decides to become bitter. It arrives by default.",
+        "emphasis": "by default",
+        "cardRef": "as-a-man-thinketh-04"
+      },
+      {
+        "id": "reveals",
+        "type": "quote",
+        "duration": 7,
+        "text": "Circumstance does not make the man; it reveals him to himself",
+        "attribution": "James Allen, As a Man Thinketh",
+        "cardRef": "as-a-man-thinketh-05"
+      },
+      {
+        "id": "better-question",
+        "type": "compare",
+        "duration": 12,
+        "title": "After a bad moment, ask",
+        "left": {
+          "label": "Dead end",
+          "points": [
+            "Who put me in that position?"
+          ]
+        },
+        "right": {
+          "label": "Something to work on",
+          "points": [
+            "What did that show me?"
+          ]
+        },
+        "cardRef": "as-a-man-thinketh-05"
+      },
+      {
+        "id": "chain",
+        "type": "flow",
+        "duration": 11,
+        "title": "The indirect route to a better life",
+        "steps": [
+          "Choose your thoughts",
+          "They harden into habits",
+          "Habits harden into circumstances"
+        ],
+        "cardRef": "as-a-man-thinketh-06"
+      },
+      {
+        "id": "three-men",
+        "type": "list",
+        "duration": 12,
+        "title": "Three men blocking their own way",
+        "items": [
+          "Wants a better home, but shirks his work",
+          "Wants his health, but not to give up rich food",
+          "Wants profit, but cheats on wages"
+        ],
+        "cardRef": "as-a-man-thinketh-07"
+      },
+      {
+        "id": "too-far",
+        "type": "statement",
+        "duration": 7,
+        "text": "Allen says suffering is always the effect of wrong thought. Don't follow him there.",
+        "emphasis": "Don't follow him there",
+        "cardRef": "as-a-man-thinketh-08"
+      },
+      {
+        "id": "mirror",
+        "type": "compare",
+        "duration": 13,
+        "title": "How to use this book",
+        "left": {
+          "label": "The mirror",
+          "points": [
+            "What will I do next?",
+            "A tool for your own life"
+          ]
+        },
+        "right": {
+          "label": "The window",
+          "points": [
+            "Blaming others for their pain",
+            "Never use it this way"
+          ]
+        },
+        "cardRef": "as-a-man-thinketh-08"
+      },
+      {
+        "id": "ninety-six",
+        "type": "number",
+        "duration": 8,
+        "value": "ninety-six",
+        "label": "The age of a woman Allen knew with the face of a girl",
+        "context": "He credited her sunny disposition. Thin as biology, but moods do show.",
+        "cardRef": "as-a-man-thinketh-09"
+      },
+      {
+        "id": "doctor",
+        "type": "statement",
+        "duration": 7,
+        "text": "Germs don't check your attitude. If something is off, see a doctor.",
+        "emphasis": "see a doctor",
+        "cardRef": "as-a-man-thinketh-09"
+      },
+      {
+        "id": "duty",
+        "type": "flow",
+        "duration": 11,
+        "title": "No big purpose yet?",
+        "steps": [
+          "Do today's duty faultlessly",
+          "Train focus and resolve",
+          "A larger purpose has something to stand on"
+        ],
+        "cardRef": "as-a-man-thinketh-10"
+      },
+      {
+        "id": "fail",
+        "type": "cycle",
+        "duration": 10,
+        "title": "Failing your way to strength",
+        "steps": [
+          "Attempt",
+          "Fail",
+          "Gain strength of character",
+          "Start again from there"
+        ],
+        "cardRef": "as-a-man-thinketh-11"
+      },
+      {
+        "id": "price",
+        "type": "quote",
+        "duration": 7,
+        "text": "he who would achieve much must sacrifice much",
+        "attribution": "James Allen, As a Man Thinketh",
+        "cardRef": "as-a-man-thinketh-12"
+      },
+      {
+        "id": "portion",
+        "type": "statement",
+        "duration": 6,
+        "text": "You don't have to give up every pleasure. Just a portion.",
+        "emphasis": "a portion",
+        "cardRef": "as-a-man-thinketh-12"
+      },
+      {
+        "id": "workshop",
+        "type": "timeline",
+        "duration": 13,
+        "title": "The boy in the workshop",
+        "events": [
+          {
+            "when": "At first",
+            "what": "Poor, unschooled, working long hours"
+          },
+          {
+            "when": "In his mind",
+            "what": "He pictures a better life"
+          },
+          {
+            "when": "Spare hours",
+            "what": "He works on himself"
+          },
+          {
+            "when": "Years later",
+            "what": "His words change lives"
+          }
+        ],
+        "cardRef": "as-a-man-thinketh-13"
+      },
+      {
+        "id": "luck",
+        "type": "compare",
+        "duration": 11,
+        "title": "What onlookers get wrong",
+        "left": {
+          "label": "They see",
+          "points": [
+            "The outcome",
+            "They call it luck"
+          ]
+        },
+        "right": {
+          "label": "They miss",
+          "points": [
+            "Trials and failures",
+            "Sacrifices"
+          ]
+        },
+        "cardRef": "as-a-man-thinketh-13"
+      },
+      {
+        "id": "calm",
+        "type": "list",
+        "duration": 10,
+        "title": "The calm man is like…",
+        "items": [
+          "A shade tree in a thirsty land",
+          "A rock in a storm"
+        ],
+        "cardRef": "as-a-man-thinketh-14"
+      },
+      {
+        "id": "power",
+        "type": "quote",
+        "duration": 7,
+        "text": "Self-control is strength; Right Thought is mastery; Calmness is power.",
+        "attribution": "James Allen, As a Man Thinketh",
+        "cardRef": "as-a-man-thinketh-14"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 9,
+        "title": "Catch one weed today",
+        "text": "Write down a thought you keep replaying, and what it has been growing. Then choose one small thing to do instead.",
+        "cardRef": "as-a-man-thinketh-15"
+      },
+      {
+        "id": "ask-yourself",
+        "type": "action",
+        "duration": 7,
+        "title": "Ask yourself",
+        "text": "If your most frequent thought this week came true, would you want it?",
+        "cardRef": "as-a-man-thinketh-16"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 11,
+        "items": [
+          "Tend the garden: neglect grows weeds by default.",
+          "Start with yourself, and never judge another man's suffering.",
+          "Do today's duty, pay the price, keep a steady hand."
+        ],
+        "cardRef": "as-a-man-thinketh-17"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "as-a-man-thinketh-01",
+      "pillar": "character",
+      "format": "hook",
+      "hook": "You can read this book in an hour. Its one idea can bother you for years.",
+      "body": "James Allen published this small book in 1903. He said it was meant to suggest rather than explain, and to nudge readers into seeing one thing for themselves: they are the makers of themselves. Your habits of thought weave your character on the inside and, over time, much of your life on the outside. Some of it has aged badly, and this deck will say where. The core still lands.",
+      "deeper": "The title echoes an old proverb from the Bible: as a man thinks in his heart, so is he. Allen takes that line and pushes it as far as it will go, through seven short chapters: character, circumstances, health, purpose, achievement, ideals and calm.\n\nRead it as a challenge to test on yourself, not a verdict to pass on other people. Used that way, it's bracing. Used the other way, it turns cruel fast.",
+      "source": {
+        "ref": "Foreword"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-02",
+      "pillar": "character",
+      "format": "quote",
+      "hook": "What you did on your worst day probably started as a thought weeks earlier.",
+      "body": "Allen compares a man to a plant. No plant appears without a seed, and no act appears without hidden thoughts behind it. That goes for the things you do on the spur of the moment too, not only the ones you plan. The sharp word, the quiet kindness, the shortcut: each was growing somewhere before anyone saw it.",
+      "deeper": "This is useful because it tells you where to look. If you only police your behavior, you're always cutting off flowers while the roots stay put. Ask instead what you were rehearsing in the days before: the grudge you kept replaying, the excuse you were polishing. That's the part you can catch early, while it's still small.",
+      "quote": {
+        "text": "Act is the blossom of thought, and joy and suffering are its fruits",
+        "attribution": "James Allen, As a Man Thinketh, 'Thought and Character'"
+      },
+      "source": {
+        "ref": "Thought and Character"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-03",
+      "pillar": "character",
+      "format": "idea",
+      "hook": "The same workshop in your head makes weapons and tools. You're the one placing the orders.",
+      "body": "Allen pictures thought as an armoury. In it a man forges the weapons that destroy him, and also the tools that build him a life of strength and peace. Most people sit somewhere between those two extremes. What matters is who is in charge, and his answer is always the same: you are, even on the days you run the place badly.",
+      "deeper": "He adds an image from mining. Gold and diamonds come only after a lot of searching and digging, and the truth about yourself is no different. Watch your thoughts, trace their effects on you and on others, and link cause to effect patiently, even in trivial everyday events. He is describing something close to a lifelong practice of noticing. It isn't a trick for feeling positive.",
+      "source": {
+        "ref": "Thought and Character"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-04",
+      "pillar": "character",
+      "format": "idea",
+      "hook": "Leave a garden alone and it doesn't stay empty. It fills with weeds.",
+      "body": "This is Allen's best-known picture. Your mind is a garden. You can cultivate it or let it run wild, but either way something will grow. If you plant nothing useful, stray seeds blow in and the weeds take over. So a man tends his mind the way a gardener tends a plot: pulling out what's wrong, useless and impure, and growing what he actually wants.",
+      "deeper": "The point about neglect is the one to keep. Nobody decides to become bitter, or distracted, or cynical. It arrives by default, from whatever happens to drift in. You don't need to control every thought that lands. You do need to decide, regularly, which ones get watered.",
+      "source": {
+        "ref": "Effect of Thought on Circumstances"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-05",
+      "pillar": "character",
+      "format": "quote",
+      "hook": "Pressure doesn't give you a new character. It shows you the one you brought.",
+      "body": "We like to say that a bad situation made us do it. Allen turns that around: a man doesn't fall in one moment because of circumstance alone. The weakness had been secretly fed for a long time, and the moment of opportunity simply revealed it. The same is true of strength. Courage under pressure was usually built when nobody was looking.",
+      "deeper": "Take this as a claim about *you*, and it's powerful. After a bad moment, the question shifts from \"who put me in that position?\" to \"what did that show me?\" One is a dead end. The other gives you something to work on.",
+      "quote": {
+        "text": "Circumstance does not make the man; it reveals him to himself",
+        "attribution": "James Allen, As a Man Thinketh, 'Effect of Thought on Circumstances'"
+      },
+      "source": {
+        "ref": "Effect of Thought on Circumstances"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-06",
+      "pillar": "character",
+      "format": "quote",
+      "hook": "Everyone wants a better life. Far fewer want to be the person who could keep one.",
+      "body": "Allen noticed a contradiction that hasn't aged a day. We fight our circumstances while feeding the habits that cause them. We want the result and protect the thing that prevents it. His word for where that leaves us is \"bound\": tied up, and holding the rope ourselves.",
+      "deeper": "Elsewhere in the chapter he says a man can't directly choose his circumstances, but he can choose his thoughts, and so shape his circumstances indirectly. The word \"indirectly\" is doing honest work there. He isn't promising that thinking about money brings money. He describes a chain: thoughts harden into habits, and habits harden into circumstances.",
+      "quote": {
+        "text": "Men are anxious to improve their circumstances, but are unwilling to improve themselves; they therefore remain bound.",
+        "attribution": "James Allen, As a Man Thinketh, 'Effect of Thought on Circumstances'"
+      },
+      "source": {
+        "ref": "Effect of Thought on Circumstances"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-07",
+      "pillar": "character",
+      "format": "story",
+      "hook": "A poor worker, a sick rich man and a ruined boss walk into Allen's book. They share one problem.",
+      "body": "The poor man longs for a better home, but shirks his work and says the low pay justifies it. The rich man would pay a fortune to be cured of an illness brought on by overeating, but won't give up the rich food. The employer dodges paying the legal wage to lift his profits, then blames circumstances when he's bankrupt in money and reputation. Each wants a good end. Each feeds the thing that blocks it.",
+      "deeper": "These are sketches to make a point, not case studies, and real poverty and illness have many causes a person never chose. What the three share is the gap between what they want and what they do every day. Notice that Allen spreads the blame across classes: the cheating boss gets no easier ride than the idle worker.",
+      "source": {
+        "ref": "Effect of Thought on Circumstances"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-08",
+      "pillar": "character",
+      "format": "idea",
+      "hook": "There's a place where this book goes too far, and you should know exactly where.",
+      "body": "Allen writes that suffering is *always* the effect of wrong thought in some direction. Taken literally, that blames people for grief, accidents, illness and injustice they did nothing to cause. Don't follow him there. Keep the half that works: whatever happened to you, your thoughts still shape what you do next. That's a tool for your own life, never a measuring stick for someone else's.",
+      "deeper": "He does add a useful caution of his own. When we say a man fails because he's honest, or prospers because he's dishonest, we're judging on the surface: people are mixtures, and we rarely see the whole of anyone. It's a good reason to be slow about explaining other people's luck, including with Allen's own theory.\n\nA simple rule: point this book at the mirror, not out of the window.",
+      "source": {
+        "ref": "Effect of Thought on Circumstances"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-09",
+      "pillar": "character",
+      "format": "idea",
+      "hook": "Two faces: a woman of ninety-six who looks like a girl, and a man not yet middle-aged, lined and harsh.",
+      "body": "Allen says he knew them both. Her face came from a sunny disposition, he thought, and his from passion and discontent. As biology it's thin. As observation, you've met both of these people. Moods you repeat for decades become the way you carry yourself, and others read it before you say a word.",
+      "deeper": "This is the chapter to handle with most care. Allen claims that fearful thoughts bring on disease and that a pure mind needn't worry about germs. That's wrong: germs don't check your attitude, and cheerful people get seriously ill. If something is off with your body, see a doctor.\n\nWhat survives is more modest. Resentment, envy and constant dread are miserable to live with, and goodwill is lighter to carry. That's reason enough to work on them.",
+      "source": {
+        "ref": "Effect of Thought on Health and the Body"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-10",
+      "pillar": "character",
+      "format": "idea",
+      "hook": "No big purpose yet? Allen's answer is refreshingly small: do today's job without a flaw.",
+      "body": "Without a central purpose, Allen says, people drift, and become easy prey to petty worries, fears and self-pity. But he doesn't demand a grand calling. If you aren't ready for one, fix your thoughts on doing your present duty faultlessly, however insignificant it looks. That's how focus and resolve get trained. A larger purpose then has something to stand on.",
+      "deeper": "He compares it to physical training. A weak body becomes strong through careful, patient exercise, and weak thinking becomes strong the same way. So the dull task isn't a delay on the way to your real life. It's the gym. The report nobody will praise, the tidy handover, the promise kept on time: each one is a repetition.",
+      "quote": {
+        "text": "Until thought is linked with purpose there is no intelligent accomplishment.",
+        "attribution": "James Allen, As a Man Thinketh, 'Thought and Purpose'"
+      },
+      "source": {
+        "ref": "Thought and Purpose"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-11",
+      "pillar": "character",
+      "format": "idea",
+      "hook": "You can fail at the goal again and again and still be getting what you came for.",
+      "body": "Allen expects you to fail repeatedly on the way to a purpose, until the weakness behind it is overcome. The strength of character you gain along the way, he says, is the real measure of success, and the starting point for the next attempt. What he won't tolerate is doubt and fear sitting at the table while you work. They break up the line of effort and make it crooked.",
+      "deeper": "You could argue that some doubt is useful: it checks your plan. The distinction worth making is timing. Question the plan hard when you choose it. Then stop re-opening the case every morning. Allen's straight path isn't blindness. It means not paying for the same decision twice.",
+      "source": {
+        "ref": "Thought and Purpose"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-12",
+      "pillar": "character",
+      "format": "quote",
+      "hook": "Every goal has a price tag. Most men read the goal and skip the price.",
+      "body": "Allen is blunt that achievement costs something, and that the cost is usually comfort or appetite. He doesn't ask you to give up every pleasure. He asks for a portion. A man whose first thought is indulgence can't think clearly, plan well or be trusted with responsibility. And success isn't a place you get to stay: let arrogance and selfishness back in, and you slide down again.",
+      "deeper": "He also says a strong man can't help a weaker one unless the weaker one is willing, and even then the weak man has to build the strength himself. Fathers, friends and managers all learn this. You can open the door, hold the light and stay close. You can't do the push-ups for him.",
+      "quote": {
+        "text": "he who would achieve much must sacrifice much",
+        "attribution": "James Allen, As a Man Thinketh, 'The Thought-Factor in Achievement'"
+      },
+      "source": {
+        "ref": "The Thought-Factor in Achievement"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-13",
+      "pillar": "character",
+      "format": "story",
+      "hook": "A poor boy works long hours in an unhealthy workshop. In his head, he's already left.",
+      "body": "Allen sketches a youth with no schooling and no refinement around him, who builds a picture of a better life in his mind. The picture makes him restless, and the restlessness puts him to work: he uses his spare time and small means to develop himself. Slowly his mind outgrows the workshop, until the job falls away from him. Years later, he's a man whose words change lives.",
+      "deeper": "The order matters. The dream comes first, but it doesn't do the lifting. It makes spare hours feel worth using. Allen says onlookers then call the result luck or chance, because they see the outcome and never the trials, failures and sacrifices behind it.\n\nHis warning runs the other way too. You grow toward whatever you dwell on most, small or great. So it's worth checking what that is.",
+      "quote": {
+        "text": "The oak sleeps in the acorn; the bird waits in the egg",
+        "attribution": "James Allen, As a Man Thinketh, 'Visions and Ideals'"
+      },
+      "source": {
+        "ref": "Visions and Ideals"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-14",
+      "pillar": "character",
+      "format": "quote",
+      "hook": "The calmest man in the room usually isn't the one with the fewest problems.",
+      "body": "Allen ends with serenity, and treats it as something earned: the result of long effort at self-control. As a man sees how his own thoughts work, he stops fussing, fuming and worrying. Others feel it and lean on him, like a shade tree in a thirsty land or a rock in a storm. Even a shopkeeper does better, Allen says, because people prefer to deal with someone steady.",
+      "deeper": "Think of what that means at home. Children and partners learn quickly which version of you walks through the door. A man who is even-tempered only when life is easy isn't calm yet, just comfortable. The practice is in the small storms: the traffic, the spilled drink, the message that annoys you. Keep your hand on the helm, Allen says.",
+      "quote": {
+        "text": "Self-control is strength; Right Thought is mastery; Calmness is power.",
+        "attribution": "James Allen, As a Man Thinketh, 'Serenity'"
+      },
+      "source": {
+        "ref": "Serenity"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-15",
+      "pillar": "character",
+      "format": "challenge",
+      "hook": "Today, catch one weed. Just one.",
+      "body": "Pick a thought you keep replaying: a grudge, an excuse, a worry that never turns into a plan. Write it down in one sentence. Under it, write what it has been growing: what it makes you do, or avoid. Then write one small thing you'll do instead the next time it turns up, and do it today if you can. You aren't trying to empty your mind. You're choosing what gets watered.",
+      "source": {
+        "ref": "Effect of Thought on Circumstances"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-16",
+      "pillar": "character",
+      "format": "reflection",
+      "hook": "If your most frequent thought this week came true, would you want it?",
+      "body": "Allen says you become as small as your controlling desire and as great as your dominant aspiration. So skip the goals you'd list if someone asked. Where does your mind go in the shower, on the bus, last thing at night? What is that habit slowly making of you? And what would you rather have it return to?",
+      "source": {
+        "ref": "Visions and Ideals"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "as-a-man-thinketh-17",
+      "pillar": "character",
+      "format": "recap",
+      "hook": "Three things to keep from James Allen.",
+      "body": "1. **Tend the garden.** Thoughts harden into habits, and habits into much of your life. Neglect grows weeds by default.\n2. **Start with yourself.** Circumstance reveals you, so work on the man first. Aim this at your own life, never at someone else's suffering.\n3. **Purpose, price, calm.** Do today's duty faultlessly, pay what the goal costs, and keep a steady hand on the helm.",
+      "source": {
+        "ref": "Whole book"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
