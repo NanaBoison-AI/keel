@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "id": "owning-mistakes",
+  "type": "series",
+  "title": "Owning your mistakes",
+  "pillar": "mentor",
+  "origin": "ai",
+  "publicDomain": false,
+  "summary": "You will get things wrong. Here is how to own it fast, apologise so it lands, and carry it without shame.",
+  "estMinutes": 7,
+  "version": 1,
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 7,
+        "kicker": "Mentor",
+        "title": "Owning your mistakes",
+        "subtitle": "What you do in the minutes after a mistake says more than the mistake itself.",
+        "cardRef": "owning-mistakes-01"
+      },
+      {
+        "id": "bad-news-ages",
+        "type": "timeline",
+        "duration": 12,
+        "title": "Bad news ages badly",
+        "events": [
+          {
+            "when": "At ten",
+            "what": "You tell them: a problem, and they help you fix it"
+          },
+          {
+            "when": "Every hour after",
+            "what": "The damage grows, and so does the silence"
+          },
+          {
+            "when": "At five",
+            "what": "Someone else finds it: now it's a betrayal"
+          }
+        ],
+        "cardRef": "owning-mistakes-02"
+      },
+      {
+        "id": "when-you-know",
+        "type": "statement",
+        "duration": 8,
+        "text": "People forgive errors far more easily than being kept in the dark. When you know, say so.",
+        "emphasis": "When you know, say so.",
+        "cardRef": "owning-mistakes-02"
+      },
+      {
+        "id": "your-part",
+        "type": "compare",
+        "duration": 12,
+        "title": "Owning your part",
+        "left": {
+          "label": "With the cushion",
+          "points": [
+            "\"But the instructions were unclear…\"",
+            "\"Mistakes were made\"",
+            "Everyone else's failings first"
+          ]
+        },
+        "right": {
+          "label": "Clean",
+          "points": [
+            "\"I didn't check it before I sent it.\"",
+            "Then stop",
+            "Other causes later"
+          ]
+        },
+        "cardRef": "owning-mistakes-03"
+      },
+      {
+        "id": "apology-parts",
+        "type": "flow",
+        "duration": 13,
+        "title": "An apology that lands",
+        "steps": [
+          "Name what you did",
+          "See what it cost them",
+          "No excuses",
+          "Offer a repair",
+          "Then stop talking"
+        ],
+        "cardRef": "owning-mistakes-04"
+      },
+      {
+        "id": "if",
+        "type": "statement",
+        "duration": 8,
+        "text": "\"I'm sorry if you were upset\" puts the problem in their feelings, not in what you did.",
+        "emphasis": "not in what you did",
+        "cardRef": "owning-mistakes-04"
+      },
+      {
+        "id": "two-men",
+        "type": "compare",
+        "duration": 14,
+        "title": "A parable: two men, one dented car each",
+        "left": {
+          "label": "Hid it",
+          "points": [
+            "Parked dent to the wall",
+            "Neighbour found it a week later",
+            "Never quite trusted again"
+          ]
+        },
+        "right": {
+          "label": "Owned it",
+          "points": [
+            "Knocked that evening",
+            "\"I did this. I'll pay for it.\"",
+            "Still being lent the car"
+          ]
+        },
+        "cardRef": "owning-mistakes-05"
+      },
+      {
+        "id": "guilt-shame",
+        "type": "compare",
+        "duration": 12,
+        "title": "Two feelings, opposite directions",
+        "left": {
+          "label": "Guilt",
+          "points": [
+            "\"I did something wrong\"",
+            "About an action",
+            "Points you to repair"
+          ]
+        },
+        "right": {
+          "label": "Shame",
+          "points": [
+            "\"I am no good\"",
+            "About who you are",
+            "Makes you hide or attack"
+          ]
+        },
+        "cardRef": "owning-mistakes-06"
+      },
+      {
+        "id": "translate",
+        "type": "statement",
+        "duration": 8,
+        "text": "When shame speaks, translate it into guilt. Only guilt gives you something to do.",
+        "emphasis": "something to do",
+        "cardRef": "owning-mistakes-06"
+      },
+      {
+        "id": "put-it-down",
+        "type": "flow",
+        "duration": 11,
+        "title": "Then put it down",
+        "steps": [
+          "Own it",
+          "Repair what you can",
+          "Change what led to it",
+          "Let it rest"
+        ],
+        "cardRef": "owning-mistakes-07"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 11,
+        "title": "This week",
+        "text": "Make the apology you've owed someone for a while. Name it, see the cost, offer a repair, then stop talking.",
+        "cardRef": "owning-mistakes-08"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Own it early. When you know, say so.",
+          "Apologise cleanly: name it, see the cost, repair. No \"if\", no \"but\".",
+          "Feel guilt, not shame. Repair it, learn from it, then put it down."
+        ],
+        "cardRef": "owning-mistakes-09"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "owning-mistakes-01",
+      "pillar": "mentor",
+      "format": "hook",
+      "hook": "The minutes after you make a mistake say more about you than the mistake itself.",
+      "body": "You will get things wrong. You'll miss a deadline, break something you borrowed, say the cutting thing, forget the thing that mattered to someone. Everyone does, and nobody will judge you much for it.\n\nWhat people do judge, and remember for years, is what you did next. Did you hide it, shrink it, blame someone, or step forward and deal with it? I want to show you how to own a mistake quickly and cleanly, how to apologise so it actually lands, and how to do it without hating yourself.",
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-02",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "A mistake you report at ten in the morning is a problem. Found by someone else at five, it's a betrayal.",
+      "body": "Bad news ages badly. In the first hour, a mistake is usually small and fixable, and the person you tell becomes your ally in fixing it. Every hour you sit on it, two things grow: the damage itself, and the question of why you kept quiet.\n\nThat second one is the expensive part. People forgive errors far more easily than they forgive being kept in the dark. So the rule is simple, though not easy: when you know, say so. Early, and before anyone has to ask.",
+      "deeper": "The urge to wait is strong, and it usually dresses itself up as something reasonable. *Let me fix it first, then I'll mention it. Let me get the full picture. Maybe nobody will notice.*\n\nSometimes a quick fix really is the right first move, if something is on fire, put it out. But notice how often \"I'll tell them once it's sorted\" turns into never telling them at all. And when the fix goes wrong, you now have two problems and a hidden one.\n\nA good habit: tell the person who needs to know, say what you're doing about it, and say when you'll update them. \"I got this wrong, here's what I'm doing, I'll tell you by tonight where it stands.\" Few sentences build more trust at work or at home.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-03",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "You don't have to be the only one at fault to own your part completely.",
+      "body": "Most mistakes have more than one author. The instructions were unclear, someone else dropped a ball too, the timing was bad. All of that may be true, and none of it is your part.\n\nOwning your part means naming what *you* did, without the cushion: no \"but\", no \"mistakes were made\", no quick tour of everyone else's failings. Say \"I didn't check it before I sent it\", and stop. You can talk about the other causes later, once you've shown you're not hiding behind them.",
+      "deeper": "Here's why this works. When you go first and own your share cleanly, other people tend to relax and own theirs. When you lead with what everyone else did wrong, they get defensive, and now the conversation is about blame instead of the problem.\n\nTwo limits. First, owning your part doesn't mean taking the blame for things you didn't do. That isn't humility, it's inaccuracy, and it teaches people to hand you their mistakes. Second, some men apologise for everything, all day, as a reflex. That cheapens the word. Keep your apologies for real mistakes, and make those ones count.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-04",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Most bad apologies go wrong in the first sentence, often on a single word: \"if\".",
+      "body": "\"I'm sorry if you were upset\" isn't an apology. It puts the problem in their feelings, not in what you did. A real apology has a few plain parts:\n\n- **Name it.** Say specifically what you did.\n- **See the effect.** Say what it cost them, in their terms.\n- **No excuses.** Explanations can come later, if they're asked for.\n- **Repair.** Say what you'll do to put it right, or to stop it happening again.\n\nThen stop talking.",
+      "deeper": "Compare two versions.\n\n*\"Sorry if that came across badly, it's been a rough week.\"*\n\n*\"I spoke to you sharply in front of your friends last night. That was embarrassing for you and it wasn't fair. I'm sorry. Next time I'm that wound up, I'll step out of the room first.\"*\n\nThe second is harder to say. That's part of why it works: the other person can hear that you've actually thought about what happened, rather than reaching for the quickest way to make the moment end.\n\n\"Then stop talking\" matters more than it sounds. The temptation is to keep going, to explain, soften, justify, until the apology has quietly turned into a defence. Say it, then let them respond. They may not be ready to accept it straight away. That's their right, and it doesn't make your apology wasted.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-05",
+      "pillar": "mentor",
+      "format": "story",
+      "hook": "A parable: two men dented a borrowed car. Only one of them lost a friend over it.",
+      "body": "Imagine two men who each borrowed a neighbour's car for a weekend, and each scraped it against a gatepost.\n\nThe first parked it back carefully, with the dented side facing the wall, and said nothing. A week later the neighbour found the dent, and he never quite looked at the man the same way again.\n\nThe second knocked on the door that evening, walked his neighbour round to the dent, and said: \"I did this. I'll pay for the repair.\"\n\nThe dents were the same size. Years later, only one of them was still being lent the car.",
+      "deeper": "Notice what the second man was really paying for. Not the repair; both dents would have cost about the same to fix. He was paying a small, uncomfortable moment on a doorstep, and in return he kept something much more valuable: a neighbour who still trusted him.\n\nThe first man thought he was avoiding a cost. He was only delaying it, and letting it grow.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-06",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "\"I did something wrong\" and \"I am no good\" feel alike. They push you in opposite directions.",
+      "body": "The first is guilt, and it's useful. It's about an action, and actions can be fixed: you can apologise, repair, do better next time. Guilt points you towards the person you hurt.\n\nThe second is shame, and it's about who you are. You can't repair *who you are* by Tuesday, so shame doesn't point anywhere useful. It makes you hide the mistake, attack whoever noticed it, or collapse into self-pity. A lot of men who can't admit mistakes aren't arrogant at all. They're ashamed, and admitting it feels like proving they're worthless.",
+      "deeper": "So when a mistake lands and you feel that hot, sinking feeling, try to put it into words. Is the voice in your head saying *that was a bad thing to do*, or *I am a bad man*?\n\nIf it's the second, gently translate it into the first. Not to let yourself off, but because only the first one gives you something to do. \"I'm useless\" leads nowhere. \"I didn't prepare for that meeting, and I let the team down\" leads straight to a fix.\n\nThis is hard, and it may take years if you grew up being made to feel small for every error. But it's worth practising, because a man who can separate what he did from who he is can afford to own almost anything.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-07",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "If they end up comforting you after your apology, it has stopped being an apology.",
+      "body": "Sometimes a man owns a mistake so dramatically that the other person has to reassure him: \"It's fine, really, don't be so hard on yourself.\" Now the hurt person is looking after the one who hurt them.\n\nTaking responsibility doesn't mean punishing yourself in front of people. It means: own it, repair what you can, change what led to it, and then put it down. Endless self-criticism can feel like taking it seriously, but it keeps the spotlight on you rather than on what needs fixing.",
+      "deeper": "There is a balance here. A mistake that cost someone something deserves to be felt, not brushed off with a quick \"my bad\". Feel it properly, let it shape what you do differently, and make the repair real.\n\nBut once you've done that, carrying it around for weeks helps no one. If the person has accepted your apology, honour that by letting it rest. If they haven't, keep showing the change rather than repeating the apology. Over time, what you do next will say more than anything you can add now.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-08",
+      "pillar": "mentor",
+      "format": "challenge",
+      "hook": "There's an apology you've owed someone for a while. This week, make it properly.",
+      "body": "Think of one mistake you never really owned: a sharp word, a broken promise, something you let someone else take the blame for.\n\n1. Write down **what you did**, in one plain sentence, with no \"but\".\n2. Write down **what it cost them**, in their terms.\n3. Decide what **repair** you can offer.\n4. Say it to them, in person if you can, then **stop talking** and let them answer.\n\nAnd from today: the next time you get something wrong, tell the person who needs to know **within the hour**.",
+      "deeper": "It may not go the way you hope. They may have moved on and barely remember it. They may still be angry. Either way, you'll have done your part, and you'll have practised the hardest version of a skill you'll use for the rest of your life.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "owning-mistakes-09",
+      "pillar": "mentor",
+      "format": "recap",
+      "hook": "Three things to remember the next time your stomach drops because you know you got it wrong.",
+      "body": "1. **Own it early.** People forgive mistakes far more easily than being kept in the dark. When you know, say so.\n2. **Apologise cleanly.** Name what you did, see what it cost them, skip the excuses, offer a repair, then stop talking. Drop the \"if\" and the \"but\".\n3. **Feel guilt, not shame.** \"I did something wrong\" gives you something to fix. \"I am no good\" only makes you hide. Repair it, learn from it, then put it down.",
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
