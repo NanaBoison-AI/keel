@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "id": "influence",
+  "type": "book",
+  "title": "Influence: The Psychology of Persuasion",
+  "author": "Robert Cialdini",
+  "year": 1984,
+  "pillar": "mind",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "Six shortcuts that make you say yes, the people who know how to trigger them, and how to tell an honest signal from a trick.",
+  "estMinutes": 15,
+  "version": 1,
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "cards": [
+    {
+      "id": "influence-01",
+      "pillar": "mind",
+      "format": "hook",
+      "hook": "The man who wrote the book on persuasion did it because he was such an easy mark.",
+      "body": "Robert Cialdini kept ending up with magazine subscriptions he didn't want and tickets to events he didn't care about. He was a psychologist, so he got curious. Besides running experiments, he spent nearly three years answering job ads and training alongside the professionals: salespeople, fundraisers, advertisers. He found thousands of tactics, but most of them leaned on six basic principles. Learn the six and you'll start to notice when someone is pressing the button.",
+      "deeper": "The six are reciprocation, consistency, social proof, liking, authority and scarcity. An expanded edition in 2021 added a seventh, unity: the pull of shared identity. This deck follows the original six.\n\nThe book is from 1984 and leans on studies of its time. Some have been questioned or refined since, and the cards say so where it matters most.",
+      "source": {
+        "ref": "Introduction"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "influence-02",
+      "pillar": "mind",
+      "format": "story",
+      "hook": "A shop couldn't sell its turquoise jewelry. Then someone doubled the price by mistake.",
+      "body": "The owner, a friend of Cialdini's, had tried everything: better placement, a push from the staff. Before leaving on a trip, she scribbled a note telling an employee to sell the lot at half price. The employee misread the ½ as a 2. When she came back, every piece was gone, at twice the original price.\n\nThe buyers were tourists who knew little about turquoise. So they used a shortcut: **expensive means good**. The price did the judging for them.",
+      "deeper": "Cialdini compares this to fixed patterns in animals. A mother turkey cares for whatever makes the right *cheep-cheep* sound. In one experiment, a stuffed polecat, her natural enemy, was accepted when it played that sound from a small recorder inside, and attacked when the sound stopped.\n\nHe calls the pattern *click, whirr*: press the trigger, and the tape plays. The shortcuts aren't stupid. They're usually right, and we couldn't get through a day without them. The trouble starts when someone else learns where the button is.",
+      "source": {
+        "ref": "Ch. 1: Weapons of Influence"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-03",
+      "pillar": "mind",
+      "format": "fact",
+      "hook": "People let a stranger cut the copier queue for a reason that wasn't a reason.",
+      "body": "Psychologist Ellen Langer had someone ask to jump the line at a library copier with five pages.\n\n- **Just asking:** 60% said yes.\n- **\"…because I'm in a rush\":** 94%.\n- **\"…because I have to make some copies\":** 93%.\n\nThe last one explains nothing. Everyone in the line had to make copies. But the word *because* sounded like a reason, and for a small favor that was enough.",
+      "deeper": "There's a limit worth knowing. When the favor was bigger, twenty pages instead of five, Langer's study found that the empty reason stopped helping. People woke up and started thinking.\n\nThat's useful both ways. Autopilot runs mostly when the stakes look small, so it's the small yeses that slip past you. And when you ask for something, give your real reason. People want one.",
+      "source": {
+        "ref": "Ch. 1: Weapons of Influence"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-04",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "A good clothing salesman shows you the suit first. The sweater comes after, on purpose.",
+      "body": "Put one hand in cold water and the other in hot, then both in lukewarm. The same water feels hot to one hand and cold to the other. Cialdini calls this the **contrast principle**: we judge a thing by what came just before it.\n\nSo after an expensive suit, a pricey sweater looks modest. After you've agreed to buy a car, each extra feels like small change. Nothing about the sweater changed. Only the thing beside it did.",
+      "deeper": "Cialdini watched an estate agent do the same with houses. The company kept a couple of run-down places on its list at inflated prices. They weren't really meant to sell. They were shown first, so that the next house would shine.\n\nThe defence is simple and slightly dull: judge the thing alone. Would you pay this much for this sweater if you had walked in just for a sweater?",
+      "source": {
+        "ref": "Ch. 1: Weapons of Influence"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-05",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "You don't have to like someone to feel you owe him. That's what makes a small favor so strong.",
+      "body": "In a study by Dennis Regan, a man called Joe, secretly working for the researcher, stepped out and came back with a Coke for the other person in the room. Later he asked them to buy some raffle tickets. Those who got the Coke bought **twice as many** as those who didn't.\n\nWithout the Coke, people who liked Joe bought more. With it, liking stopped mattering. They owed him, so they paid.",
+      "deeper": "The rule of repaying what we receive helps hold societies together. It lets one person give first without fear of losing out. That's why breaking it feels so bad, and why we have unkind names for people who only take.\n\nBut notice two weak spots. The favor doesn't need to be invited: nobody asked Joe for a drink. And the return can be far bigger than the gift. The person who gives first picks both the favor and the moment to collect.",
+      "source": {
+        "ref": "Ch. 2: Reciprocation"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-06",
+      "pillar": "mind",
+      "format": "story",
+      "hook": "A boy scout sold Cialdini two chocolate bars. Cialdini doesn't even like chocolate.",
+      "body": "First the boy offered him tickets to the scouts' circus at five dollars each. Cialdini said no. Well then, said the boy, how about some chocolate bars? They're only a dollar. Cialdini found himself holding two of them, wondering what had happened.\n\nWhat happened was a **concession**. The boy stepped back from a big request to a small one, and that felt like a favor. So Cialdini stepped forward too. He calls the move *rejection-then-retreat*.",
+      "deeper": "He tested it. His team stopped people on the street and asked them to chaperone a group of young offenders on a day trip to the zoo. Only 17% agreed.\n\nOthers were first asked for something huge: counsel young offenders two hours a week for at least two years. Everyone refused. Then came the zoo request, and 50% said yes.\n\nContrast helps too, since the second request looks smaller beside the first. When someone drops quickly from a big ask to a modest one, judge the modest one as if it had come first.",
+      "source": {
+        "ref": "Ch. 2: Reciprocation"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-07",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "Refusing every gift makes you cold. Accepting every gift makes you easy. There's a third way.",
+      "body": "Cialdini doesn't tell you to turn down kindness. Most favors are honest, and a man who treats them all as traps will end up alone. His advice: **accept the offer for what it seems to be, and rename it if it turns out to be something else.**\n\nA free home safety check is a gift. If it becomes a sales pitch, it was never a gift. It was a sales device. Favors are to be repaid with favors. Tricks are not.",
+      "deeper": "The power here is in the mental label. As long as you keep calling it a gift, you feel the debt. Once you see it as a move, the debt is gone, and you're free to say yes or no to the product itself.\n\nYou don't have to be rude about it. You can thank the person for their time, keep what they left, and still decline.",
+      "source": {
+        "ref": "Ch. 2: Reciprocation"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-08",
+      "pillar": "mind",
+      "format": "fact",
+      "hook": "Would you put a huge, ugly sign on your front lawn? It depends what you were asked two weeks ago.",
+      "body": "Researchers Jonathan Freedman and Scott Fraser asked Californian homeowners to host a very large DRIVE CAREFULLY sign on their lawn. Only 17% agreed.\n\nIn another group, 76% did. The difference? About two weeks earlier, someone had asked them to display a tiny three-inch sign saying *Be a safe driver*.\n\nOne explanation is that a small yes changes how you see yourself. You become a person who does this sort of thing, and then you act like one.",
+      "deeper": "A New York beach gives another version. Researcher Thomas Moriarty staged thefts of a radio from a beach blanket. When the owner simply walked off, 4 of 20 bystanders tried to stop the thief. When he first asked the neighbor to watch his things, and the neighbor agreed, 19 of 20 did. Some chased the thief down.\n\nConsistency can be a fine thing, then. It makes us keep our word. Cialdini's warning is about the first small step: be careful with trivial requests, because they can reshape what you agree to later.",
+      "source": {
+        "ref": "Ch. 3: Commitment and Consistency"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-09",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "Why does writing a goal down change anything? You already knew what it said.",
+      "body": "Cialdini says some commitments grip harder than others. The strong ones are:\n\n- **Active:** you wrote it or did it, not just thought it.\n- **Public:** other people saw.\n- **Effortful:** it cost you something.\n- **Freely chosen:** nobody bribed or forced you.\n\nThe last matters most. If there was a big reward, you can tell yourself you did it for the reward. Without one, you decide it must be who you are.",
+      "deeper": "His darkest example is from the Korean War. In Chinese-run prison camps, American prisoners were asked for small, mild written statements, such as that the United States is not perfect. Then a little more. Essay contests offered small prizes, like a few cigarettes, not large ones. A man who wrote for a tiny prize had a harder time telling himself he didn't mean it.\n\nThe same four features work for good. Choose your own goal, write it down, and tell someone whose opinion you respect.",
+      "source": {
+        "ref": "Ch. 3: Commitment and Consistency"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-10",
+      "pillar": "mind",
+      "format": "story",
+      "hook": "A harsh threat kept boys away from a toy robot. It worked perfectly, for about as long as the adult was around.",
+      "body": "Jonathan Freedman told young boys not to play with the best toy in the room, a robot. Some got a severe warning: he'd be very angry and would have to do something about it. Others were just told it was wrong. Left alone, almost all obeyed.\n\nSix weeks later, with a different adult and no warning, 77% of the threatened boys who chose a toy took the robot. In the mild group, only 33% did. Those boys seemed to have made the rule their own.",
+      "deeper": "Cialdini's lesson for parents: a big threat or a big bribe gets you obedience today, but the child learns that the threat is the reason. Take it away and the reason is gone.\n\nSo use just enough pressure to get the behavior, and give a real reason with it. The aim is for the child to think, *I don't do that because I don't want to*. Finding the right amount isn't easy, and in real danger you stop the child first and explain later.",
+      "source": {
+        "ref": "Ch. 3: Commitment and Consistency"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-11",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "The great price got you to say yes. Then the price vanished, and you still said yes.",
+      "body": "Cialdini saw this one while training as a car salesman. The dealer offers a price well below his rivals. You decide. You fill in forms, maybe take the car home overnight. Then an \"error\" turns up, and the bargain is gone. Many people buy anyway.\n\nIt's called the **low-ball**. While you waited, your decision grew new legs: the color, the mileage, how it felt to drive. The first reason gets pulled out, and the choice stands on the others.",
+      "deeper": "He offers two alarms. One is in the **stomach**: that tight feeling when you realize you're being trapped into something you don't want. Listen to it, and say out loud what's happening.\n\nThe other is quieter, and he places it in the **heart of hearts**. Ask: *knowing what I know now, would I make the same choice again?* Then trust the first flash of feeling, before your mind starts building its defence. Consistency is good. Staying wrong in order to look consistent isn't.",
+      "source": {
+        "ref": "Ch. 3: Commitment and Consistency"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-12",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "Almost nobody admits to liking canned laughter. TV producers kept using it because it works.",
+      "body": "Studies found that laugh tracks make audiences laugh longer and more often, and rate the material as funnier. They help weak jokes most. We know the laughter is fake, and we follow it anyway.\n\nThat's **social proof**: we decide what's right by looking at what others do. It pulls hardest in two situations, when we're **unsure**, and when the others seem **like us**. Hence the tip jar seeded with a few notes, the queue outside the half-empty club, the *best-selling* label.",
+      "deeper": "It can heal as well as fool. Psychologist Albert Bandura worked with nursery-school children who were afraid of dogs. They watched another little boy happily play with a dog for twenty minutes a day. After just four days, most were willing to climb into a playpen with one.\n\nTreat social proof like an autopilot, Cialdini says. It's usually helpful, but look up now and then. Is the crowd's evidence real, or staged? And does the crowd actually know anything, or is everyone just watching everyone else?",
+      "source": {
+        "ref": "Ch. 4: Social Proof"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-13",
+      "pillar": "mind",
+      "format": "howto",
+      "hook": "If you collapse in a busy street, the crowd may be the problem. Here's how to get help from it.",
+      "body": "In an emergency, people look around to see if it's really an emergency. Everyone else is doing the same, so everyone looks calm, and nobody moves. Cialdini's advice is to remove the doubt:\n\n1. **Pick one person.** Look at him and point.\n2. **Name him by what you see:** \"You, in the blue jacket.\"\n3. **Say it plainly:** \"I need help.\"\n4. **Give one job:** \"Call an ambulance.\"\n\nNow he knows it's real, and that it's his to do.",
+      "deeper": "In experiments by Bibb Latané and John Darley, a student who seemed to be having a seizure got help 85% of the time when one person could hear, but 31% when that person believed four others could hear too.\n\nThe book opens this topic with the 1964 murder of Kitty Genovese, and newspaper reports that 38 neighbors watched and did nothing. Later research found that story was badly exaggerated. The advice holds up well without it.\n\nIt works from the other side too. If you see someone in trouble, be the first to move. Others are waiting for a sign.",
+      "source": {
+        "ref": "Ch. 4: Social Proof"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-14",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "A record-setting car salesman mailed his customers the same three words, month after month: 'I like you.'",
+      "body": "Joe Girard sent a card to more than 13,000 former customers every month. It sounds too obvious to work. But we say yes more easily to people we like, and we're suckers for being liked.\n\nCialdini lists what builds liking: **good looks, similarity, compliments, familiarity through working together, and association** with pleasant things. A salesman who spots your golf clubs and turns out to love golf may be friendly. He may also be trained.",
+      "deeper": "Contact alone doesn't make people like each other. Cooperation does. In Muzafer Sherif's summer-camp study, two groups of boys became bitter rivals, and simply bringing them together for pleasant activities didn't help. What worked was shared trouble, like a stalled truck that everyone had to push and pull together. Remember that for brothers and sisters, or a split team.\n\nThe defence isn't to block liking. Just notice when you like someone *more than the time you've spent together explains*. Then separate the two: you're buying the car, not the salesman.",
+      "source": {
+        "ref": "Ch. 5: Liking"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-15",
+      "pillar": "mind",
+      "format": "fact",
+      "hook": "A stranger on the phone said he was a doctor. 95% of the nurses went to get the dangerous dose.",
+      "body": "In a hospital study, a researcher called nurses' stations, claimed to be a physician, and ordered a drug at twice the maximum daily dose printed on the label. The nurses had never met him. Phone orders were against policy. Still, 95% headed off to give it, and were stopped before any harm was done.\n\nThey weren't careless people. They'd been trained to trust a title, and the title was all it took.",
+      "deeper": "Cialdini's point is that we respond to the *symbols* of authority as readily as to the real thing. He names three: **titles, clothes and trappings** such as an expensive car. All three are easy to fake.\n\nWhen other nurses were asked what they would do, most said they'd refuse. We badly underrate how much authority moves us.\n\nA later study gives some hope. When nurses knew the drug well and could talk to colleagues, most did not go along. Knowledge and a second opinion are real protection.",
+      "source": {
+        "ref": "Ch. 6: Authority"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-16",
+      "pillar": "mind",
+      "format": "story",
+      "hook": "The top-earning waiter in the restaurant began by talking his customers out of a dish.",
+      "body": "While clearing tables as a busboy, Cialdini watched a waiter called Vincent. With a large group, he'd hear the first order, frown, and lean in: that dish isn't as good tonight as it usually is. Then he'd suggest something slightly **cheaper**.\n\nNow he was an expert, and he was on their side. So when he later recommended the wine and the dessert, the table followed him happily. The bill grew, and so did the tip.",
+      "deeper": "Vincent passed both tests we use on experts, which is why Cialdini wants us to ask them on purpose:\n\n1. **Is this person truly an expert, and in this subject?** An actor in a white coat isn't a doctor.\n2. **How truthful can I expect him to be here?** What does he gain if I agree?\n\nWatch for the small confession that buys trust for the big claim. Sometimes it's plain honesty. Sometimes it's Vincent.",
+      "source": {
+        "ref": "Ch. 6: Authority"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-17",
+      "pillar": "mind",
+      "format": "idea",
+      "hook": "The last two cookies in the jar look better than ten. They don't taste any better.",
+      "body": "In a study by Stephen Worchel, people tried a cookie from a jar holding ten or a jar holding two. The scarce ones were rated more desirable and more expensive-looking. They were rated highest of all when a full jar had just been cut to two because *other people* wanted them.\n\nBut nobody said they tasted better. That's Cialdini's key to **scarcity**: it makes us want to *have* a thing. It doesn't make the thing any better to use.",
+      "deeper": "His brother used this principle to sell used cars, and Cialdini calls it plain dishonest. He gave every interested buyer the same appointment time. The first would be calmly finding faults when the second arrived, and suddenly the car looked precious.\n\nFear of losing something makes thinking difficult, so knowing the trick isn't enough. Use the feeling itself as the alarm. When you feel that rush, stop and calm down. Then ask: do I want this to own it, or to use it? If it's to use, remember that it'll work just as well, or as badly, whether it's rare or common.",
+      "source": {
+        "ref": "Ch. 7: Scarcity"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-18",
+      "pillar": "mind",
+      "format": "challenge",
+      "hook": "Today, catch one person, app or shop pressing your buttons. There will be at least one.",
+      "body": "Keep the six in mind as you go through the day:\n\n1. **Reciprocation:** a free something\n2. **Consistency:** a small first yes\n3. **Social proof:** \"most popular\"\n4. **Liking:** instant friendship\n5. **Authority:** a title or a uniform\n6. **Scarcity:** \"only 2 left\"\n\nWhen you spot one, name it in your head. Then ask whether you'd still want the thing without it. If yes, go ahead. If not, you've just saved yourself something.",
+      "deeper": "A trigger isn't always a trick. Sometimes there really are only two left, and the doctor really is a doctor. Cialdini has no quarrel with honest signals. They help us decide quickly and well. His fight is with the fake ones: staged crowds, invented deadlines, actors posing as experts.",
+      "source": {
+        "ref": "Chs. 2–7"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-19",
+      "pillar": "mind",
+      "format": "conversation",
+      "hook": "Your kids are being sold to all day long. Make spotting it a game.",
+      "body": "Next time you're with your kids, a friend or your partner and an advert comes on, ask: **\"How is this trying to get us to say yes?\"**\n\nIs it a crowd? A famous face? A countdown? Let them answer first, and don't correct too fast. Then tell them about a time it worked on you. That story will teach more than a warning, and it's usually funnier.",
+      "deeper": "For older children and adults, add a harder one: *When did you last say yes to something you didn't want? What made it hard to say no?* The answer is often a friend, a favor or a fear of missing out, which is liking, reciprocation and scarcity in everyday clothes.",
+      "source": {
+        "ref": "Chs. 2–7"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "influence-20",
+      "pillar": "mind",
+      "format": "recap",
+      "hook": "Three things to remember from Influence.",
+      "body": "1. **Shortcuts run most of your yeses.** Favors, small commitments, crowds, likable people, experts and scarcity usually guide you well. That's why they're worth faking.\n2. **The feeling is the alarm.** A sudden debt, a tight stomach, instant fondness, a rush to grab it: that's your cue to slow down.\n3. **Judge the thing, not the trigger.** Ask: knowing what I know now, and without the pressure, would I still choose this?",
+      "source": {
+        "ref": "Chs. 1–7"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ],
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 10,
+        "kicker": "Robert Cialdini",
+        "title": "Influence",
+        "subtitle": "Why you say yes, and who knows how to make you.",
+        "cardRef": "influence-01"
+      },
+      {
+        "id": "easy-mark",
+        "type": "statement",
+        "duration": 8,
+        "text": "A psychologist kept buying things he didn't want. So he trained with the people who sold them.",
+        "emphasis": "trained with the people who sold them",
+        "cardRef": "influence-01"
+      },
+      {
+        "id": "turquoise",
+        "type": "flow",
+        "duration": 13,
+        "title": "The jewelry nobody wanted",
+        "steps": [
+          "Owner's note: sell at half price",
+          "The ½ is misread as a 2",
+          "The price doubles",
+          "Every piece sells"
+        ],
+        "cardRef": "influence-02"
+      },
+      {
+        "id": "click-whirr",
+        "type": "statement",
+        "duration": 7,
+        "text": "Expensive means good. It's a shortcut. Press the trigger, and the tape plays.",
+        "emphasis": "Press the trigger",
+        "cardRef": "influence-02"
+      },
+      {
+        "id": "because",
+        "type": "chart",
+        "duration": 14,
+        "kind": "bar",
+        "title": "Can I cut the copier queue?",
+        "unit": "%",
+        "points": [
+          {
+            "label": "Just asking",
+            "value": 60
+          },
+          {
+            "label": "Real reason",
+            "value": 94
+          },
+          {
+            "label": "Empty reason",
+            "value": 93
+          }
+        ],
+        "sourceNote": "Ellen Langer's copier study: share who said yes to five pages",
+        "cardRef": "influence-03"
+      },
+      {
+        "id": "contrast",
+        "type": "compare",
+        "duration": 12,
+        "title": "The same sweater, twice",
+        "left": {
+          "label": "On its own",
+          "points": [
+            "Looks pricey"
+          ]
+        },
+        "right": {
+          "label": "After the suit",
+          "points": [
+            "Looks modest"
+          ]
+        },
+        "cardRef": "influence-04"
+      },
+      {
+        "id": "joe",
+        "type": "flow",
+        "duration": 13,
+        "title": "1. Reciprocation",
+        "steps": [
+          "Joe brings you a Coke",
+          "You didn't ask for it",
+          "Joe is selling raffle tickets",
+          "You buy twice as many"
+        ],
+        "cardRef": "influence-05"
+      },
+      {
+        "id": "zoo",
+        "type": "compare",
+        "duration": 13,
+        "title": "Will you chaperone a zoo trip?",
+        "left": {
+          "label": "Asked directly",
+          "points": [
+            "17% say yes"
+          ]
+        },
+        "right": {
+          "label": "After a huge request",
+          "points": [
+            "Everyone refuses the first",
+            "Then 50% say yes to the zoo"
+          ]
+        },
+        "cardRef": "influence-06"
+      },
+      {
+        "id": "rename",
+        "type": "action",
+        "duration": 11,
+        "title": "Rename the gift",
+        "text": "Accept a favor as a favor. If it turns into a sales pitch, it was never a gift, and you owe nothing.",
+        "cardRef": "influence-07"
+      },
+      {
+        "id": "lawn",
+        "type": "chart",
+        "duration": 14,
+        "kind": "bar",
+        "title": "2. Consistency: a huge sign on your lawn?",
+        "unit": "%",
+        "points": [
+          {
+            "label": "Asked cold",
+            "value": 17
+          },
+          {
+            "label": "Tiny sign first",
+            "value": 76
+          }
+        ],
+        "sourceNote": "Freedman and Fraser: share of homeowners who agreed",
+        "cardRef": "influence-08"
+      },
+      {
+        "id": "grip",
+        "type": "list",
+        "duration": 13,
+        "title": "Commitments that grip",
+        "items": [
+          "Active: you wrote it or did it",
+          "Public: other people saw",
+          "Effortful: it cost you something",
+          "Freely chosen: no bribe, no force"
+        ],
+        "cardRef": "influence-09"
+      },
+      {
+        "id": "robot",
+        "type": "compare",
+        "duration": 13,
+        "title": "'Don't touch the robot.' Six weeks later:",
+        "left": {
+          "label": "Harsh threat",
+          "points": [
+            "77% took the robot"
+          ]
+        },
+        "right": {
+          "label": "Mild warning",
+          "points": [
+            "33% took the robot",
+            "The rule had become theirs"
+          ]
+        },
+        "cardRef": "influence-10"
+      },
+      {
+        "id": "low-ball",
+        "type": "flow",
+        "duration": 13,
+        "title": "The low-ball",
+        "steps": [
+          "A great price",
+          "You decide to buy",
+          "You find more reasons to love it",
+          "The price vanishes",
+          "You buy anyway"
+        ],
+        "cardRef": "influence-11"
+      },
+      {
+        "id": "heart",
+        "type": "action",
+        "duration": 11,
+        "title": "Ask yourself",
+        "text": "Knowing what I know now, would I make the same choice again? Trust the first flash of feeling.",
+        "cardRef": "influence-11"
+      },
+      {
+        "id": "proof",
+        "type": "list",
+        "duration": 12,
+        "title": "3. Social proof pulls hardest when",
+        "items": [
+          "You're unsure what to do",
+          "The others seem like you"
+        ],
+        "cardRef": "influence-12"
+      },
+      {
+        "id": "frozen-crowd",
+        "type": "cycle",
+        "duration": 13,
+        "title": "Why a crowd can freeze",
+        "steps": [
+          "Is this an emergency?",
+          "Look at the others",
+          "They look calm",
+          "So nobody moves"
+        ],
+        "cardRef": "influence-13"
+      },
+      {
+        "id": "blue-jacket",
+        "type": "action",
+        "duration": 9,
+        "title": "Need help? Pick one person",
+        "text": "Point. \"You, in the blue jacket. I need help. Call an ambulance.\"",
+        "cardRef": "influence-13"
+      },
+      {
+        "id": "liking",
+        "type": "number",
+        "duration": 11,
+        "value": "13,000",
+        "label": "former customers got a card from Joe Girard every month",
+        "context": "4. Liking. The message: 'I like you.'",
+        "cardRef": "influence-14"
+      },
+      {
+        "id": "buy-car",
+        "type": "statement",
+        "duration": 7,
+        "text": "Like him more than the time together explains? You're buying the car, not the salesman.",
+        "emphasis": "not the salesman",
+        "cardRef": "influence-14"
+      },
+      {
+        "id": "nurses",
+        "type": "number",
+        "duration": 11,
+        "value": "95%",
+        "label": "of nurses went to give a dangerous dose",
+        "context": "5. Authority. A stranger on the phone said he was a doctor. They were stopped in time.",
+        "cardRef": "influence-15"
+      },
+      {
+        "id": "expert",
+        "type": "list",
+        "duration": 13,
+        "title": "Two questions for any expert",
+        "items": [
+          "Is he truly an expert in this subject?",
+          "How truthful can I expect him to be here?"
+        ],
+        "cardRef": "influence-16"
+      },
+      {
+        "id": "cookies",
+        "type": "compare",
+        "duration": 12,
+        "title": "6. Scarcity: cookies in a jar",
+        "left": {
+          "label": "Ten left",
+          "points": [
+            "Less desirable"
+          ]
+        },
+        "right": {
+          "label": "Two left",
+          "points": [
+            "More desirable",
+            "But no tastier"
+          ]
+        },
+        "cardRef": "influence-17"
+      },
+      {
+        "id": "own-or-use",
+        "type": "statement",
+        "duration": 8,
+        "text": "When you feel the rush, stop. Do you want to own it, or to use it?",
+        "emphasis": "own it, or to use it",
+        "cardRef": "influence-17"
+      },
+      {
+        "id": "spot-one",
+        "type": "action",
+        "duration": 11,
+        "title": "Try this today",
+        "text": "Catch one trigger being pressed and name it. Then ask: would I still want this without it?",
+        "cardRef": "influence-18"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 13,
+        "items": [
+          "Shortcuts run most of your yeses. That's why they're worth faking.",
+          "The feeling is the alarm: a debt, a tight stomach, a rush.",
+          "Judge the thing, not the trigger."
+        ],
+        "cardRef": "influence-20"
+      }
+    ]
+  }
+}
