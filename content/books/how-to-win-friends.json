@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "how-to-win-friends",
+  "type": "book",
+  "title": "How to Win Friends and Influence People",
+  "author": "Dale Carnegie",
+  "year": 1936,
+  "pillar": "family",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "Carnegie's plain rules for dealing with people: stop criticizing, listen, remember names, skip the argument, and correct without resentment.",
+  "estMinutes": 14,
+  "version": 1,
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 11,
+        "kicker": "Dale Carnegie · 1936",
+        "title": "How to Win Friends and Influence People",
+        "subtitle": "Simple rules for dealing with people. Almost none come naturally.",
+        "cardRef": "how-to-win-friends-01"
+      },
+      {
+        "id": "gap",
+        "type": "statement",
+        "duration": 7,
+        "text": "None of it is complicated. Almost none of it comes naturally. That gap is the whole book.",
+        "emphasis": "That gap is the whole book.",
+        "cardRef": "how-to-win-friends-01"
+      },
+      {
+        "id": "nobody-guilty",
+        "type": "statement",
+        "duration": 7,
+        "text": "Even Al Capone saw himself as a misunderstood public benefactor.",
+        "emphasis": "public benefactor",
+        "cardRef": "how-to-win-friends-02"
+      },
+      {
+        "id": "criticism-does",
+        "type": "flow",
+        "duration": 12,
+        "title": "What criticism actually does",
+        "steps": [
+          "You criticize",
+          "They get defensive",
+          "Pride is wounded",
+          "Resentment, no change"
+        ],
+        "cardRef": "how-to-win-friends-02"
+      },
+      {
+        "id": "rule-one",
+        "type": "statement",
+        "duration": 7,
+        "text": "Rule one: don't criticize, condemn or complain.",
+        "emphasis": "don't criticize",
+        "cardRef": "how-to-win-friends-02"
+      },
+      {
+        "id": "lincoln",
+        "type": "timeline",
+        "duration": 14,
+        "title": "Lincoln's unsent letter",
+        "events": [
+          {
+            "when": "July 1863",
+            "what": "Meade lets Lee's army escape across the Potomac"
+          },
+          {
+            "when": "Soon after",
+            "what": "Lincoln writes a bitter letter to Meade"
+          },
+          {
+            "when": "Then",
+            "what": "He puts it away, unsent"
+          },
+          {
+            "when": "After his death",
+            "what": "Found among his papers"
+          }
+        ],
+        "cardRef": "how-to-win-friends-03"
+      },
+      {
+        "id": "important",
+        "type": "statement",
+        "duration": 7,
+        "text": "John Dewey: the deepest urge in human nature is the desire to be important.",
+        "emphasis": "the desire to be important",
+        "cardRef": "how-to-win-friends-04"
+      },
+      {
+        "id": "appreciation",
+        "type": "compare",
+        "duration": 13,
+        "title": "Appreciation, not flattery",
+        "left": {
+          "label": "Flattery",
+          "points": [
+            "Cheap and selfish",
+            "Insincere",
+            "People see through it"
+          ]
+        },
+        "right": {
+          "label": "Appreciation",
+          "points": [
+            "Specific",
+            "True",
+            "Said out loud"
+          ]
+        },
+        "cardRef": "how-to-win-friends-04"
+      },
+      {
+        "id": "worms",
+        "type": "compare",
+        "duration": 12,
+        "title": "Bait the hook for the fish",
+        "left": {
+          "label": "What Carnegie likes",
+          "points": [
+            "Strawberries and cream"
+          ]
+        },
+        "right": {
+          "label": "What fish want",
+          "points": [
+            "Worms"
+          ]
+        },
+        "cardRef": "how-to-win-friends-05"
+      },
+      {
+        "id": "eager-want",
+        "type": "statement",
+        "duration": 7,
+        "text": "Talk about what they want, and show them how to get it.",
+        "emphasis": "what they want",
+        "cardRef": "how-to-win-friends-05"
+      },
+      {
+        "id": "six-ways",
+        "type": "list",
+        "duration": 13,
+        "title": "Ways to make people like you",
+        "items": [
+          "Be genuinely interested in them",
+          "Smile",
+          "Remember their name",
+          "Listen; let them talk about themselves",
+          "Talk about their interests"
+        ],
+        "cardRef": "how-to-win-friends-06"
+      },
+      {
+        "id": "dog",
+        "type": "statement",
+        "duration": 7,
+        "text": "His childhood dog wanted nothing but affection. The best friend-maker he ever knew.",
+        "emphasis": "wanted nothing",
+        "cardRef": "how-to-win-friends-06"
+      },
+      {
+        "id": "names",
+        "type": "flow",
+        "duration": 13,
+        "title": "The Edgar Thomson Steel Works",
+        "steps": [
+          "Carnegie wants to sell rails",
+          "Railroad president: J. Edgar Thomson",
+          "The new mill gets his name"
+        ],
+        "cardRef": "how-to-win-friends-07"
+      },
+      {
+        "id": "botanist",
+        "type": "statement",
+        "duration": 7,
+        "text": "He barely spoke all evening, and was called a most interesting conversationalist.",
+        "emphasis": "barely spoke",
+        "cardRef": "how-to-win-friends-08"
+      },
+      {
+        "id": "roosevelt",
+        "type": "statement",
+        "duration": 7,
+        "text": "Roosevelt sat up late reading about his visitor's favourite subject.",
+        "emphasis": "his visitor's favourite subject",
+        "cardRef": "how-to-win-friends-09"
+      },
+      {
+        "id": "banquet",
+        "type": "flow",
+        "duration": 13,
+        "title": "The banquet argument",
+        "steps": [
+          "A guest credits the Bible",
+          "Carnegie says: Shakespeare",
+          "His friend kicks him",
+          "Why prove a man wrong?"
+        ],
+        "cardRef": "how-to-win-friends-10"
+      },
+      {
+        "id": "argument-quote",
+        "type": "quote",
+        "duration": 8,
+        "text": "The only way to get the best of an argument is to avoid it.",
+        "attribution": "Dale Carnegie, How to Win Friends and Influence People",
+        "cardRef": "how-to-win-friends-10"
+      },
+      {
+        "id": "youre-wrong",
+        "type": "compare",
+        "duration": 12,
+        "title": "Franklin's change of words",
+        "left": {
+          "label": "Before",
+          "points": [
+            "Certainly",
+            "Undoubtedly"
+          ]
+        },
+        "right": {
+          "label": "After",
+          "points": [
+            "I conceive",
+            "I imagine"
+          ]
+        },
+        "cardRef": "how-to-win-friends-11"
+      },
+      {
+        "id": "rex",
+        "type": "statement",
+        "duration": 7,
+        "text": "If you're wrong, admit it quickly and emphatically, before anyone else can.",
+        "emphasis": "quickly and emphatically",
+        "cardRef": "how-to-win-friends-12"
+      },
+      {
+        "id": "persuade",
+        "type": "list",
+        "duration": 13,
+        "title": "Win people to your way of thinking",
+        "items": [
+          "Let them do most of the talking",
+          "Let the idea be theirs",
+          "See it from their point of view"
+        ],
+        "cardRef": "how-to-win-friends-13"
+      },
+      {
+        "id": "cigars",
+        "type": "statement",
+        "duration": 7,
+        "text": "Men smoking under a No Smoking sign. Schwab handed each of them a cigar.",
+        "emphasis": "a cigar",
+        "cardRef": "how-to-win-friends-14"
+      },
+      {
+        "id": "leader",
+        "type": "cycle",
+        "duration": 13,
+        "title": "Changing people without resentment",
+        "steps": [
+          "Begin with praise",
+          "Your mistakes first",
+          "Ask, don't order",
+          "Let them save face",
+          "Praise every improvement"
+        ],
+        "cardRef": "how-to-win-friends-15"
+      },
+      {
+        "id": "reputation",
+        "type": "statement",
+        "duration": 7,
+        "text": "Give people a fine reputation to live up to.",
+        "emphasis": "a fine reputation",
+        "cardRef": "how-to-win-friends-15"
+      },
+      {
+        "id": "try-day",
+        "type": "action",
+        "duration": 8,
+        "title": "Try this today",
+        "text": "One day with no criticism. Appreciate something, ask a question, or write it down and wait.",
+        "cardRef": "how-to-win-friends-16"
+      },
+      {
+        "id": "try-listen",
+        "type": "action",
+        "duration": 7,
+        "title": "Then try this",
+        "text": "Ask someone close what's on their mind. Ten minutes of follow-up questions only.",
+        "cardRef": "how-to-win-friends-17"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 11,
+        "items": [
+          "Don't criticize. Give honest, specific appreciation.",
+          "Be genuinely interested: listen, use names, talk about their world.",
+          "Avoid arguments, admit mistakes fast, correct people indirectly."
+        ],
+        "cardRef": "how-to-win-friends-18"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "how-to-win-friends-01",
+      "pillar": "family",
+      "format": "hook",
+      "hook": "The most-read people book of the last century has no theory in it. Just a man who kept noticing what works.",
+      "body": "Dale Carnegie taught evening courses in public speaking to business people in New York, and found his students needed something more than speeches: they needed to get along with people. He wrote down what worked, tested it in class, and published it in 1936. *How to Win Friends and Influence People* is a book of stories and simple rules: don't criticize, listen, remember names, admit when you're wrong. None of it is complicated. Almost none of it comes naturally. That gap is the whole book.",
+      "source": {
+        "ref": "Preface: How This Book Was Written"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-02",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Even the worst criminals of Carnegie's day didn't think they'd done anything wrong. Neither does the person you're about to criticize.",
+      "body": "Carnegie opens with gangsters. \"Two Gun\" Crowley, a killer, didn't blame himself for anything. Al Capone saw himself as a misunderstood public benefactor. If men like that can justify themselves, Carnegie asks, what about the coworker, child or wife you are about to correct? Criticism puts people on the defensive and makes them justify themselves. It wounds pride and breeds resentment, and it rarely changes the behaviour. His first rule: **don't criticize, condemn or complain.**",
+      "deeper": "This isn't a rule against ever raising a problem. Part Four of the book is about exactly that. It is a rule against the reflex: the sigh, the dig, the lecture you give because it feels good to be right. Carnegie's point is that people are creatures of emotion and pride, not logic, and criticism goes straight at the pride.",
+      "source": {
+        "ref": "Part One: Fundamental Techniques in Handling People, Ch. 1: If You Want to Gather Honey, Don't Kick Over the Beehive"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-03",
+      "pillar": "family",
+      "format": "story",
+      "hook": "After Gettysburg, Lincoln wrote a furious letter to his general. It was found among his papers after his death.",
+      "body": "In July 1863, General Meade let Robert E. Lee's beaten army escape across the Potomac when Lincoln believed he could have ended the war. Lincoln sat down and wrote Meade a letter full of bitter disappointment. Then he didn't send it. Carnegie suggests why: Lincoln had learned that sharp criticism almost never accomplishes anything, and he could imagine how things looked from the field, where it was easy for a man in the White House to give orders.",
+      "deeper": "Write the letter if you need to. Then put it in a drawer. Lincoln's unsent letter is a useful habit for anyone with email: the anger gets out of your head, and nobody else gets hurt by it.",
+      "source": {
+        "ref": "Part One: Fundamental Techniques in Handling People, Ch. 1: If You Want to Gather Honey, Don't Kick Over the Beehive"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-04",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Everyone you meet is hungry for one thing, and you can give it to them for free.",
+      "body": "Carnegie borrows from the philosopher John Dewey, who said the deepest urge in human nature is \"the desire to be important.\" People will go to great lengths to feel it. Carnegie's answer is **honest and sincere appreciation**. He cites the steel executive Charles Schwab, who said the best in people comes out through appreciation and encouragement, and that criticism from bosses kills ambition. So Schwab was quick to praise and slow to find fault.",
+      "deeper": "Carnegie draws a hard line between appreciation and flattery. Flattery is cheap, selfish and insincere, and people see through it. Appreciation is specific and true. The practical trick is to stop thinking about yourself for a moment and look for what the other person is actually doing well. Then say it.",
+      "source": {
+        "ref": "Part One: Fundamental Techniques in Handling People, Ch. 2: The Big Secret of Dealing with People"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-05",
+      "pillar": "family",
+      "format": "story",
+      "hook": "Carnegie loved strawberries and cream. When he went fishing, he baited the hook with worms.",
+      "body": "Fish don't care what you like. So why, Carnegie asks, do we try to persuade people by talking about what *we* want? The only way to move someone is to talk about what *they* want and show them how to get it. His third rule is to **arouse in the other person an eager want**. Before you ask your son to do his homework or your boss for a project, ask: what's in it for them? How can I make them want to do it?",
+      "deeper": "This isn't manipulation if it is honest. Carnegie means seeing the situation from the other side clearly enough that the thing you want also serves them, and then saying so. If it doesn't serve them at all, that's worth knowing too.",
+      "source": {
+        "ref": "Part One: Fundamental Techniques in Handling People, Ch. 3: He Who Can Do This Has the Whole World with Him"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-06",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "The best friend-maker Carnegie ever knew was his childhood dog.",
+      "body": "His dog wanted nothing from him except affection, and showed delight every time he appeared. Carnegie's point: you'll make far more friends by being interested in others than by trying to get others interested in you. Part Two is built on this. **Become genuinely interested in other people.** Smile. Use their name. Listen. Talk about what they care about. Make them feel important, and mean it.",
+      "deeper": "The word that matters is *genuinely*. A technique done to get something feels like a technique. Carnegie's rules work because they redirect attention outward: away from how you're coming across and toward the person in front of you.",
+      "source": {
+        "ref": "Part Two: Six Ways to Make People Like You, Ch. 1: Do This and You'll Be Welcome Anywhere"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-07",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Andrew Carnegie wanted to sell steel rails to the railroad. So he named his new mill after its president.",
+      "body": "The Pennsylvania Railroad's president was J. Edgar Thomson, and Carnegie's mill in Pittsburgh became the Edgar Thomson Steel Works. The book tells the story to make a simple point: people care deeply about their own names. Most of us forget a name seconds after hearing it, and the other person notices. Carnegie's rule is to **remember a person's name and use it**. It costs a little effort and says, plainly, *you matter to me*.",
+      "deeper": "A practical habit: when you hear a new name, say it back once in the conversation, and again when you say goodbye. If you missed it, ask. Asking again is far better than spending a year avoiding using it.",
+      "source": {
+        "ref": "Part Two: Six Ways to Make People Like You, Ch. 3: If You Don't Do This, You Are Headed for Trouble"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-08",
+      "pillar": "family",
+      "format": "story",
+      "hook": "Carnegie barely spoke all evening. His dinner companion called him a most interesting conversationalist.",
+      "body": "At a dinner party he met a botanist and spent hours listening to him talk about plants and gardens, asking questions now and then. At the end of the night the botanist told the host Carnegie was a \"most interesting conversationalist.\" Carnegie had hardly said anything. He'd just listened, and been really interested. The rule: **be a good listener. Encourage others to talk about themselves.**",
+      "deeper": "Most of us don't listen; we wait. We're composing our next line while the other person is still talking. Real listening shows up in the follow-up question: one that could only come from someone who heard what was just said.",
+      "source": {
+        "ref": "Part Two: Six Ways to Make People Like You, Ch. 4: An Easy Way to Become a Good Conversationalist"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-09",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Before a visitor arrived, Theodore Roosevelt would sit up late reading about the visitor's favourite subject.",
+      "body": "Roosevelt understood that nothing opens people up like talking about what they care about most. Carnegie's rule is to **talk in terms of the other person's interests**. Not your opinions about their interests, but their interests: the hobby, the project, the kid's football team. It makes them feel seen, and you usually learn something.",
+      "deeper": "You don't need to read a book on the subject. A little curiosity is enough: notice what lights someone up and ask them about it. Then follow it for longer than feels natural.",
+      "source": {
+        "ref": "Part Two: Six Ways to Make People Like You, Ch. 5: How to Interest People"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-10",
+      "pillar": "family",
+      "format": "quote",
+      "hook": "Carnegie once won an argument at a banquet. His friend kicked him under the table.",
+      "body": "A guest told a story built on a famous line and said it came from the Bible. Carnegie corrected him: it was Shakespeare. His friend Frank Gammond, sitting beside him, kicked him and said the guest was right. Afterwards Gammond explained: it *was* Shakespeare, from *Hamlet*. But why prove a man wrong at a festive dinner? It wouldn't make him like you. Even when you win an argument, Carnegie says, you lose: the other person feels smaller and resents it.",
+      "deeper": "Gammond's parting advice was to always avoid the acute angle. Later editions add practical steps that follow from it: welcome the disagreement, distrust your first defensive instinct, control your temper, listen first, look for areas of agreement, and promise to think over the other person's ideas. Often the best result of a disagreement is that it ends without anyone having to lose.",
+      "quote": {
+        "text": "The only way to get the best of an argument is to avoid it.",
+        "attribution": "Dale Carnegie, How to Win Friends and Influence People, Part Three"
+      },
+      "source": {
+        "ref": "Part Three: How to Win People to Your Way of Thinking, Ch. 1: You Can't Win an Argument"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-11",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "Three words make people dig in harder than any counter-argument: \"You're wrong.\"",
+      "body": "Tell a man he's wrong and you've attacked his intelligence and his pride. He won't change his mind; he'll defend it. Carnegie's rule is to **show respect for the other person's opinions and never say \"You're wrong.\"** He points to Benjamin Franklin, who wrote that he gave up dogmatic words like *certainly* and *undoubtedly* and began saying \"I conceive\" or \"I imagine\" instead. People argued with him less and agreed with him more.",
+      "deeper": "This isn't pretending. You may be right. But \"I may be wrong, let's look at the facts\" lets the other person change his mind without losing face. Nobody likes being corrected. Everyone can live with discovering something together.",
+      "source": {
+        "ref": "Part Three: How to Win People to Your Way of Thinking, Ch. 2: A Sure Way of Making Enemies"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-12",
+      "pillar": "family",
+      "format": "story",
+      "hook": "Carnegie's dog was running loose in the park. When the policeman rode up, Carnegie confessed before he could speak.",
+      "body": "He used to let his little bulldog Rex run without a leash or muzzle in a park near his home. One day a mounted policeman caught him. Carnegie spoke first: he was guilty, he had no excuse, he'd broken the law. The policeman softened at once, said a little dog couldn't do much harm, and told him to let the dog run where nobody would see. The rule: **if you're wrong, admit it quickly and emphatically.**",
+      "deeper": "When you criticize yourself first, you leave the other person nothing to attack, and most people respond by being generous. It also takes the sting out of being wrong: saying it before anyone else does feels better than being caught. And it works at home at least as well as in the park.",
+      "source": {
+        "ref": "Part Three: How to Win People to Your Way of Thinking, Ch. 3: If You're Wrong, Admit It"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-13",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "If you want someone to accept your idea, the best move might be to let them think of it.",
+      "body": "Several of Carnegie's rules in Part Three point the same way. **Let the other person do most of the talking**: people with a complaint need to empty it before they can listen. **Let them feel the idea is theirs**: we back ideas we discovered far more than ones handed to us. And **try honestly to see things from their point of view**: there is always a reason they think what they think. Find it before you reply.",
+      "deeper": "Carnegie also suggests beginning in a friendly way and getting the other person saying \"yes\" early, by starting with what you both agree on. Each of these slows you down. That's the point: persuasion goes faster when you stop pushing.",
+      "source": {
+        "ref": "Part Three: How to Win People to Your Way of Thinking, Chs. 6–8"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-14",
+      "pillar": "family",
+      "format": "story",
+      "hook": "Charles Schwab found his men smoking under a No Smoking sign. He handed each of them a cigar.",
+      "body": "He didn't point at the sign or ask whether they could read. He gave each man a cigar and said he'd appreciate it if they'd smoke them outside. They knew they had broken a rule, and they admired him for not making a scene. Carnegie's rule for leaders: **call attention to people's mistakes indirectly.** People fix what they've been allowed to notice for themselves far more willingly than what they've been scolded for.",
+      "source": {
+        "ref": "Part Four: Be a Leader, Ch. 2: How to Criticize, and Not Be Hated for It"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-15",
+      "pillar": "family",
+      "format": "idea",
+      "hook": "\"Do this\" gets compliance. \"What do you think about this?\" gets effort.",
+      "body": "Carnegie's Part Four is about changing people without breeding resentment. **Begin with praise and honest appreciation.** **Talk about your own mistakes first.** **Ask questions instead of giving orders.** **Let the other person save face.** **Praise the slightest improvement, and every improvement.** And **give the other person a fine reputation to live up to**: tell someone they're the kind of person who does a thing well, and they'll work to prove you right.",
+      "deeper": "These rules work in a team and at the kitchen table. A child who hears \"you're someone who keeps his word\" has something to live up to; a child who hears \"you never listen\" has something to live down to. Carnegie also says to make the fault seem easy to correct, and to make people happy about doing what you suggest.",
+      "source": {
+        "ref": "Part Four: Be a Leader"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-16",
+      "pillar": "family",
+      "format": "challenge",
+      "hook": "For one day, say nothing critical. Not a sigh, not a dig, not a lecture.",
+      "body": "Try a single day of Carnegie's first rule. Whenever you're about to criticize, complain or correct, stop and do one of these instead:\n\n- Say something you genuinely appreciate about the person.\n- Ask a question instead of making a point.\n- If it really must be said, write it down and wait until tomorrow.\n\nTonight, notice how many times you caught yourself, and what happened at home when you did.",
+      "source": {
+        "ref": "Part One: Fundamental Techniques in Handling People, Ch. 1"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-17",
+      "pillar": "family",
+      "format": "conversation",
+      "hook": "Ask someone close to you a question, then spend ten minutes only asking follow-ups.",
+      "body": "Pick your partner, a child or a friend and ask: **\"What's been on your mind lately?\"** or **\"What are you looking forward to?\"** Then follow Carnegie's listening rule: no stories of your own, no advice, no fixing. Only questions that show you heard the last answer. Use their name. See how much more they say, and how they look at you when you're done.",
+      "source": {
+        "ref": "Part Two: Six Ways to Make People Like You, Ch. 4"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "how-to-win-friends-18",
+      "pillar": "family",
+      "format": "recap",
+      "hook": "Three things to remember from How to Win Friends and Influence People.",
+      "body": "1. **Don't criticize, condemn or complain.** Give honest, specific appreciation instead. Everyone wants to feel important.\n2. **Be genuinely interested.** Listen, remember names, talk about what *they* care about.\n3. **Avoid arguments, admit your mistakes fast,** and correct people indirectly, with questions and a good reputation to live up to.",
+      "source": {
+        "ref": "Summary"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
