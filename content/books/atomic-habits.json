@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "id": "atomic-habits",
+  "type": "book",
+  "title": "Atomic Habits",
+  "author": "James Clear",
+  "year": 2018,
+  "pillar": "work",
+  "origin": "source",
+  "publicDomain": false,
+  "summary": "How tiny habits compound, why identity beats goals, and four laws for making good habits obvious, attractive, easy and satisfying.",
+  "estMinutes": 14,
+  "version": 1,
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 8,
+        "kicker": "James Clear",
+        "title": "Atomic Habits",
+        "subtitle": "Small habits, compounded, and four laws for making them stick.",
+        "cardRef": "atomic-habits-01"
+      },
+      {
+        "id": "tuesday",
+        "type": "statement",
+        "duration": 9,
+        "text": "You don't need a new life plan. You need a slightly better Tuesday, repeated.",
+        "emphasis": "a slightly better Tuesday",
+        "cardRef": "atomic-habits-01"
+      },
+      {
+        "id": "compound",
+        "type": "number",
+        "duration": 11,
+        "value": "37 times",
+        "label": "better after a year of getting 1% better each day",
+        "context": "Small gains multiply. 1% worse each day declines almost to zero.",
+        "cardRef": "atomic-habits-02"
+      },
+      {
+        "id": "trajectory",
+        "type": "compare",
+        "duration": 11,
+        "title": "Compounding cuts both ways",
+        "left": {
+          "label": "Good habits",
+          "points": [
+            "Tiny gains each day",
+            "Add up over time"
+          ]
+        },
+        "right": {
+          "label": "Bad habits",
+          "points": [
+            "Look harmless today",
+            "Quietly add up too"
+          ]
+        },
+        "cardRef": "atomic-habits-02"
+      },
+      {
+        "id": "cycling",
+        "type": "flow",
+        "duration": 12,
+        "title": "The aggregation of marginal gains",
+        "steps": [
+          "Find a 1% gain everywhere",
+          "Even far from the track",
+          "Let hundreds stack",
+          "Start winning"
+        ],
+        "cardRef": "atomic-habits-03"
+      },
+      {
+        "id": "ice",
+        "type": "timeline",
+        "duration": 13,
+        "title": "The Plateau of Latent Potential",
+        "events": [
+          {
+            "when": "Degree after degree",
+            "what": "Nothing seems to happen"
+          },
+          {
+            "when": "Still nothing",
+            "what": "The effort is being stored"
+          },
+          {
+            "when": "Then",
+            "what": "The ice starts to melt"
+          }
+        ],
+        "cardRef": "atomic-habits-04"
+      },
+      {
+        "id": "systems",
+        "type": "compare",
+        "duration": 12,
+        "title": "Goals vs systems",
+        "left": {
+          "label": "Goals",
+          "points": [
+            "Set direction",
+            "Winners and losers share them",
+            "A one-time event"
+          ]
+        },
+        "right": {
+          "label": "Systems",
+          "points": [
+            "The daily process",
+            "What actually differs",
+            "Keep working after"
+          ]
+        },
+        "cardRef": "atomic-habits-04"
+      },
+      {
+        "id": "quote",
+        "type": "quote",
+        "duration": 8,
+        "text": "You fall to the level of your systems.",
+        "attribution": "James Clear, Atomic Habits",
+        "cardRef": "atomic-habits-05"
+      },
+      {
+        "id": "layers",
+        "type": "list",
+        "duration": 12,
+        "title": "Three layers of change",
+        "items": [
+          "Outcomes: what you get",
+          "Processes: what you do",
+          "Identity: what you believe about yourself"
+        ],
+        "cardRef": "atomic-habits-06"
+      },
+      {
+        "id": "votes",
+        "type": "statement",
+        "duration": 9,
+        "text": "Every action is a vote for who you are. You don't need every vote, just a majority.",
+        "emphasis": "a vote for who you are",
+        "cardRef": "atomic-habits-06"
+      },
+      {
+        "id": "loop",
+        "type": "cycle",
+        "duration": 12,
+        "title": "The habit loop",
+        "steps": [
+          "Cue",
+          "Craving",
+          "Response",
+          "Reward"
+        ],
+        "cardRef": "atomic-habits-07"
+      },
+      {
+        "id": "laws",
+        "type": "list",
+        "duration": 13,
+        "title": "The four laws",
+        "items": [
+          "Make it obvious",
+          "Make it attractive",
+          "Make it easy",
+          "Make it satisfying"
+        ],
+        "cardRef": "atomic-habits-07"
+      },
+      {
+        "id": "intention",
+        "type": "statement",
+        "duration": 10,
+        "text": "Not \"I'll exercise more\" but: I will [behaviour] at [time] in [location].",
+        "emphasis": "at [time] in [location]",
+        "cardRef": "atomic-habits-08"
+      },
+      {
+        "id": "stack",
+        "type": "flow",
+        "duration": 10,
+        "title": "Habit stacking",
+        "steps": [
+          "Pour the morning coffee",
+          "Write down one priority",
+          "The old habit is the cue"
+        ],
+        "cardRef": "atomic-habits-08"
+      },
+      {
+        "id": "environment",
+        "type": "compare",
+        "duration": 12,
+        "title": "Self-control, redesigned",
+        "left": {
+          "label": "Willpower",
+          "points": [
+            "Resist temptation on the desk"
+          ]
+        },
+        "right": {
+          "label": "Environment",
+          "points": [
+            "Phone in another room",
+            "Make the good choice the default"
+          ]
+        },
+        "cardRef": "atomic-habits-09"
+      },
+      {
+        "id": "attractive",
+        "type": "list",
+        "duration": 13,
+        "title": "Make it attractive",
+        "items": [
+          "Bundle it with something you want",
+          "Join a group where it's normal",
+          "Say \"I get to\", not \"I have to\""
+        ],
+        "cardRef": "atomic-habits-10"
+      },
+      {
+        "id": "photos",
+        "type": "compare",
+        "duration": 12,
+        "title": "Uelsmann's photography class",
+        "left": {
+          "label": "Graded on quantity",
+          "points": [
+            "Kept shooting",
+            "Made the best images"
+          ]
+        },
+        "right": {
+          "label": "Graded on quality",
+          "points": [
+            "Aimed for one perfect photo",
+            "Mostly theorised"
+          ]
+        },
+        "cardRef": "atomic-habits-11"
+      },
+      {
+        "id": "reps",
+        "type": "statement",
+        "duration": 8,
+        "text": "Habits form through repetition, not time. Count reps, not days.",
+        "emphasis": "Count reps, not days",
+        "cardRef": "atomic-habits-11"
+      },
+      {
+        "id": "two-minute",
+        "type": "compare",
+        "duration": 11,
+        "title": "The Two-Minute Rule",
+        "left": {
+          "label": "Too big",
+          "points": [
+            "Read before bed",
+            "Run three miles"
+          ]
+        },
+        "right": {
+          "label": "Two minutes",
+          "points": [
+            "Read one page",
+            "Put on running shoes"
+          ]
+        },
+        "cardRef": "atomic-habits-12"
+      },
+      {
+        "id": "friction",
+        "type": "compare",
+        "duration": 12,
+        "title": "The Law of Least Effort",
+        "left": {
+          "label": "Good habits",
+          "points": [
+            "Less friction",
+            "Lay out the gym kit"
+          ]
+        },
+        "right": {
+          "label": "Bad habits",
+          "points": [
+            "More friction",
+            "Unplug the TV, log out"
+          ]
+        },
+        "cardRef": "atomic-habits-13"
+      },
+      {
+        "id": "cardinal",
+        "type": "statement",
+        "duration": 10,
+        "text": "Behaviour that pays off right away gets repeated. Behaviour that hurts right away gets dropped.",
+        "emphasis": "pays off right away",
+        "cardRef": "atomic-habits-14"
+      },
+      {
+        "id": "never-twice",
+        "type": "flow",
+        "duration": 11,
+        "title": "Make it satisfying",
+        "steps": [
+          "Track each rep",
+          "Slip once: an accident",
+          "Never miss twice"
+        ],
+        "cardRef": "atomic-habits-14"
+      },
+      {
+        "id": "talent",
+        "type": "statement",
+        "duration": 10,
+        "text": "Genes don't decide your destiny. Pick the games where the odds favour you.",
+        "emphasis": "where the odds favour you",
+        "cardRef": "atomic-habits-15"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 12,
+        "title": "Shrink one habit",
+        "text": "Make it a two-minute version. Write: \"After I [daily habit], I will [new habit].\" Put the cue in sight tonight. Mark it tomorrow.",
+        "cardRef": "atomic-habits-16"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 11,
+        "items": [
+          "Small habits compound. Trust the system.",
+          "Each action is a vote for who you are.",
+          "Obvious, attractive, easy, satisfying."
+        ],
+        "cardRef": "atomic-habits-18"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "atomic-habits-01",
+      "pillar": "work",
+      "format": "hook",
+      "hook": "You don't need a new life plan. You need a slightly better Tuesday, repeated.",
+      "body": "James Clear's *Atomic Habits* argues that big change comes from small habits that compound, not from bursts of willpower. He offers a simple framework, four laws for making good habits stick and bad ones fade, plus a deeper idea: the habits that last are the ones tied to who you believe you are. These cards follow the book in order.",
+      "source": {
+        "ref": "Introduction and Part I"
+      },
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-02",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Get 1% better every day for a year and you end up roughly 37 times better.",
+      "body": "Clear's opening point is that habits are the compound interest of self-improvement. A tiny improvement barely shows on any given day, so it's easy to dismiss. But small gains multiply. Get 1% better each day for a year and you end up about 37 times better. Get 1% worse each day and you decline almost to zero.",
+      "deeper": "The maths cuts both ways, which is the uncomfortable part. One unhealthy meal, one skipped workout, one evening lost to your phone looks harmless. The same compounding that rewards good habits quietly punishes bad ones. Clear's advice is to care less about where you are today and more about your trajectory: are your daily choices pointing you up or down? Time magnifies whichever way you're heading.",
+      "source": {
+        "ref": "Ch. 1: The Surprising Power of Atomic Habits"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-03",
+      "pillar": "work",
+      "format": "story",
+      "hook": "A cycling team with a century of mediocrity started winning by obsessing over tiny details.",
+      "body": "Clear tells the story of British Cycling under Dave Brailsford, who pursued what he called the **aggregation of marginal gains**: find a 1% improvement in everything the team did. Not only bikes and training, but small details far from the track, on the theory that many tiny gains would add up. Within a few years the team was winning at the highest level.",
+      "deeper": "The lesson Clear draws is not that any single tweak mattered much. None of them did on its own. What mattered was the decision to improve lots of small things consistently and let them stack. Most people look for one dramatic change. Brailsford's team looked for hundreds of tiny ones.",
+      "source": {
+        "ref": "Ch. 1: The Surprising Power of Atomic Habits"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-04",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Why do new habits feel useless for weeks? Because the payoff arrives late.",
+      "body": "Clear calls it the **Plateau of Latent Potential**. Progress is rarely a straight line: early effort seems to produce nothing, then results show up all at once. His image is an ice cube in a cold room that warms by one degree at a time. Nothing visible happens for degree after degree, and then it starts to melt. The earlier degrees weren't wasted; they were stored.",
+      "deeper": "This is why people quit just before a habit pays off: they expected linear progress and got silence. From the same chapter comes another reframe. Winners and losers often share the same goals, so goals alone can't explain success. What differs is the **system**, the daily process. Clear suggests committing to the process rather than fixating on the outcome. A goal is a one-time event; a system keeps working after you reach it.",
+      "source": {
+        "ref": "Ch. 1: The Surprising Power of Atomic Habits"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-05",
+      "pillar": "work",
+      "format": "quote",
+      "hook": "Goals tell you where you want to go. They don't get you there.",
+      "body": "Clear's point is that a goal sets direction but can't carry you. When you lack a working routine, motivation fades and you slide back to whatever your default habits are. If you want different results, fix the process that produces them.",
+      "quote": {
+        "text": "You fall to the level of your systems.",
+        "attribution": "James Clear, Atomic Habits, Ch. 1"
+      },
+      "source": {
+        "ref": "Ch. 1: The Surprising Power of Atomic Habits"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-06",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Every time you act, you're voting on who you are.",
+      "body": "Clear describes three layers of change: **outcomes** (what you get), **processes** (what you do) and **identity** (what you believe about yourself). Most people start at the outside, with outcomes. He argues the most durable change starts from the inside. Decide the type of person you want to be, then prove it to yourself with small wins.",
+      "deeper": "Each repetition is a small piece of evidence. You don't need a unanimous vote, just a majority. Skip a day and you haven't lost the election. The reverse also holds: a habit that contradicts your self-image tends not to last, because you keep acting like the person you think you are. So the question shifts from \"What do I want to achieve?\" to \"Who do I want to become?\"",
+      "source": {
+        "ref": "Ch. 2: How Your Habits Shape Your Identity (and Vice Versa)"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-07",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Behind every habit sits the same four-step loop, and four levers to pull.",
+      "body": "Clear breaks every habit into **cue, craving, response, reward**. The cue triggers a craving, you respond with the behaviour, and the reward satisfies the craving and teaches your brain to repeat it. From this he builds four laws: make it **obvious**, make it **attractive**, make it **easy**, make it **satisfying**.",
+      "deeper": "To break a bad habit, invert each law: make it invisible, unattractive, difficult and unsatisfying. The rest of the book takes the laws one at a time. The value of the framework is that when a habit isn't sticking, you can ask which of the four links is weak, rather than blaming yourself for lacking discipline.",
+      "source": {
+        "ref": "Ch. 3: How to Build Better Habits in 4 Simple Steps"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-08",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "\"I'll exercise more\" fails. \"At 7am, in the kitchen, I'll do ten push-ups\" works far better.",
+      "body": "The first law is **make it obvious**. Clear recommends an **implementation intention**: \"I will [behaviour] at [time] in [location].\" Vague intentions leave you deciding in the moment, which is when you're most likely to skip. A specific plan removes the decision.",
+      "deeper": "His related tool is **habit stacking**: attach the new habit to one you already do every day. \"After I pour my morning coffee, I will write down one priority for the day.\" The existing habit becomes the cue. The same part of the book opens with awareness: before changing habits, list what you already do in a day and mark each one as helpful, harmful or neutral. Clear calls this the Habits Scorecard.",
+      "source": {
+        "ref": "Ch. 5: The Best Way to Start a New Habit"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-09",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "People with great self-control aren't resisting more temptation. They're facing less of it.",
+      "body": "Clear argues that environment shapes behaviour more than motivation does. He cites a hospital cafeteria study in which simply changing where drinks were placed changed what people bought. Make the cues for good habits visible, and design your space so the right choice is the default.",
+      "deeper": "For bad habits, the advice is the mirror image: cut the cue. He points to research on American soldiers who used heroin in Vietnam; most of those who were addicted stopped once they came home, away from the environment that triggered the habit. The practical lesson is humbling. Rather than relying on willpower in a tempting setting, spend your effort removing the temptation. Phone in another room beats resisting it on the desk.",
+      "source": {
+        "ref": "Ch. 6–7: Environment and The Secret to Self-Control"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-10",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "You'll do the hard thing more often if it comes bundled with something you want.",
+      "body": "The second law is **make it attractive**. One tactic is **temptation bundling**: pair a habit you need to do with one you want to do, such as only listening to a favourite podcast while you exercise. The anticipation of the reward makes the habit more appealing.",
+      "deeper": "Clear also stresses how much we copy the people around us: those close to us, the many, and the respected. One of the most effective moves is to join a group where your desired behaviour is normal, so fitting in pulls you the right way. And he suggests reframing: instead of \"I have to go for a run\", try \"I get to\". Same task, a different feeling about it.",
+      "source": {
+        "ref": "Part III: The 2nd Law, Make It Attractive (Ch. 8–10)"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-11",
+      "pillar": "work",
+      "format": "story",
+      "hook": "A photography class proved that the students who made more work made better work.",
+      "body": "Clear describes Jerry Uelsmann, a university professor, splitting his photography class in two. One group would be graded purely on how many photos they produced; the other on a single excellent photo. At the end, the best images came from the quantity group. They had been practising, while the quality group mostly theorised.",
+      "deeper": "Clear's point: habits form through repetition, not time. Planning, researching and strategising feel like progress, but they don't produce results or rewire behaviour the way doing does. If you want a habit to become automatic, count reps, not days. This opens the third law, make it easy: the easier something is to repeat, the more reps you get.",
+      "source": {
+        "ref": "Ch. 11: Walk Slowly, but Never Backward"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-12",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Want to become a reader? Start by reading one page.",
+      "body": "Clear's **Two-Minute Rule**: when you start a new habit, it should take less than two minutes. \"Read before bed\" becomes \"read one page\". \"Run three miles\" becomes \"put on my running shoes\". The aim is to master showing up; you can't improve a habit that doesn't exist yet.",
+      "deeper": "It can feel silly, and that's the point. The first two minutes are a gateway: once you've started, carrying on is easier. And each tiny repetition still counts as a vote for the identity you're building. When showing up is automatic, you can scale it up. Until then, protect the streak of starting.",
+      "source": {
+        "ref": "Ch. 13: How to Stop Procrastinating by Using the Two-Minute Rule"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-13",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "The best way to beat a bad habit is to make it harder to do in the first place.",
+      "body": "Clear's **Law of Least Effort**: people drift toward whatever takes the least energy. So reduce friction for good habits (lay out the gym kit, prep the vegetables) and add friction to bad ones (unplug the TV, log out of apps).",
+      "deeper": "He goes further with **commitment devices**: choices you make now that lock in better behaviour later, when you'll be tempted. Buying food in small portions, setting a router to cut the internet at night, or automating savings are examples of the idea. You make the decision once, in a calm moment, and the environment enforces it for you.",
+      "source": {
+        "ref": "Ch. 12 and Ch. 14: Least Effort and Making Habits Inevitable"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-14",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Good habits pay off later. Bad habits pay off now. That's the whole problem.",
+      "body": "The fourth law is **make it satisfying**. Clear's Cardinal Rule of Behaviour Change, in short: behaviour that pays off right away gets repeated, and behaviour that hurts right away gets dropped. Since many good habits only reward you in the long run, add a small immediate reward so the habit feels good today.",
+      "deeper": "Tracking is one of his favourite tools: marking an X on a calendar or moving a paper clip from one jar to another for each rep makes progress visible and satisfying. When you slip, his rule is **never miss twice**. One slip is just a slip; two in a row and you're starting a new, worse habit. For extra pressure, he suggests an accountability partner or even a written habit contract with a consequence if you break it.",
+      "source": {
+        "ref": "Part V: The 4th Law, Make It Satisfying (Ch. 15–17)"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-15",
+      "pillar": "work",
+      "format": "idea",
+      "hook": "Genes don't decide your destiny. They decide where you have an advantage.",
+      "body": "In the advanced section, Clear accepts that talent matters and argues the answer is to choose habits that suit your nature. He contrasts Michael Phelps and runner Hicham El Guerrouj, whose very different builds suited very different sports. Pick games where the odds favour you, and where you can't win by being better, win by being different.",
+      "deeper": "To stay motivated he offers the **Goldilocks Rule**: we're most engaged by tasks at the edge of our ability, neither too easy nor too hard. And he warns that the downside of habits is autopilot: once something is automatic, you stop paying attention to small errors. His remedy is regular reflection and review, so mastery keeps improving instead of quietly plateauing.",
+      "source": {
+        "ref": "Ch. 18: The Truth About Talent"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-16",
+      "pillar": "work",
+      "format": "challenge",
+      "hook": "Pick one habit and shrink it until it's almost too easy to skip.",
+      "body": "Choose one habit you've been meaning to build. Shrink it to a two-minute version. Then write a single sentence that stacks it: \"After I [something I already do daily], I will [two-minute habit].\" Put any cue you need in plain sight tonight. Do it tomorrow, and mark it on a calendar.",
+      "source": {
+        "ref": "Ch. 5 and Ch. 13"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-17",
+      "pillar": "work",
+      "format": "reflection",
+      "hook": "What kind of man would do the habit you keep putting off, without thinking about it?",
+      "body": "Name the identity behind the habit you want: a reader, a man who trains, a father who's present. Then look at yesterday honestly. Which of your actions cast a vote for that person, and which voted against? You don't need a perfect day, only a few more votes going the right way.",
+      "source": {
+        "ref": "Ch. 2: How Your Habits Shape Your Identity (and Vice Versa)"
+      },
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "atomic-habits-18",
+      "pillar": "work",
+      "format": "recap",
+      "hook": "Three things to remember from Atomic Habits",
+      "body": "1. **Small habits compound.** Focus on your system and trajectory, not the goal.\n2. **Change who you are, not just what you do.** Each action is a vote for an identity.\n3. **Use the four laws.** Make good habits obvious, attractive, easy and satisfying, and flip them to break bad ones.",
+      "source": {
+        "ref": "Parts I–VI"
+      },
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
