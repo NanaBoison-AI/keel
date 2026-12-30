@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "handling-anger",
+  "type": "series",
+  "title": "What to do with anger",
+  "pillar": "mentor",
+  "origin": "ai",
+  "publicDomain": false,
+  "summary": "Learn to read your anger before acting on it, buy yourself time, and say hard things without wrecking what matters.",
+  "estMinutes": 7,
+  "version": 1,
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "watch": {
+    "version": 1,
+    "scenes": [
+      {
+        "id": "title",
+        "type": "title",
+        "duration": 7,
+        "kicker": "Mentor",
+        "title": "What to do with anger",
+        "subtitle": "It's not how angry you feel. It's what you do in the minutes after.",
+        "cardRef": "handling-anger-01"
+      },
+      {
+        "id": "messenger",
+        "type": "compare",
+        "duration": 12,
+        "title": "Anger as a messenger",
+        "left": {
+          "label": "Listen to it",
+          "points": [
+            "Something matters to you",
+            "A line was crossed",
+            "Something needs to change"
+          ]
+        },
+        "right": {
+          "label": "Don't obey it",
+          "points": [
+            "Shout",
+            "Hit back",
+            "Send the message now"
+          ]
+        },
+        "cardRef": "handling-anger-02"
+      },
+      {
+        "id": "put-in-words",
+        "type": "statement",
+        "duration": 8,
+        "text": "Put the message into words. A vague storm becomes a specific problem.",
+        "emphasis": "a specific problem",
+        "cardRef": "handling-anger-02"
+      },
+      {
+        "id": "underneath",
+        "type": "list",
+        "duration": 11,
+        "title": "What else am I feeling?",
+        "items": [
+          "Hurt",
+          "Embarrassment",
+          "Fear, or feeling ignored",
+          "Plain exhaustion"
+        ],
+        "cardRef": "handling-anger-03"
+      },
+      {
+        "id": "first-minutes",
+        "type": "flow",
+        "duration": 11,
+        "title": "The first few minutes",
+        "steps": [
+          "Your heart speeds up",
+          "Your focus narrows",
+          "Judgment steps back",
+          "Don't decide here"
+        ],
+        "cardRef": "handling-anger-04"
+      },
+      {
+        "id": "pause",
+        "type": "statement",
+        "duration": 10,
+        "text": "\"I'm too angry to talk about this well. Give me twenty minutes.\" Then come back.",
+        "emphasis": "Then come back.",
+        "cardRef": "handling-anger-04"
+      },
+      {
+        "id": "drawer",
+        "type": "timeline",
+        "duration": 13,
+        "title": "A parable: the drawer",
+        "events": [
+          {
+            "when": "Evening",
+            "what": "He writes a sharp letter at once"
+          },
+          {
+            "when": "Overnight",
+            "what": "It waits in the drawer"
+          },
+          {
+            "when": "Morning",
+            "what": "Most get burned"
+          },
+          {
+            "when": "Then",
+            "what": "The few that matter are rewritten calmly and sent"
+          }
+        ],
+        "cardRef": "handling-anger-05"
+      },
+      {
+        "id": "aim",
+        "type": "compare",
+        "duration": 12,
+        "title": "Aim at the behaviour, not the person",
+        "left": {
+          "label": "Can be heard",
+          "points": [
+            "\"You didn't call, and I was worried\"",
+            "One specific event"
+          ]
+        },
+        "right": {
+          "label": "Can only be fought",
+          "points": [
+            "\"You're so selfish\"",
+            "Always, never, every grievance"
+          ]
+        },
+        "cardRef": "handling-anger-06"
+      },
+      {
+        "id": "fix-or-win",
+        "type": "statement",
+        "duration": 7,
+        "text": "Before you speak: am I trying to fix this, or trying to win?",
+        "emphasis": "fix this, or trying to win",
+        "cardRef": "handling-anger-06"
+      },
+      {
+        "id": "buried",
+        "type": "cycle",
+        "duration": 12,
+        "title": "Buried anger leaks",
+        "steps": [
+          "\"It's fine\"",
+          "Sarcasm and coldness",
+          "Keeping score",
+          "A blow-up over something small"
+        ],
+        "cardRef": "handling-anger-07"
+      },
+      {
+        "id": "try-this",
+        "type": "action",
+        "duration": 11,
+        "title": "Next time it rises",
+        "text": "Name it and rate it out of ten. Read the message. Look underneath. Above a five? Pause before you speak or send.",
+        "cardRef": "handling-anger-08"
+      },
+      {
+        "id": "recap",
+        "type": "recap",
+        "duration": 10,
+        "items": [
+          "Anger is a messenger, not a boss. Check what's underneath.",
+          "Never decide in the first few minutes. Pause, then come back.",
+          "Speak early, aim at the behaviour. Fix the problem, don't win the fight."
+        ],
+        "cardRef": "handling-anger-09"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "handling-anger-01",
+      "pillar": "mentor",
+      "format": "hook",
+      "hook": "Anger isn't the problem. Acting on it before you've understood it is.",
+      "body": "Every man gets angry. Some of the best things people have ever done started with anger at something that was wrong. Some of the worst things a man does to the people he loves also start there.\n\nThe difference is rarely how angry he felt. It's what happened in the minutes between feeling it and acting on it. I want to help you use those minutes well: to read your anger, slow it down, and say the hard thing without wrecking what matters.",
+      "mixable": false,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-02",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Your anger is a messenger. It's worth listening to. It's a poor choice to put in charge.",
+      "body": "Anger usually shows up for a reason: something you care about feels threatened, a line has been crossed, something seems unfair. That's useful. It tells you *what matters to you* and *where something needs to change*.\n\nWhat anger does not tell you is what to do about it. Its suggestions tend to be fast and loud: shout, hit back, slam the door, send the message now. Those are instructions, and you don't have to follow them.\n\nSo treat anger as information. Ask: *what is this telling me?* Then decide, as yourself, what to do with the answer.",
+      "deeper": "A helpful habit is to put the message into words, plainly, in your head: \"I'm angry because I was promised this would be done and it wasn't.\" \"I'm angry because I felt talked down to in front of the team.\" \"I'm angry because I'm the only one who ever cleans up.\"\n\nOnce it's in words, two things happen. The anger often drops a notch, because a vague storm has become a specific problem. And you can now check whether the message is accurate. Sometimes it is, and you have something real to deal with. Sometimes, put plainly, it turns out you misread the situation, or you're carrying anger from somewhere else and pointing it at whoever happens to be nearby.\n\nBoth answers are worth having. Neither is available while the anger is still running the show.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-03",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Anger is often the feeling that turns up in place of another one that's harder to admit.",
+      "body": "For a lot of men, anger is the most comfortable emotion to show. It feels strong. The feelings it can stand in for feel weaker: hurt, embarrassment, fear, feeling ignored, plain exhaustion.\n\nThe man who snaps at his wife for being late may be anxious about the evening. The one who explodes at a colleague may feel humiliated. The father who shouts at bedtime may simply be running on empty.\n\nWhen you're angry, ask one more question: *what else am I feeling right now?* The honest answer usually points to the real thing that needs dealing with.",
+      "deeper": "This isn't about making anger illegitimate. Sometimes the anger is the main thing, and it's justified. But if you only ever deal with the surface, you'll keep having the same fight about the dishes when it was never really about the dishes.\n\nTiredness deserves a special mention, because it's so ordinary that it hides. Hunger, poor sleep and long stretches without a break make almost everyone shorter-tempered. If you notice that most of your worst moments happen at the end of long days, that's not a character flaw to agonise over. It's a practical problem, and some of the fix is practical: rest, food, a buffer between work and walking through the door.\n\nThe point is to know yourself well enough that you aren't surprised by your own anger, and that the people around you don't pay for what your day did to you.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-04",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "The first few minutes of anger are when your judgment is at its worst. Don't make decisions there.",
+      "body": "When anger spikes, your body gets ready for a fight: your heart speeds up, your breathing changes, your focus narrows. That's fine for escaping danger. It's terrible for a conversation with someone you love or work with, because the part of you that weighs consequences has stepped back.\n\nSo the most useful skill is simply buying time. Say it out loud if you need to: *\"I'm too angry to talk about this well right now. Give me twenty minutes, and then let's talk.\"*\n\nThen do the part people skip: come back.",
+      "deeper": "The pause only works if it's honest. Walking out and refusing to return isn't a pause, it's a punishment, and the other person will feel it as one. Name a time and keep it. That's what turns \"I need a break\" from a door slam into an act of respect.\n\nWhat you do in the pause matters too. Replaying the argument in your head and sharpening your best lines will keep you just as hot as you were. Things that tend to help are physical and boring: a walk, slow breathing, splashing water on your face, doing something with your hands. You're waiting for your body to settle so your judgment can come back.\n\nThis is hard. In the moment, pausing can feel like losing, or like letting the other person off. It isn't. Every word you don't say in those first minutes is one you'll never have to take back.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-05",
+      "pillar": "mentor",
+      "format": "story",
+      "hook": "A parable: a man kept a drawer for the letters he wrote in anger.",
+      "body": "Imagine a merchant with a quick temper and a good pen. Whenever someone wronged him, he wrote them a letter at once, sharp and brilliant, every word aimed to wound. But he had one rule: angry letters went into a drawer overnight.\n\nEach morning he reread them. Most made him wince, and he burned them. A few still said something that needed saying, so he rewrote those calmly, keeping the point and cutting the poison, and sent them.\n\nYears later he said the drawer had saved more of his friendships and business than anything else he owned. Not because he never got angry, but because his anger never got to post the letter.",
+      "deeper": "You probably don't write letters, but you do have drafts: the message you type at midnight, the comment you compose in the car, the speech you rehearse on the way home. The drawer is just a rule that puts a night between writing and sending.\n\nNotice what the merchant didn't do. He didn't pretend he wasn't angry, and he didn't stay silent about real problems. Some letters were still sent. The anger was allowed to tell him *that* something needed saying. The morning got to decide *how*.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-06",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "You can say the hardest thing in a way that leaves the relationship standing. It mostly comes down to aim.",
+      "body": "When you finally speak, aim at the **behaviour**, not the **person**. \"You didn't call when you said you would, and I was worried\" can be heard. \"You're so selfish\" can only be fought.\n\nA few things that help:\n- **Be specific.** One event, not a list of every grievance since last year.\n- **Drop \"always\" and \"never\".** They're almost never true, and they invite an argument about the exaggeration instead of the problem.\n- **Say what you feel and what you need.** Then stop, and listen.",
+      "deeper": "Anger tends to reach for the strongest weapon available: an old wound, a comparison, a remark about someone's character, the thing you know will hurt most. It feels satisfying for about a second. Then the conversation is no longer about the problem; it's about the damage you just did.\n\nA good test before you speak: *am I trying to fix this, or trying to win?* If it's winning, you're still in the drawer stage. Wait.\n\nAnd be prepared to hear something back. The other person may have a side you didn't know, or a grievance of their own. A hard conversation done well often ends with both people having changed their picture a little. That's not losing. That's what the conversation was for.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-07",
+      "pillar": "mentor",
+      "format": "idea",
+      "hook": "Swallowing your anger isn't the same as controlling it. Buried anger leaks.",
+      "body": "Some men, having seen what anger can do, decide never to show it. They keep the peace, say \"it's fine\", and carry on. It looks like strength. Often it isn't.\n\nAnger that never gets said doesn't disappear. It comes out sideways: sarcasm, coldness, keeping score, quietly withdrawing. Or it builds until something small sets off an explosion that nobody, including you, understands.\n\nThe healthier path is to raise things early, while they're still small and you're still calm. A sentence said on Monday saves a blow-up on Friday.",
+      "deeper": "There's a balance here, and it's honest to admit it. Not every irritation deserves a conversation. Part of maturity is letting small things go, *truly* go, without storing them. The test is whether it's gone: if it keeps coming back to you a day later, it wasn't let go, it was filed.\n\nAnd one more thing, because it matters. If your anger ever frightens you, or frightens the people you live with, or you find yourself breaking things or unable to stop once you start, that's not something to handle alone with tips from a card. Talking to a good counsellor or doctor is what a strong man does when something is bigger than he can manage on his own.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-08",
+      "pillar": "mentor",
+      "format": "challenge",
+      "hook": "The next time you feel anger rising, try reading it before you act on it.",
+      "body": "When it comes, run through four quick steps:\n\n1. **Name it.** Say to yourself, \"I'm angry.\" Give it a rough number out of ten.\n2. **Read the message.** What is it telling me? What line was crossed?\n3. **Look underneath.** What else am I feeling: tired, hurt, embarrassed, worried?\n4. **Buy time.** If it's above a five, don't speak or send anything yet. Take your pause, and set a time to come back.\n\nAfterwards, write two lines: what set it off, and what you'd like to have done.",
+      "deeper": "Don't expect to get this right the first time. Anger is fast, and you'll often notice you were angry only after you've already said something sharp. That's still progress: noticing afterwards is how you learn to notice sooner.\n\nIf you did say something you regret, go back and own it. A short, specific apology and a calmer second attempt at the conversation will repair more than you'd expect.\n\nAfter a few weeks, look over your two-line notes. You'll likely see patterns: the same times of day, the same subjects, the same people. That's your anger telling you, more clearly than any single moment could, what in your life actually needs attention.",
+      "mixable": true,
+      "version": 1
+    },
+    {
+      "id": "handling-anger-09",
+      "pillar": "mentor",
+      "format": "recap",
+      "hook": "Three things to remember when the heat rises and your hand is already reaching for the send button.",
+      "body": "1. **Anger is a messenger, not a boss.** It tells you something matters. You decide what to do about it, and you check what's underneath.\n2. **Never decide in the first few minutes.** Pause, settle your body, and then come back as you promised.\n3. **Speak early, aim at the behaviour.** Raise things while they're small, be specific, and try to fix the problem, not win the fight.",
+      "mixable": false,
+      "version": 1
+    }
+  ]
+}
